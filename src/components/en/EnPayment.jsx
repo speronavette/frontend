@@ -23,7 +23,7 @@ function PayForm({ amount, bookingReference, onPaid, onBack }) {
     try {
       result = await stripe.confirmPayment({
         elements,
-        confirmParams: { return_url: `${window.location.origin}/en/booking-confirmed?ref=${encodeURIComponent(bookingReference)}` },
+        confirmParams: { return_url: `${window.location.origin}/en/booking-confirmed?ref=${encodeURIComponent(bookingReference)}&amount=${encodeURIComponent(amount)}` },
         redirect: 'if_required'
       });
     } catch (e) {

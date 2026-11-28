@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import { EN_PHONE, EN_PHONE_HREF } from '../../data/enTransfers';
+import trackEnConversion from '../../utils/trackEnConversion';
 
 // Page de retour Stripe quand le paiement passe par une redirection (3-D Secure, Bancontact…)
 const EnBookingConfirmed = () => {
@@ -10,6 +11,12 @@ const EnBookingConfirmed = () => {
   const ref = params.get('ref');
   const ok = status === 'succeeded' || status === 'processing';
   const processing = status === 'processing';
+  const amount = params.get('amount');
+
+  // Paiement réussi après redirection (3-D Secure, Bancontact…) : on compte la conversion
+  useEffect(() => {
+    if (ok && ref) trackEnConversion({ bookingReference: ref, amount });
+  }, [ok, ref, amount]);
 
   return (
     <>

@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useMemo, useState } from 'react';
 import { EN_DESTINATIONS, EN_MIN_HOURS_AHEAD, EN_PHONE, EN_PHONE_HREF, EN_EMAIL, EN_WHATSAPP_HREF, getEnTotal } from '../../data/enTransfers';
 
+import trackEnConversion from '../../utils/trackEnConversion';
 const EnPayment = lazy(() => import('./EnPayment'));
 
 const field = 'w-full p-3 border border-gray-300 rounded-md bg-white';
@@ -112,7 +113,11 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
             clientSecret={payment.clientSecret}
             amount={payment.amount}
             bookingReference={payment.bookingReference}
-            onPaid={(status) => { setPayment((p) => ({ ...p, status })); setStep('done'); }}
+            onPaid={(status) => {
+              trackEnConversion({ bookingReference: payment.bookingReference, amount: payment.amount, destination: form.destination });
+              setPayment((p) => ({ ...p, status }));
+              setStep('done');
+            }}
             onBack={() => setStep('details')}
           />
         </Suspense>
