@@ -4402,19 +4402,40 @@ export const AIRPORT_MAPPING = {
 import { PROMO, isPromoActive, isPromoDate, applyPromo } from './promo';
 export { PROMO, isPromoActive, isPromoDate, applyPromo };
 
-// Prix d'un trajet en tenant compte de la promo selon la date de la navette
-export const calculatePriceWithPromo = (postalCode, airport, passengers, date) => {
+// Supplement fetes : +50 % du 24/12 a 14h00 au 25/12 inclus et du 31/12 a 14h00 au 01/01 inclus
+// (heure de prise en charge, chaque annee). Applique sur le prix de la navette (apres promo).
+export const HOLIDAY_SURCHARGE = 0.5;
+
+export const isHolidaySurcharge = (date, time) => {
+  const md = String(date || '').slice(5, 10);
+  const t = String(time || '');
+  return (md === '12-24' && t >= '14:00') || md === '12-25'
+    || (md === '12-31' && t >= '14:00') || md === '01-01';
+};
+
+const withHolidaySurcharge = (p, date, time) => {
+  if (!p.sharedPrice || !isHolidaySurcharge(date, time)) return { ...p, holidaySurcharge: false };
+  return {
+    ...p,
+    sharedPrice: Math.round(p.sharedPrice * (1 + HOLIDAY_SURCHARGE)),
+    privatePrice: Math.round(p.privatePrice * (1 + HOLIDAY_SURCHARGE)),
+    holidaySurcharge: true
+  };
+};
+
+// Prix d'un trajet en tenant compte de la promo et du supplement fetes selon la date (et l'heure) de la navette
+export const calculatePriceWithPromo = (postalCode, airport, passengers, date, time) => {
   const base = calculatePrice(postalCode, airport, passengers);
   if (!base.sharedPrice || !isPromoDate(date)) {
-    return { ...base, originalSharedPrice: base.sharedPrice, originalPrivatePrice: base.privatePrice, promoApplied: false };
+    return withHolidaySurcharge({ ...base, originalSharedPrice: base.sharedPrice, originalPrivatePrice: base.privatePrice, promoApplied: false }, date, time);
   }
-  return {
+  return withHolidaySurcharge({
     sharedPrice: applyPromo(base.sharedPrice),
     privatePrice: applyPromo(base.privatePrice),
     originalSharedPrice: base.sharedPrice,
     originalPrivatePrice: base.privatePrice,
     promoApplied: true
-  };
+  }, date, time);
 };
 
 export const calculatePrice = (postalCode, airport, passengers) => {

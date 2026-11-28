@@ -196,13 +196,13 @@ function BookingForm() {
  
    try {
      if (journeyType === 'outbound' && outboundJourney.airport) {
-       newPrice = withAssistance(calculatePriceWithPromo(postalCode, outboundJourney.airport, Number(passengers), outboundJourney.date));
+       newPrice = withAssistance(calculatePriceWithPromo(postalCode, outboundJourney.airport, Number(passengers), outboundJourney.date, outboundJourney.time));
      } else if (journeyType === 'inbound' && inboundJourney.airport) {
-       newPrice = calculatePriceWithPromo(postalCode, inboundJourney.airport, Number(passengers), inboundJourney.date);
+       newPrice = calculatePriceWithPromo(postalCode, inboundJourney.airport, Number(passengers), inboundJourney.date, inboundJourney.time);
      } else if (journeyType === 'roundTrip') {
        if (outboundJourney.airport && inboundJourney.airport) {
-         const outPrice = withAssistance(calculatePriceWithPromo(postalCode, outboundJourney.airport, Number(passengers), outboundJourney.date));
-         const inPrice = calculatePriceWithPromo(postalCode, inboundJourney.airport, Number(passengers), inboundJourney.date);
+         const outPrice = withAssistance(calculatePriceWithPromo(postalCode, outboundJourney.airport, Number(passengers), outboundJourney.date, outboundJourney.time));
+         const inPrice = calculatePriceWithPromo(postalCode, inboundJourney.airport, Number(passengers), inboundJourney.date, inboundJourney.time);
          
          if (outPrice.sharedPrice === 0 || inPrice.sharedPrice === 0) {
            setPrice({ sharedPrice: 0, privatePrice: 0 });
@@ -212,7 +212,8 @@ function BookingForm() {
          newPrice = {
            sharedPrice: outPrice.sharedPrice + inPrice.sharedPrice,
            privatePrice: outPrice.privatePrice + inPrice.privatePrice,
-           promoApplied: outPrice.promoApplied || inPrice.promoApplied
+           promoApplied: outPrice.promoApplied || inPrice.promoApplied,
+           holidaySurcharge: outPrice.holidaySurcharge || inPrice.holidaySurcharge
          };
        }
      }
@@ -228,7 +229,7 @@ function BookingForm() {
 
  useEffect(() => {
    updatePrice();
- }, [personalInfo.postalCode, personalInfo.passengers, outboundJourney.airport, inboundJourney.airport, outboundJourney.date, inboundJourney.date, journeyType, assistance]);
+ }, [personalInfo.postalCode, personalInfo.passengers, outboundJourney.airport, inboundJourney.airport, outboundJourney.date, inboundJourney.date, outboundJourney.time, inboundJourney.time, journeyType, assistance]);
 
  // Pas d'assistance possible sans trajet de départ
  useEffect(() => {
@@ -331,7 +332,7 @@ function BookingForm() {
              date: outboundJourney.date,
              time: outboundJourney.time,
              airport: outboundJourney.airport,
-             price: withAssistance(calculatePriceWithPromo(personalInfo.postalCode, outboundJourney.airport, Number(personalInfo.passengers), outboundJourney.date))
+             price: withAssistance(calculatePriceWithPromo(personalInfo.postalCode, outboundJourney.airport, Number(personalInfo.passengers), outboundJourney.date, outboundJourney.time))
            },
            inbound: {
              date: inboundJourney.date,
@@ -339,7 +340,7 @@ function BookingForm() {
              airport: inboundJourney.airport,
              flightNumber: inboundJourney.flightNumber,
              flightOrigin: inboundJourney.flightOrigin,
-             price: calculatePriceWithPromo(personalInfo.postalCode, inboundJourney.airport, Number(personalInfo.passengers), inboundJourney.date)
+             price: calculatePriceWithPromo(personalInfo.postalCode, inboundJourney.airport, Number(personalInfo.passengers), inboundJourney.date, inboundJourney.time)
            }
          },
          passengers: Number(personalInfo.passengers),
@@ -372,8 +373,8 @@ function BookingForm() {
        const data = await response.json();
 
        // Calcul des prix individuels pour l'affichage correct dans la page de confirmation
-       const outPrice = withAssistance(calculatePriceWithPromo(personalInfo.postalCode, outboundJourney.airport, Number(personalInfo.passengers), outboundJourney.date));
-       const inPrice = calculatePriceWithPromo(personalInfo.postalCode, inboundJourney.airport, Number(personalInfo.passengers), inboundJourney.date);
+       const outPrice = withAssistance(calculatePriceWithPromo(personalInfo.postalCode, outboundJourney.airport, Number(personalInfo.passengers), outboundJourney.date, outboundJourney.time));
+       const inPrice = calculatePriceWithPromo(personalInfo.postalCode, inboundJourney.airport, Number(personalInfo.passengers), inboundJourney.date, inboundJourney.time);
 
        // Navigation vers la confirmation avec les prix individuels
        navigate('/confirmation', {
@@ -909,11 +910,11 @@ function BookingForm() {
                          <div className="space-y-2 mb-4 text-gray-600">
                            <p>
                              Trajet aller {personalInfo.city} → {airports.find(a => a.code === outboundJourney.airport)?.nom}:
-                             <span className="font-bold text-black"> {withAssistance(calculatePriceWithPromo(personalInfo.postalCode, outboundJourney.airport, Number(personalInfo.passengers), outboundJourney.date))?.[serviceType === 'private' ? 'privatePrice' : 'sharedPrice']} €</span>
+                             <span className="font-bold text-black"> {withAssistance(calculatePriceWithPromo(personalInfo.postalCode, outboundJourney.airport, Number(personalInfo.passengers), outboundJourney.date, outboundJourney.time))?.[serviceType === 'private' ? 'privatePrice' : 'sharedPrice']} €</span>
                            </p>
                            <p>
                              Trajet retour {airports.find(a => a.code === inboundJourney.airport)?.nom} → {personalInfo.city}:
-                             <span className="font-bold text-black"> {calculatePriceWithPromo(personalInfo.postalCode, inboundJourney.airport, Number(personalInfo.passengers), inboundJourney.date)?.[serviceType === 'private' ? 'privatePrice' : 'sharedPrice']} €</span>
+                             <span className="font-bold text-black"> {calculatePriceWithPromo(personalInfo.postalCode, inboundJourney.airport, Number(personalInfo.passengers), inboundJourney.date, inboundJourney.time)?.[serviceType === 'private' ? 'privatePrice' : 'sharedPrice']} €</span>
                            </p>
                          </div>
                          <p className="text-3xl text-spero font-bold">
@@ -928,6 +929,11 @@ function BookingForm() {
                      )}
                      {assistance && journeyType !== 'inbound' && (
                        <p className="text-sm text-gray-600 mt-1">Dont assistance à l'aéroport au départ{assistanceType ? ` (${ASSISTANCE_TYPES.find(t => t.value === assistanceType)?.label.toLowerCase()})` : ''} : {ASSISTANCE_PRICE} €</p>
+                     )}
+                     {price.holidaySurcharge && (
+                       <p className="text-sm mt-2 p-3 rounded-md border-2 border-amber-300 bg-amber-50 text-amber-900 font-medium">
+                         🎄 Supplément de 50 % inclus dans ce prix (réveillons et jours de Noël et du Nouvel An{assistance && journeyType !== 'inbound' ? ", hors assistance à l'aéroport" : ''}).
+                       </p>
                      )}
                      {price.promoApplied && (
                        <p className="text-sm text-green-700 font-medium mt-2">🎉 {PROMO.label} — remise appliquée</p>
