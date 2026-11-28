@@ -32,7 +32,7 @@ const CityPage = ({ slug }) => {
     [`Combien coûte une navette de ${city.name} à l'aéroport de Bruxelles-Zaventem ?`,
       `À partir de ${bru.price} € en navette partagée pour 1 à 2 personnes${promo ? ` (${applyPromo(bru.price)} € en prix promo)` : ''}.`],
     ['Venez-vous me chercher à domicile ?',
-      `Oui, à votre adresse à ${city.fullName || city.name} et dans les villages de l'entité : ${city.localities.join(', ')}.`],
+      `Oui, à votre adresse à ${city.fullName || city.name}, dans tous les villages de l'entité et dans les communes alentour.`],
     ['Comment payer ?',
       'En navette partagée, en espèces ou par carte au chauffeur. En navette privée, par virement bancaire. Facturation possible pour les entreprises.']
   ];
@@ -123,10 +123,12 @@ const CityPage = ({ slug }) => {
 
         <section className="grid gap-6 md:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-semibold mb-3">Nous venons vous chercher à</h2>
-            <ul className="grid grid-cols-2 gap-1 list-disc pl-6 text-gray-700">
-              {city.localities.map((l) => <li key={l}>{l}</li>)}
-            </ul>
+            <h2 className="text-2xl font-semibold mb-3">Partout autour de {city.name}</h2>
+            <p className="text-gray-700">
+              Nous venons vous chercher à votre adresse dans toute l'entité de {city.fullName || city.name} et dans les communes alentour,
+              notamment à {city.localities.slice(0, 6).join(', ')}…
+            </p>
+            <p className="text-gray-700 mt-2">Indiquez simplement votre code postal dans le calculateur pour voir votre prix exact.</p>
           </div>
           <div>
             <h2 className="text-2xl font-semibold mb-3">Comment ça se passe ?</h2>

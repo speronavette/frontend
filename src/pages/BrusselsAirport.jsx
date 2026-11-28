@@ -6,6 +6,7 @@ const fromPrice = (price) => (isPromoActive() ? applyPromo(price) : price);
 const promoSuffix = (price) => (isPromoActive() ? ` en prix promo pour toute navette jusqu'au 31/03/2027 réservée à partir du 26/11/2026 (${price}€ hors promo)` : '');
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import CityLinks from '../components/CityLinks';
 import TrustHighlights, { FeaturedReviews } from '../components/TrustHighlights';
 import { ArrowRight, CheckCircle, Clock, MapPin, Shield, Users, Phone, Star, Plane, Car, Mail, Info, ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -243,8 +244,8 @@ const BrusselsAirport = () => {
   return (
     <>
       <SEO
-        title={`Navette aéroport Bruxelles-Zaventem dès ${fromPrice(106)} €`}
-        description={`Navette vers l'aéroport de Bruxelles-Zaventem depuis le Hainaut. Trajet 50-70 min, service 24/7, dès ${fromPrice(106)}€. Évitez le stress du parking et des transports.`}
+        title={`Navette Charleroi – Zaventem à domicile dès ${fromPrice(106)} €`}
+        description={`De votre domicile dans le Hainaut jusqu'à Brussels Airport (Zaventem) : prix fixe dès ${fromPrice(106)} €, 24h/24, chauffeur qui suit votre vol au retour.`}
         keywords="navette bruxelles zaventem, transport zaventem charleroi, navette aéroport bruxelles, taxi zaventem hainaut, transfert bru airport"
         canonicalUrl="https://spero-navette.be/navette-aeroport-bruxelles-zaventem"
       >
@@ -267,7 +268,7 @@ const BrusselsAirport = () => {
         <section className="mb-12">
           <div className="bg-white rounded-lg shadow-xl p-8">
             <h1 className="text-4xl font-bold text-spero mb-4 text-center">
-              Navette Aéroport Bruxelles-Zaventem
+              Navette aéroport Bruxelles-Zaventem depuis Charleroi et le Hainaut
             </h1>
             <p className="text-xl text-center text-gray-700 max-w-3xl mx-auto mb-6">
               Transfert privé et partagé depuis <strong>Charleroi, Nivelles, Chapelle-lez-Herlaimont, Sambreville</strong> et tout le Hainaut vers l'aéroport de Bruxelles-Zaventem
@@ -693,6 +694,8 @@ const BrusselsAirport = () => {
           </div>
         </section>
 
+        <CityLinks airport="BRU" />
+
         {/* Zones desservies */}
         <section className="mb-12">
           <div className="bg-white rounded-lg shadow-lg p-8">
@@ -808,7 +811,7 @@ const BrusselsAirport = () => {
         <section className="mb-12">
           <div className="bg-white rounded-lg shadow-lg p-8">
             <h2 className="text-2xl font-semibold text-spero mb-6 text-center">
-              SPERO NAVETTE : votre partenaire de confiance depuis Charleroi
+              Une société locale, basée à Mont-sur-Marchienne
             </h2>
             
             <div className="grid md:grid-cols-3 gap-8">

@@ -2,6 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { pricesDB, isPromoActive, applyPromo } from '../data/prices';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import CityLinks from '../components/CityLinks';
+
+// Prix « à partir de » depuis le Grand Charleroi vers l'aéroport de Charleroi (promo comprise)
+const CRL_FROM = isPromoActive() ? applyPromo(pricesDB['6000-CRL']) : pricesDB['6000-CRL'];
 import { ArrowRight, CheckCircle, Clock, MapPin, Shield, Users, Phone, Star, Plane, Car, Mail, Info, ChevronLeft, ChevronRight } from '../components/Icons';
 
 // Données structurées optimisées pour le SEO - Focus Wallonie vers Charleroi
@@ -425,8 +429,8 @@ const CharleroiAirport = () => {
   return (
     <>
 <SEO
-  title="Navette aéroport Charleroi depuis la Wallonie"
-  description="Navette aéroport Charleroi depuis toute la Wallonie : Namur (30min), Liège (50min), Mons (40min). Service 24h/7, prix fixes, transferts directs. Réservez maintenant !"
+  title={`Navette aéroport Charleroi à domicile, dès ${CRL_FROM} €`}
+  description={`De votre porte au terminal de Charleroi (CRL) : prix fixe dès ${CRL_FROM} € depuis le Grand Charleroi, 24h/24, sans souci de parking.`}
   keywords="navette aéroport charleroi wallonie, transfert charleroi depuis namur, navette charleroi liège, taxi aéroport charleroi mons, transport charleroi brussels south, navette charleroi tournai"
   canonicalUrl="https://spero-navette.be/navette-aeroport-charleroi"
 >
@@ -446,7 +450,7 @@ const CharleroiAirport = () => {
         <section className="mb-12">
           <div className="bg-white rounded-lg shadow-xl p-8">
             <h1 className="text-4xl font-bold text-spero mb-6 text-center leading-tight">
-              Navette Aéroport Charleroi – Transfert 24/7 depuis toute la Wallonie (Namur, Liège, Mons, …)
+              Navette aéroport Charleroi depuis votre domicile
             </h1>
             
             {/* Breadcrumb invisible mais SEO */}
@@ -572,6 +576,8 @@ const CharleroiAirport = () => {
         </section>
 
         {/* Avis Google Carousel - Intégré */}
+        <CityLinks airport="CRL" />
+
         <section className="mb-12">
           <div className="bg-white rounded-lg shadow-lg p-8">
             <h2 className="text-3xl font-bold text-spero mb-6 text-center flex items-center justify-center">
@@ -807,7 +813,7 @@ const CharleroiAirport = () => {
         <section className="mb-12">
           <div className="bg-gradient-to-br from-gray-50 to-white rounded-lg shadow-lg p-8">
             <h2 className="text-3xl font-bold text-spero mb-6 text-center">
-              Pourquoi choisir une navette plutôt que d'autres options ?
+              Navette, parking ou taxi : que coûte vraiment votre trajet vers Charleroi ?
             </h2>
             
             <div className="grid md:grid-cols-3 gap-6">

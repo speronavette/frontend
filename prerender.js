@@ -30,10 +30,14 @@ const routes = [
   '/blog/erreurs-voyageurs-comment-eviter',
   '/blog/heures-pointe-rentre-eviter-bouchons-trajet-aeroport',
   '/blog/reserver-navette-wallonie-avantages',
-  '/blog/check-list-avant-depart-aeroport'
-  // Pages anglaises à rajouter quand EN_LIVE = true (src/data/enTransfers.js) :
-  // '/en', '/en/charleroi-airport-to-brussels', '/en/charleroi-airport-to-bruges',
-  // '/en/charleroi-airport-to-ghent', '/en/charleroi-airport-to-antwerp', '/en/charleroi-airport-to-namur'
+  '/blog/check-list-avant-depart-aeroport',
+  // Pages anglaises (à retirer si EN_LIVE repasse à false dans src/data/enTransfers.js)
+  '/en',
+  '/en/charleroi-airport-to-brussels',
+  '/en/charleroi-airport-to-bruges',
+  '/en/charleroi-airport-to-ghent',
+  '/en/charleroi-airport-to-antwerp',
+  '/en/charleroi-airport-to-namur'
 ];
 
 /**

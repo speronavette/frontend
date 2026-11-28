@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import TrustHighlights, { FeaturedReviews } from '../components/TrustHighlights';
+import CityLinks from '../components/CityLinks';
 import { calculatePrice, isPromoActive } from '../data/prices';
 import { postalCodesDB } from '../data/postalCodes';
 
@@ -252,8 +253,8 @@ function Home() {
   return (
     <>
       <SEO
-  title="Navette aéroport Charleroi, Bruxelles & Paris"
-  description="Service de navette aéroport depuis le Hainaut vers Bruxelles, Charleroi, Paris CDG. Transport 24/7, tarifs compétitifs, 393 avis 4,9/5. Devis gratuit en ligne !"
+  title="Navette aéroport à domicile depuis le Hainaut"
+  description="Navette aéroport de votre porte jusqu'à Charleroi, Bruxelles-Zaventem ou Paris. Prix fixe calculé en ligne, 24h/24, 4,9/5 sur 393 avis Google."
   keywords="navette aéroport, transport aéroport hainaut, navette charleroi, navette bruxelles, navette paris cdg, taxi aéroport belgique, transfert aéroport charleroi"
   canonicalUrl="https://spero-navette.be/">
         <script type="application/ld+json">
@@ -278,9 +279,9 @@ function Home() {
           )}
           <div className="bg-white rounded-lg border-2 border-spero/20 shadow-xl">
             <div className="p-8">
-              <h2 className="text-2xl font-semibold text-center mb-6">
+              <p className="text-2xl font-semibold text-center mb-6">
                 Calculez le prix de votre navette aéroport
-              </h2>
+              </p>
               
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
@@ -384,8 +385,12 @@ function Home() {
         {/* ========== HERO SECTION ========== */}
         <section className="mb-12">
           <h1 className="text-4xl font-bold text-spero mb-4 text-center">
-            Navette Aéroport Charleroi - Bruxelles - Paris
+            Votre navette aéroport, de votre porte au terminal
           </h1>
+          <p className="text-lg text-center text-gray-700 max-w-3xl mx-auto mb-4">
+            Depuis Charleroi, la Botte du Hainaut et toute la Wallonie, nous venons vous chercher à domicile et vous déposons à
+            l'aéroport de Charleroi, de Bruxelles-Zaventem ou de Paris. Prix fixe, sans surprise, 24h/24.
+          </p>
           <p className="text-xl text-center text-gray-700 max-w-3xl mx-auto mb-4">
             Service professionnel de navette aéroport depuis le <strong>Grand Charleroi</strong> et tout le Hainaut
           </p>
@@ -410,6 +415,8 @@ function Home() {
             </p>
           </div>
         </section>
+
+        <CityLinks airport="CRL" title="Navette aéroport depuis votre commune" />
 
         {/* ========== AVANTAGES CLÉS ========== */}
         <section className="mb-16">

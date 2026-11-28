@@ -4,7 +4,7 @@
 
 // Mettre à true quand Stripe est validé et les vraies clés en place :
 // affiche le lien EN dans le menu et laisse Google indexer les pages anglaises.
-export const EN_LIVE = false;
+export const EN_LIVE = true;
 
 export const EN_DESTINATIONS = [
   {

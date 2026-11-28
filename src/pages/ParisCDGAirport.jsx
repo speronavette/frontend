@@ -1,6 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { calculatePrice, isPromoActive, applyPromo } from '../data/prices';
+
+// Prix depuis Charleroi (promo comprise) et prix par personne pour une famille de 4
+const withPromo = (p) => (isPromoActive() ? applyPromo(p) : p);
+const CDG_FROM = withPromo(calculatePrice('6000', 'CDG', 1).sharedPrice);
+const CDG_FAMILY = withPromo(calculatePrice('6000', 'CDG', 4).sharedPrice);
+const CDG_PER_PERSON = Math.round(CDG_FAMILY / 4);
 import { ArrowRight, CheckCircle, Clock, MapPin, Shield, Users, Phone, Star, Plane, Car, Mail, Info } from 'lucide-react';
 
 // Données structurées optimisées pour le SEO de Paris CDG
@@ -91,8 +98,8 @@ const ParisCDGAirport = () => {
   return (
     <>
       <SEO
-  title="Navette Belgique – Paris CDG en direct"
-  description="Navette Belgique → Paris Charles de Gaulle. Trajet direct 3h, alternative économique au train. Porte-à-porte sans correspondance. Devis gratuit en ligne."
+  title="Navette Charleroi – Paris CDG à domicile"
+  description={`De votre domicile en Belgique jusqu'à Paris-Charles-de-Gaulle (Roissy), sans train ni correspondance. Prix fixe par véhicule, dès ${CDG_FROM} € depuis Charleroi.`}
   keywords="navette paris cdg belgique, transport belgique paris, navette charleroi paris cdg, alternative train paris, transfert paris charles de gaulle, navette longue distance"
   canonicalUrl="https://spero-navette.be/navette-aeroport-paris-cdg"
       >
@@ -109,7 +116,7 @@ const ParisCDGAirport = () => {
         <section className="mb-12">
           <div className="bg-white rounded-lg shadow-xl p-8">
             <h1 className="text-4xl font-bold text-spero mb-4 text-center">
-              Navette Aéroport Paris Charles de Gaulle
+              Navette aéroport Paris-Charles-de-Gaulle depuis la Belgique
             </h1>
             <p className="text-xl text-center text-gray-700 max-w-3xl mx-auto mb-6">
               Service de transport longue distance depuis <strong>tout le Hainaut</strong> vers l'aéroport de Paris CDG
@@ -199,12 +206,17 @@ const ParisCDGAirport = () => {
           <div className="bg-white rounded-lg shadow-lg p-8">
             <h2 className="text-2xl font-semibold text-spero mb-6 flex items-center">
               <Car className="h-6 w-6 mr-3" />
-              Notre service de navette vers Paris CDG
+              Navette, train ou voiture : comment rejoindre Roissy depuis Charleroi ?
             </h2>
             <p className="text-gray-700 mb-6">
               Spero Navette vous propose un service de transport longue distance confortable et économique depuis 
               votre domicile dans le Hainaut vers l'aéroport de Paris Charles de Gaulle. Notre service est une 
               excellente alternative au train, particulièrement pour les petits groupes.
+            </p>
+            <p className="text-gray-700 mb-6 p-4 bg-spero/10 rounded-lg">
+              <strong>Prix par personne :</strong> depuis Charleroi, une famille de 4 paie {CDG_FAMILY} € pour le véhicule,
+              soit environ <strong>{CDG_PER_PERSON} € par personne</strong>, bagages compris et sans correspondance.
+              Nous desservons aussi <strong>Paris Orly</strong>.
             </p>
 
             <h3 className="font-semibold mb-3">Pourquoi choisir notre navette ?</h3>
