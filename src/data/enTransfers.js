@@ -119,11 +119,40 @@ export const getEnPrice = (key, passengers) => {
   return n <= 4 ? d.small : d.large;
 };
 
-// Aller-retour : 2 trajets -5 %, arrondi à l'euro inférieur (identique au serveur)
-export const getEnTotal = (key, passengers, roundTrip) => {
+// Supplément fêtes (identique au serveur) : +50 % du 24/12 à 14h00 au 25/12 inclus
+// et du 31/12 à 14h00 au 01/01 inclus, selon l'heure de prise en charge.
+export const EN_HOLIDAY_SURCHARGE = 0.5;
+
+export const isEnHolidaySurcharge = (date, time) => {
+  const md = String(date || '').slice(5, 10);
+  const t = String(time || '');
+  return (md === '12-24' && t >= '14:00') || md === '12-25'
+    || (md === '12-31' && t >= '14:00') || md === '01-01';
+};
+
+// Devis : supplément trajet par trajet, puis remise aller-retour -5 % arrondie à l'euro inférieur (identique au serveur)
+// legs = [{ date, time }] : 1 trajet, ou 2 pour un aller-retour (arrivée puis départ)
+export const getEnQuote = (key, passengers, roundTrip, legs = []) => {
   const one = getEnPrice(key, passengers);
   if (one === null) return null;
-  return roundTrip ? Math.floor(Math.round(one * 2 * (1 - EN_ROUND_TRIP_DISCOUNT) * 100) / 100) : one;
+  const count = roundTrip ? 2 : 1;
+  const surcharged = [];
+  const legPrices = [];
+  for (let i = 0; i < count; i += 1) {
+    const leg = legs[i] || {};
+    const s = isEnHolidaySurcharge(leg.date, leg.time);
+    surcharged.push(s);
+    legPrices.push(s ? Math.round(one * (1 + EN_HOLIDAY_SURCHARGE)) : one);
+  }
+  const sum = legPrices.reduce((a, b) => a + b, 0);
+  const total = roundTrip ? Math.floor(Math.round(sum * (1 - EN_ROUND_TRIP_DISCOUNT) * 100) / 100) : sum;
+  return { total, fullPrice: sum, legPrices, surcharged, hasSurcharge: surcharged.some(Boolean) };
+};
+
+// Prix total (sans dates : prix normal, sans supplément)
+export const getEnTotal = (key, passengers, roundTrip, legs) => {
+  const q = getEnQuote(key, passengers, roundTrip, legs);
+  return q ? q.total : null;
 };
 
 export const EN_PHONE = '+32 490 19 79 14';

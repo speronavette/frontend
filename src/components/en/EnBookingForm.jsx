@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useMemo, useState } from 'react';
-import { EN_DESTINATIONS, EN_MIN_HOURS_AHEAD, EN_PHONE, EN_PHONE_HREF, EN_EMAIL, EN_WHATSAPP_HREF, getEnTotal } from '../../data/enTransfers';
+import { EN_DESTINATIONS, EN_MIN_HOURS_AHEAD, EN_PHONE, EN_PHONE_HREF, EN_EMAIL, EN_WHATSAPP_HREF, getEnQuote } from '../../data/enTransfers';
 
 import trackEnConversion from '../../utils/trackEnConversion';
 const EnPayment = lazy(() => import('./EnPayment'));
@@ -38,8 +38,15 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
 
   const roundTrip = form.tripType === 'roundTrip';
   const isOther = form.destination === 'other';
-  const price = useMemo(() => getEnTotal(form.destination, form.passengers, roundTrip), [form.destination, form.passengers, roundTrip]);
-  const fullPrice = useMemo(() => (roundTrip ? getEnTotal(form.destination, form.passengers, false) * 2 : null), [form.destination, form.passengers, roundTrip]);
+  const quote = useMemo(() => getEnQuote(
+    form.destination, form.passengers, roundTrip,
+    roundTrip
+      ? [{ date: form.date, time: form.time }, { date: form.returnDate, time: form.returnTime }]
+      : [{ date: form.date, time: form.time }]
+  ), [form.destination, form.passengers, roundTrip, form.date, form.time, form.returnDate, form.returnTime]);
+  const price = quote ? quote.total : null;
+  const fullPrice = quote && roundTrip ? quote.fullPrice : null;
+  const holiday = !!quote?.hasSurcharge;
   const dest = EN_DESTINATIONS.find((d) => d.key === form.destination) || { name: 'your destination' };
   const fromAirport = roundTrip || form.direction === 'fromAirport';
 
@@ -272,6 +279,11 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
         </div>
         <p className="text-sm text-gray-700">No night surcharge · luggage included</p>
       </div>
+
+      <p className={holiday ? 'text-sm p-3 rounded-md border-2 border-amber-300 bg-amber-50 text-amber-900' : 'text-xs text-gray-600'} role={holiday ? 'status' : undefined}>
+        {holiday && <strong>🎄 Holiday surcharge of 50% included in the price above. </strong>}
+        A 50% surcharge applies to transfers on Christmas Eve from 2 pm, Christmas Day, New Year&apos;s Eve from 2 pm and New Year&apos;s Day. It is calculated automatically.
+      </p>
 
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" name="acceptTerms" checked={form.acceptTerms} onChange={set} required className="mt-1 h-4 w-4" />
