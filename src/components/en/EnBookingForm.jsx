@@ -7,6 +7,16 @@ const EnPayment = lazy(() => import('./EnPayment'));
 const field = 'w-full p-3 border border-gray-300 rounded-md bg-white';
 const label = 'block mb-1 text-sm font-medium text-gray-800';
 
+// Jours calendaires entre aujourd'hui (Bruxelles) et la date choisie (même règle que le serveur)
+const EN_SHORT_NOTICE_DAYS = 3;
+const daysUntil = (dateStr) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || '')) return null;
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Brussels' });
+  const [y1, m1, d1] = today.split('-').map(Number);
+  const [y2, m2, d2] = dateStr.split('-').map(Number);
+  return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+};
+
 const tomorrow = () => {
   const d = new Date();
   d.setDate(d.getDate() + 1);
@@ -29,7 +39,8 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
     firstName: '', lastName: '', email: '', phone: '',
     luggageCount: 2, childSeatsCount: 0, boosterSeatsCount: 0,
     notes: '',
-    acceptTerms: false
+    acceptTerms: false,
+    shortNoticeCode: ''
   });
   const [step, setStep] = useState('details'); // details | payment | done
   const [busy, setBusy] = useState(false);
@@ -47,6 +58,9 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
   const price = quote ? quote.total : null;
   const fullPrice = quote && roundTrip ? quote.fullPrice : null;
   const holiday = !!quote?.hasSurcharge;
+  const days = daysUntil(form.date);
+  const shortNotice = days !== null && days < EN_SHORT_NOTICE_DAYS;
+  const shortNoticeBlocked = shortNotice && !form.shortNoticeCode.trim();
   const dest = EN_DESTINATIONS.find((d) => d.key === form.destination) || { name: 'your destination' };
   const fromAirport = roundTrip || form.direction === 'fromAirport';
 
@@ -81,7 +95,8 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
           childSeatsCount: Number(form.childSeatsCount),
           boosterSeatsCount: Number(form.boosterSeatsCount),
           notes: form.notes,
-          acceptTerms: form.acceptTerms
+          acceptTerms: form.acceptTerms,
+          shortNoticeCode: shortNotice ? form.shortNoticeCode.trim() : ''
         })
       });
       const data = await res.json().catch(() => ({}));
@@ -201,6 +216,20 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
           <label htmlFor="time" className={label}>{fromAirport ? 'Scheduled landing time (local time)' : 'Flight departure time (local time)'}</label>
           <input id="time" type="time" name="time" value={form.time} onChange={set} required className={field} />
         </div>
+        {shortNotice && (
+          <div className="sm:col-span-2 p-4 rounded-md border-2 border-amber-300 bg-amber-50 text-amber-900" role="status">
+            <p className="font-semibold mb-1">Transfer within the next 2 days?</p>
+            <p className="text-sm mb-3">
+              Online booking closes 3 days before the transfer. Message us on WhatsApp to check if we are still available.
+              If we are, we will send you a code to book and pay here.
+            </p>
+            <a href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center px-4 py-2 mb-3 rounded-md bg-green-600 text-white font-semibold">
+              Check availability on WhatsApp
+            </a>
+            <label htmlFor="shortNoticeCode" className={label}>Code received from us</label>
+            <input id="shortNoticeCode" type="text" name="shortNoticeCode" autoComplete="off" maxLength={30} value={form.shortNoticeCode} onChange={set} className={field} placeholder="Enter your code" />
+          </div>
+        )}
         <div className="sm:col-span-2">
           <label htmlFor="flightNumber" className={label}>{fromAirport ? 'Flight number' : 'Flight number (optional)'}</label>
           <input id="flightNumber" name="flightNumber" value={form.flightNumber} onChange={set} required={fromAirport} maxLength={10} placeholder="e.g. FR1234" className={field} />
@@ -296,7 +325,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
 
       {error && <p className="text-sm text-red-700" role="alert">{error}</p>}
 
-      <button type="submit" disabled={busy} className="w-full sm:w-auto px-8 py-3 rounded-md bg-spero text-white font-semibold text-lg disabled:opacity-60">
+      <button type="submit" disabled={busy || shortNoticeBlocked} className="w-full sm:w-auto px-8 py-3 rounded-md bg-spero text-white font-semibold text-lg disabled:opacity-60">
         {busy ? 'Please wait…' : `Continue to payment — €${price}`}
       </button>
       <p className="text-xs text-gray-600">Online bookings at least {EN_MIN_HOURS_AHEAD} hours before pick-up. Last-minute transfer? Call <a className="underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.</p>
