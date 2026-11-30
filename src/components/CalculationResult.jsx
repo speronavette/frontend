@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { PROMO, isPromoActive, applyPromo } from '../data/prices';
+import { PROMO, isPromoActive, calculatePriceWithPromo } from '../data/prices';
 
 // Importez la liste des aéroports
 const airports = [
@@ -21,7 +21,10 @@ function CalculationResult() {
   const { passengers, postalCode, commune, destination, prices, noPriceFound } = location.state || {};
   const { sharedPrice, privatePrice } = prices || { sharedPrice: 0, privatePrice: 0 };
   const promo = isPromoActive();
-  const promoSharedPrice = applyPromo(sharedPrice);
+  // Prix promo : remise sur le prix de base uniquement, suppléments passagers ajoutés ensuite
+  const promoSharedPrice = (postalCode && destination?.code)
+    ? calculatePriceWithPromo(postalCode, destination.code, passengers).sharedPrice
+    : sharedPrice;
 
   // Si aucun prix n'est trouvé
   if (noPriceFound) {

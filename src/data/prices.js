@@ -4471,9 +4471,9 @@ export const calculatePrice = (postalCode, airport, passengers) => {
       case 3: supplement = 6; break;
       case 4: supplement = 12; break;
       case 5: supplement = 18; break;
-      case 6: supplement = 30; break;
-      case 7: supplement = 42; break;
-      case 8: supplement = 54; break;
+      case 6: supplement = 36; break;
+      case 7: supplement = 48; break;
+      case 8: supplement = 60; break;
     }
   }
 

@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
-import { calculatePrice, isPromoActive, applyPromo } from '../data/prices';
+import { calculatePrice, calculatePriceWithPromo, isPromoActive, applyPromo } from '../data/prices';
 
 // Prix depuis Charleroi (promo comprise) et prix par personne pour une famille de 4
 const withPromo = (p) => (isPromoActive() ? applyPromo(p) : p);
 const CDG_FROM = withPromo(calculatePrice('6000', 'CDG', 1).sharedPrice);
-const CDG_FAMILY = withPromo(calculatePrice('6000', 'CDG', 4).sharedPrice);
+const CDG_FAMILY = isPromoActive() ? calculatePriceWithPromo('6000', 'CDG', 4).sharedPrice : calculatePrice('6000', 'CDG', 4).sharedPrice;
 const CDG_PER_PERSON = Math.round(CDG_FAMILY / 4);
 import { ArrowRight, CheckCircle, Clock, MapPin, Shield, Users, Phone, Star, Plane, Car, Mail, Info } from 'lucide-react';
 
