@@ -4429,9 +4429,13 @@ export const calculatePriceWithPromo = (postalCode, airport, passengers, date, t
   if (!base.sharedPrice || !isPromoDate(date)) {
     return withHolidaySurcharge({ ...base, originalSharedPrice: base.sharedPrice, originalPrivatePrice: base.privatePrice, promoApplied: false }, date, time);
   }
+  // La promo s'applique uniquement au prix de base du trajet ; les supplements passagers
+  // et le supplement voiture privee s'ajoutent ensuite sans remise (106 -> 99, puis + supplements)
+  const basePrice = pricesDB[`${postalCode}-${airport}`] || 0;
+  const discount = basePrice - applyPromo(basePrice);
   return withHolidaySurcharge({
-    sharedPrice: applyPromo(base.sharedPrice),
-    privatePrice: applyPromo(base.privatePrice),
+    sharedPrice: base.sharedPrice - discount,
+    privatePrice: base.privatePrice - discount,
     originalSharedPrice: base.sharedPrice,
     originalPrivatePrice: base.privatePrice,
     promoApplied: true
