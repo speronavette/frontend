@@ -2,6 +2,8 @@ import React, { lazy, Suspense, useMemo, useState } from 'react';
 import { EN_DESTINATIONS, EN_MIN_HOURS_AHEAD, EN_PHONE, EN_PHONE_HREF, EN_EMAIL, EN_WHATSAPP_HREF, getEnQuote } from '../../data/enTransfers';
 
 import trackEnConversion from '../../utils/trackEnConversion';
+import { bookingText } from '../../i18n/bookingTexts';
+import { IT_DESTINATIONS } from '../../data/itTransfers';
 const EnPayment = lazy(() => import('./EnPayment'));
 
 const field = 'w-full p-3 border border-gray-300 rounded-md bg-white';
@@ -23,7 +25,9 @@ const tomorrow = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
-export default function EnBookingForm({ defaultDestination = 'brussels' }) {
+export default function EnBookingForm({ defaultDestination = 'brussels', lang = 'en' }) {
+  const t = bookingText(lang);
+  const DESTS = lang === 'it' ? IT_DESTINATIONS : EN_DESTINATIONS;
   const [form, setForm] = useState({
     tripType: 'oneWay',
     direction: 'fromAirport',
@@ -61,7 +65,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
   const days = daysUntil(form.date);
   const shortNotice = days !== null && days < EN_SHORT_NOTICE_DAYS;
   const shortNoticeBlocked = shortNotice && !form.shortNoticeCode.trim();
-  const dest = EN_DESTINATIONS.find((d) => d.key === form.destination) || { name: 'your destination' };
+  const dest = DESTS.find((d) => d.key === form.destination) || { name: t.yourDestination };
   const fromAirport = roundTrip || form.direction === 'fromAirport';
 
   const set = (e) => {
@@ -96,11 +100,12 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
           boosterSeatsCount: Number(form.boosterSeatsCount),
           notes: form.notes,
           acceptTerms: form.acceptTerms,
-          shortNoticeCode: shortNotice ? form.shortNoticeCode.trim() : ''
+          shortNoticeCode: shortNotice ? form.shortNoticeCode.trim() : '',
+          lang
         })
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.clientSecret) throw new Error(data.message || 'Something went wrong. Please try again.');
+      if (!res.ok || !data.clientSecret) throw new Error(data.message || t.genericError);
       setPayment({ clientSecret: data.clientSecret, amount: data.amount, bookingReference: data.bookingReference });
       setStep('payment');
       window.scrollTo({ top: document.getElementById('book')?.offsetTop || 0, behavior: 'smooth' });
@@ -114,9 +119,9 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
   if (step === 'done') {
     return (
       <div className="p-6 rounded-lg border-2 border-green-200 bg-green-50 text-green-900" role="status">
-        <h3 className="text-xl font-bold mb-2">{payment.status === 'processing' ? 'Thank you — your payment is being processed' : 'Thank you — your transfer is booked'}</h3>
-        <p>{payment.status === 'processing' ? `Your payment of €${payment.amount} is being confirmed by your bank.` : `Your payment of €${payment.amount} has been received.`} Booking reference: <strong>{payment.bookingReference}</strong>.</p>
-        <p className="mt-2">A confirmation e-mail is on its way to <strong>{form.email}</strong>. If you don&apos;t see it within a few minutes, check your spam folder or call us on <a className="underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.</p>
+        <h3 className="text-xl font-bold mb-2">{t.doneTitle(payment.status === 'processing')}</h3>
+        <p>{t.donePaid(payment.status === 'processing', payment.amount)} {t.bookingRef}: <strong>{payment.bookingReference}</strong>.</p>
+        <p className="mt-2">{t.emailOnWay(form.email)} <a className="underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.</p>
       </div>
     );
   }
@@ -126,15 +131,16 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
       <div className="space-y-4">
         <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-sm">
           <p className="font-semibold text-base mb-1">
-            {roundTrip ? `Charleroi Airport ⇄ ${dest.name} (return trip)` : fromAirport ? `Charleroi Airport → ${dest.name}` : `${dest.name} → Charleroi Airport`} · €{payment.amount}
+            {roundTrip ? t.routeRound(dest.name) : fromAirport ? t.routeFrom(dest.name) : t.routeTo(dest.name)} · {t.eur(payment.amount)}
           </p>
-          <p>{roundTrip ? `Arrival ${form.date} at ${form.time} · Departure ${form.returnDate} at ${form.returnTime}` : `${form.date} at ${form.time}`} · {form.passengers} passenger(s) · ref. {payment.bookingReference}</p>
+          <p>{roundTrip ? t.summaryRound(form) : t.summaryOne(form)} · {t.passengersShort(form.passengers)} · {t.refShort} {payment.bookingReference}</p>
         </div>
-        <Suspense fallback={<p>Loading secure payment…</p>}>
+        <Suspense fallback={<p>{t.loadingPayment}</p>}>
           <EnPayment
             clientSecret={payment.clientSecret}
             amount={payment.amount}
             bookingReference={payment.bookingReference}
+            lang={lang}
             onPaid={(status) => {
               trackEnConversion({ bookingReference: payment.bookingReference, amount: payment.amount, destination: form.destination });
               setPayment((p) => ({ ...p, status }));
@@ -143,7 +149,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
             onBack={() => setStep('details')}
           />
         </Suspense>
-        <p className="text-xs text-gray-600">Payments are processed securely by Stripe. We never see or store your card details.</p>
+        <p className="text-xs text-gray-600">{t.stripeNote}</p>
       </div>
     );
   }
@@ -151,9 +157,9 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <fieldset>
-        <legend className={label}>Trip</legend>
+        <legend className={label}>{t.trip}</legend>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {[['oneWay', 'One way'], ['roundTrip', 'Return trip — save 5%']].map(([v, l]) => (
+          {[['oneWay', t.oneWay], ['roundTrip', t.roundTrip]].map(([v, l]) => (
             <label key={v} className={`flex items-center gap-2 p-3 border-2 rounded-md cursor-pointer ${form.tripType === v ? 'border-spero bg-spero/5' : 'border-gray-200'}`}>
               <input type="radio" name="tripType" value={v} checked={form.tripType === v} onChange={set} />
               {l}
@@ -164,9 +170,9 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
 
       {!roundTrip && (
         <fieldset>
-          <legend className={label}>Direction</legend>
+          <legend className={label}>{t.direction}</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[['fromAirport', 'From Charleroi Airport'], ['toAirport', 'To Charleroi Airport']].map(([v, l]) => (
+            {[['fromAirport', t.fromAirport], ['toAirport', t.toAirport]].map(([v, l]) => (
               <label key={v} className={`flex items-center gap-2 p-3 border-2 rounded-md cursor-pointer ${form.direction === v ? 'border-spero bg-spero/5' : 'border-gray-200'}`}>
                 <input type="radio" name="direction" value={v} checked={form.direction === v} onChange={set} />
                 {l}
@@ -178,14 +184,14 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="destination" className={label}>{fromAirport ? 'Destination' : 'Pick-up city'}</label>
+          <label htmlFor="destination" className={label}>{fromAirport ? t.destination : t.pickupCity}</label>
           <select id="destination" name="destination" value={form.destination} onChange={set} className={field}>
-            {EN_DESTINATIONS.map((d) => <option key={d.key} value={d.key}>{d.name}</option>)}
-            <option value="other">Other destination</option>
+            {DESTS.map((d) => <option key={d.key} value={d.key}>{d.name}</option>)}
+            <option value="other">{t.otherDestination}</option>
           </select>
         </div>
         <div>
-          <label htmlFor="passengers" className={label}>Passengers</label>
+          <label htmlFor="passengers" className={label}>{t.passengers}</label>
           <select id="passengers" name="passengers" value={form.passengers} onChange={set} className={field}>
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
@@ -194,11 +200,11 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
 
       {isOther ? (
         <div className="p-5 rounded-lg border-2 border-spero/30 bg-spero/5">
-          <h3 className="font-semibold text-lg mb-2">Another destination in Belgium or nearby?</h3>
-          <p className="text-gray-700 mb-4">Tell us your destination, date, flight and number of passengers and we will send you a fixed-price quote.</p>
+          <h3 className="font-semibold text-lg mb-2">{t.otherTitle}</h3>
+          <p className="text-gray-700 mb-4">{t.otherText}</p>
           <div className="flex flex-col sm:flex-row gap-3">
-            <a href={`mailto:${EN_EMAIL}?subject=${encodeURIComponent('Transfer quote from Charleroi Airport')}`} className="inline-flex justify-center px-5 py-3 rounded-md bg-spero text-white font-semibold">
-              E-mail {EN_EMAIL}
+            <a href={`mailto:${EN_EMAIL}?subject=${encodeURIComponent(t.otherMailSubject)}`} className="inline-flex justify-center px-5 py-3 rounded-md bg-spero text-white font-semibold">
+              {t.email} {EN_EMAIL}
             </a>
             <a href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center px-5 py-3 rounded-md border-2 border-spero text-spero font-semibold">
               WhatsApp {EN_PHONE}
@@ -209,84 +215,81 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
       <>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="date" className={label}>{fromAirport ? 'Arrival date' : 'Flight date'}</label>
+          <label htmlFor="date" className={label}>{fromAirport ? t.arrivalDate : t.flightDate}</label>
           <input id="date" type="date" name="date" min={tomorrow()} value={form.date} onChange={set} required className={field} />
         </div>
         <div>
-          <label htmlFor="time" className={label}>{fromAirport ? 'Scheduled landing time (local time)' : 'Flight departure time (local time)'}</label>
+          <label htmlFor="time" className={label}>{fromAirport ? t.landingTime : t.departureTime}</label>
           <input id="time" type="time" name="time" value={form.time} onChange={set} required className={field} />
         </div>
         {shortNotice && (
           <div className="sm:col-span-2 p-4 rounded-md border-2 border-amber-300 bg-amber-50 text-amber-900" role="status">
-            <p className="font-semibold mb-1">Transfer within the next 2 days?</p>
-            <p className="text-sm mb-3">
-              Online booking closes 3 days before the transfer. Message us on WhatsApp to check if we are still available.
-              If we are, we will send you a code to book and pay here.
-            </p>
+            <p className="font-semibold mb-1">{t.shortTitle}</p>
+            <p className="text-sm mb-3">{t.shortText}</p>
             <a href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center px-4 py-2 mb-3 rounded-md bg-green-600 text-white font-semibold">
-              Check availability on WhatsApp
+              {t.shortButton}
             </a>
-            <label htmlFor="shortNoticeCode" className={label}>Code received from us</label>
-            <input id="shortNoticeCode" type="text" name="shortNoticeCode" autoComplete="off" maxLength={30} value={form.shortNoticeCode} onChange={set} className={field} placeholder="Enter your code" />
+            <label htmlFor="shortNoticeCode" className={label}>{t.shortCode}</label>
+            <input id="shortNoticeCode" type="text" name="shortNoticeCode" autoComplete="off" maxLength={30} value={form.shortNoticeCode} onChange={set} className={field} placeholder={t.shortPlaceholder} />
           </div>
         )}
         <div className="sm:col-span-2">
-          <label htmlFor="flightNumber" className={label}>{fromAirport ? 'Flight number' : 'Flight number (optional)'}</label>
-          <input id="flightNumber" name="flightNumber" value={form.flightNumber} onChange={set} required={fromAirport} maxLength={10} placeholder="e.g. FR1234" className={field} />
+          <label htmlFor="flightNumber" className={label}>{fromAirport ? t.flightNumber : t.flightNumberOptional}</label>
+          <input id="flightNumber" name="flightNumber" value={form.flightNumber} onChange={set} required={fromAirport} maxLength={10} placeholder={t.flightPlaceholder} className={field} />
         </div>
       </div>
 
       {roundTrip && (
         <fieldset className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <legend className={`${label} sm:col-span-2`}>Departure transfer (back to Charleroi Airport)</legend>
+          <legend className={`${label} sm:col-span-2`}>{t.returnLegend}</legend>
           <div>
-            <label htmlFor="returnDate" className={label}>Departure flight date</label>
+            <label htmlFor="returnDate" className={label}>{t.returnDate}</label>
             <input id="returnDate" type="date" name="returnDate" min={form.date || tomorrow()} value={form.returnDate} onChange={set} required className={field} />
           </div>
           <div>
-            <label htmlFor="returnTime" className={label}>Departure flight time (local time)</label>
+            <label htmlFor="returnTime" className={label}>{t.returnTime}</label>
             <input id="returnTime" type="time" name="returnTime" value={form.returnTime} onChange={set} required className={field} />
           </div>
           <div className="sm:col-span-2">
-            <label htmlFor="returnFlightNumber" className={label}>Departure flight number (optional)</label>
-            <input id="returnFlightNumber" name="returnFlightNumber" value={form.returnFlightNumber} onChange={set} maxLength={10} placeholder="e.g. FR5678" className={field} />
+            <label htmlFor="returnFlightNumber" className={label}>{t.returnFlight}</label>
+            <input id="returnFlightNumber" name="returnFlightNumber" value={form.returnFlightNumber} onChange={set} maxLength={10} placeholder={t.returnFlightPlaceholder} className={field} />
           </div>
         </fieldset>
       )}
 
       <fieldset>
-        <legend className={label}>{roundTrip ? `Your address in ${dest.name} area (drop-off and pick-up)` : fromAirport ? `Drop-off address in ${dest.name} area` : `Pick-up address in ${dest.name} area`}</legend>
+        <legend className={label}>{roundTrip ? t.addressRound(dest.name) : fromAirport ? t.addressDrop(dest.name) : t.addressPick(dest.name)}</legend>
         <div className="grid grid-cols-6 gap-3">
-          <input aria-label="Street" name="street" value={form.street} onChange={set} required placeholder="Street" className={`${field} col-span-4`} />
-          <input aria-label="Number" name="number" value={form.number} onChange={set} required placeholder="No." className={`${field} col-span-2`} />
-          <input aria-label="Postcode" name="postalCode" value={form.postalCode} onChange={set} required pattern="\d{4}" inputMode="numeric" placeholder="Postcode" className={`${field} col-span-3`} />
-          <input aria-label="City" name="city" value={form.city} onChange={set} required placeholder="City" className={`${field} col-span-3`} />
+          <input aria-label={t.street} name="street" value={form.street} onChange={set} required placeholder={t.street} className={`${field} col-span-4`} />
+          <input aria-label={t.number} name="number" value={form.number} onChange={set} required placeholder={t.numberPlaceholder} className={`${field} col-span-2`} />
+          <input aria-label={t.postcode} name="postalCode" value={form.postalCode} onChange={set} required pattern="\d{4}" inputMode="numeric" placeholder={t.postcode} className={`${field} col-span-3`} />
+          <input aria-label={t.city} name="city" value={form.city} onChange={set} required placeholder={t.city} className={`${field} col-span-3`} />
         </div>
-        <p className="text-xs text-gray-600 mt-1">Your hotel or accommodation address in Belgium.</p>
+        <p className="text-xs text-gray-600 mt-1">{t.addressHint}</p>
       </fieldset>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div><label htmlFor="firstName" className={label}>First name</label><input id="firstName" name="firstName" value={form.firstName} onChange={set} required className={field} /></div>
-        <div><label htmlFor="lastName" className={label}>Last name</label><input id="lastName" name="lastName" value={form.lastName} onChange={set} required className={field} /></div>
-        <div><label htmlFor="email" className={label}>E-mail</label><input id="email" type="email" name="email" value={form.email} onChange={set} required className={field} /></div>
-        <div><label htmlFor="phone" className={label}>Mobile phone (with country code)</label><input id="phone" type="tel" name="phone" value={form.phone} onChange={set} required placeholder="+44 …" className={field} /></div>
+        <div><label htmlFor="firstName" className={label}>{t.firstName}</label><input id="firstName" name="firstName" value={form.firstName} onChange={set} required className={field} /></div>
+        <div><label htmlFor="lastName" className={label}>{t.lastName}</label><input id="lastName" name="lastName" value={form.lastName} onChange={set} required className={field} /></div>
+        <div><label htmlFor="email" className={label}>{t.email}</label><input id="email" type="email" name="email" value={form.email} onChange={set} required className={field} /></div>
+        <div><label htmlFor="phone" className={label}>{t.phone}</label><input id="phone" type="tel" name="phone" value={form.phone} onChange={set} required placeholder={t.phonePlaceholder} className={field} /></div>
       </div>
 
       <div className="grid grid-cols-3 gap-4">
         <div>
-          <label htmlFor="luggageCount" className={label}>Suitcases</label>
+          <label htmlFor="luggageCount" className={label}>{t.suitcases}</label>
           <select id="luggageCount" name="luggageCount" value={form.luggageCount} onChange={set} className={field}>
             {Array.from({ length: 13 }, (_, i) => <option key={i} value={i}>{i}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="childSeatsCount" className={label}>Child seats</label>
+          <label htmlFor="childSeatsCount" className={label}>{t.childSeats}</label>
           <select id="childSeatsCount" name="childSeatsCount" value={form.childSeatsCount} onChange={set} className={field}>
             {[0, 1, 2].map((i) => <option key={i} value={i}>{i}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="boosterSeatsCount" className={label}>Booster seats</label>
+          <label htmlFor="boosterSeatsCount" className={label}>{t.boosterSeats}</label>
           <select id="boosterSeatsCount" name="boosterSeatsCount" value={form.boosterSeatsCount} onChange={set} className={field}>
             {[0, 1, 2].map((i) => <option key={i} value={i}>{i}</option>)}
           </select>
@@ -294,41 +297,40 @@ export default function EnBookingForm({ defaultDestination = 'brussels' }) {
       </div>
 
       <div>
-        <label htmlFor="notes" className={label}>Anything we should know? (optional)</label>
+        <label htmlFor="notes" className={label}>{t.notes}</label>
         <textarea id="notes" name="notes" rows="2" maxLength={500} value={form.notes} onChange={set} className={field} />
       </div>
 
       <div className="p-4 rounded-lg bg-spero/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <p className="text-sm text-gray-700">{roundTrip ? 'Return trip (2 transfers) · 5% off' : 'Private transfer'} · price per vehicle · {Number(form.passengers) <= 4 ? '1–4 passengers' : '5–8 passengers'}</p>
+          <p className="text-sm text-gray-700">{roundTrip ? t.priceLineRound : t.priceLineOne} · {t.perVehicle} · {Number(form.passengers) <= 4 ? t.pax14 : t.pax58}</p>
           <p className="text-2xl font-bold text-gray-900">
-            €{price}
-            {roundTrip && <span className="ml-2 text-base font-normal text-gray-500 line-through">€{fullPrice}</span>}
+            {t.eur(price)}
+            {roundTrip && <span className="ml-2 text-base font-normal text-gray-500 line-through">{t.eur(fullPrice)}</span>}
           </p>
         </div>
-        <p className="text-sm text-gray-700">No night surcharge · luggage included</p>
+        <p className="text-sm text-gray-700">{t.noNight}</p>
       </div>
 
       <p className={holiday ? 'text-sm p-3 rounded-md border-2 border-amber-300 bg-amber-50 text-amber-900' : 'text-xs text-gray-600'} role={holiday ? 'status' : undefined}>
-        {holiday && <strong>🎄 Holiday surcharge of 50% included in the price above. </strong>}
-        A 50% surcharge applies to transfers on Christmas Eve from 2 pm, Christmas Day, New Year&apos;s Eve from 2 pm and New Year&apos;s Day. It is calculated automatically.
+        {holiday && <strong>{t.holidayIncluded}</strong>}
+        {t.holidayInfo}
       </p>
 
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" name="acceptTerms" checked={form.acceptTerms} onChange={set} required className="mt-1 h-4 w-4" />
         <span>
-          I accept the cancellation policy: full refund more than 48 hours before pick-up, 50% refund between 48 and 24 hours,
-          no refund less than 24 hours before pick-up or in case of no-show.
-          {roundTrip && ' For a return trip, if either transfer is cancelled less than 24 hours before its pick-up or is a no-show, the whole return trip is non-refundable.'}
+          {t.terms}
+          {roundTrip && t.termsRound}
         </span>
       </label>
 
       {error && <p className="text-sm text-red-700" role="alert">{error}</p>}
 
       <button type="submit" disabled={busy || shortNoticeBlocked} className="w-full sm:w-auto px-8 py-3 rounded-md bg-spero text-white font-semibold text-lg disabled:opacity-60">
-        {busy ? 'Please wait…' : `Continue to payment — €${price}`}
+        {busy ? t.wait : t.continuePay(price)}
       </button>
-      <p className="text-xs text-gray-600">Online bookings at least {EN_MIN_HOURS_AHEAD} hours before pick-up. Last-minute transfer? Call <a className="underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.</p>
+      <p className="text-xs text-gray-600">{t.minHours(EN_MIN_HOURS_AHEAD)} <a className="underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.</p>
       </>
       )}
     </form>

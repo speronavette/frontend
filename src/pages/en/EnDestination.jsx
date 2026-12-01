@@ -5,6 +5,7 @@ import EnBookingForm from '../../components/en/EnBookingForm';
 import { EN_LIVE } from '../../data/enTransfers';
 import { EN_DESTINATIONS, EN_PHONE, EN_PHONE_HREF } from '../../data/enTransfers';
 import { WhyUs, PriceTable, Cancellation, Faq, faqJsonLd } from './EnShared';
+import { IT_DESTINATIONS, itPath } from '../../data/itTransfers';
 
 const EnDestination = () => {
   const { route } = useParams();
@@ -44,6 +45,7 @@ const EnDestination = () => {
         description={`Private transfer from Charleroi Airport (CRL) to ${d.name}: €${d.small} for 1–4 passengers, €${d.large} for 5–8, per vehicle. Your driver waits for you. Book online.`}
         keywords={`Charleroi airport to ${d.name}, Charleroi airport ${d.name} transfer, taxi Charleroi airport ${d.name}, CRL ${d.name}`}
         canonicalUrl={url}
+        alternates={{ en: url, it: `https://spero-navette.be${itPath(IT_DESTINATIONS.find((x) => x.key === d.key))}` }}
         isEnglish
       >
         <html lang="en" />

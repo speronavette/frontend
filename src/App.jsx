@@ -25,6 +25,8 @@ const EnHome = lazy(() => import('./pages/en/EnHome'));
 const CityPage = lazy(() => import('./pages/CityPage'));
 const EnDestination = lazy(() => import('./pages/en/EnDestination'));
 const EnBookingConfirmed = lazy(() => import('./pages/en/EnBookingConfirmed'));
+const ItHome = lazy(() => import('./pages/it/ItHome'));
+const ItDestination = lazy(() => import('./pages/it/ItDestination'));
 
 
 // Pages spécialisées avec preload
@@ -99,6 +101,30 @@ const GoogleAnalytics = memo(() => {
 const Navigation = memo(() => {
   const { pathname } = useLocation();
   const isEn = pathname === '/en' || pathname.startsWith('/en/');
+  const isIt = pathname === '/it' || pathname.startsWith('/it/');
+  if (isIt) {
+    return (
+      <nav className="bg-spero text-white p-4" aria-label="Navigazione principale">
+        <div className="max-w-6xl mx-auto flex flex-wrap gap-y-2 justify-between items-center px-4">
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <Link to="/it" className="hover:text-opacity-80">Transfer aeroporto</Link>
+            <Link to="/it/aeroporto-charleroi-bruxelles" className="hover:text-opacity-80">Bruxelles</Link>
+            <Link to="/it/aeroporto-charleroi-bruges" className="hover:text-opacity-80">Bruges</Link>
+            <Link to="/it/aeroporto-charleroi-gand" className="hover:text-opacity-80">Gand</Link>
+            <Link to="/it/aeroporto-charleroi-anversa" className="hover:text-opacity-80">Anversa</Link>
+            <Link to="/it/aeroporto-charleroi-namur" className="hover:text-opacity-80">Namur</Link>
+          </div>
+          <div className="text-sm font-semibold" aria-label="Lingua">
+            <Link to="/" lang="fr" className="opacity-80 hover:opacity-100">FR</Link>
+            <span className="mx-2" aria-hidden="true">|</span>
+            <Link to="/en" lang="en" className="opacity-80 hover:opacity-100">EN</Link>
+            <span className="mx-2" aria-hidden="true">|</span>
+            <span aria-current="true">IT</span>
+          </div>
+        </div>
+      </nav>
+    );
+  }
   if (isEn) {
     return (
       <nav className="bg-spero text-white p-4" aria-label="Main navigation">
@@ -115,6 +141,8 @@ const Navigation = memo(() => {
             <Link to="/" lang="fr" className="opacity-80 hover:opacity-100">FR</Link>
             <span className="mx-2" aria-hidden="true">|</span>
             <span aria-current="true">EN</span>
+            <span className="mx-2" aria-hidden="true">|</span>
+            <Link to="/it" lang="it" className="opacity-80 hover:opacity-100">IT</Link>
           </div>
         </div>
       </nav>
@@ -136,6 +164,8 @@ const Navigation = memo(() => {
             <span aria-current="true">FR</span>
             <span className="mx-2" aria-hidden="true">|</span>
             <Link to="/en" lang="en" className="opacity-80 hover:opacity-100">EN</Link>
+            <span className="mx-2" aria-hidden="true">|</span>
+            <Link to="/it" lang="it" className="opacity-80 hover:opacity-100">IT</Link>
           </div>
         )}
       </div>
@@ -284,6 +314,11 @@ function App() {
               <Route path="/en" element={<EnHome />} />
               <Route path="/en/:route" element={<EnDestination />} />
               <Route path="/en/booking-confirmed" element={<EnBookingConfirmed />} />
+
+              {/* Pages italiennes */}
+              <Route path="/it" element={<ItHome />} />
+              <Route path="/it/:route" element={<ItDestination />} />
+              <Route path="/it/prenotazione-confermata" element={<EnBookingConfirmed lang="it" />} />
             </Routes>
           </Suspense>
         </main>

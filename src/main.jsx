@@ -45,10 +45,18 @@ const AppWithRouter = (
   </React.StrictMode>
 );
 
-if (rootElement.hasChildNodes()) {
-  // Le contenu a été pré-rendu par react-snap
+// Page pré-rendue de CETTE adresse ? (URL canonique du HTML reçu = adresse visitée)
+// Les adresses sans page pré-rendue (/reservation, pages de confirmation…) reçoivent le HTML
+// de l'accueil : on l'efface et on affiche la page normalement, au lieu de la greffer dessus.
+const norm = (p) => (p || '/').replace(/\/+$/, '') || '/';
+const prerenderedPath = norm((document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '').replace(/^https?:\/\/[^/]+/, ''));
+const samePage = prerenderedPath === norm(window.location.pathname);
+
+if (rootElement.hasChildNodes() && samePage) {
+  // Le contenu a été pré-rendu pour cette page
   hydrate(AppWithRouter, rootElement);
 } else {
+  rootElement.innerHTML = '';
   // Render normal pour le dev
   ReactDOM.createRoot(rootElement).render(AppWithRouter);
 }

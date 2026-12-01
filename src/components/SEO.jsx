@@ -63,6 +63,8 @@ const SEO = ({
       {/* Balises hreflang pour le multilinguisme */}
       {alternates?.fr && <link rel="alternate" hrefLang="fr" href={alternates.fr} />}
       {alternates?.en && <link rel="alternate" hrefLang="en" href={alternates.en} />}
+      {alternates?.it && <link rel="alternate" hrefLang="it" href={alternates.it} />}
+      {alternates?.en && alternates?.it && <link rel="alternate" hrefLang="x-default" href={alternates.en} />}
       
       {/* Contenu supplémentaire si nécessaire (ex: JSON-LD) */}
       {children}

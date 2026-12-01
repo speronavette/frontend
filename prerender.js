@@ -37,7 +37,13 @@ const routes = [
   '/en/charleroi-airport-to-bruges',
   '/en/charleroi-airport-to-ghent',
   '/en/charleroi-airport-to-antwerp',
-  '/en/charleroi-airport-to-namur'
+  '/en/charleroi-airport-to-namur',
+  '/it',
+  '/it/aeroporto-charleroi-bruxelles',
+  '/it/aeroporto-charleroi-bruges',
+  '/it/aeroporto-charleroi-gand',
+  '/it/aeroporto-charleroi-anversa',
+  '/it/aeroporto-charleroi-namur'
 ];
 
 /**
@@ -88,8 +94,11 @@ async function prerender() {
     'Accept-Charset': 'utf-8'
   });
 
-  // Pré-rendre chaque route
-  for (const route of routes) {
+  // Pré-rendre chaque route. La page d'accueil en dernier : sinon build/index.html (servi pour toutes
+  // les autres URL) contiendrait déjà la page d'accueil française et les autres pages seraient
+  // générées par-dessus (navigation et attributs mélangés, ex. menu FR sur les pages EN).
+  const ordered = [...routes.filter((r) => r !== '/'), '/'];
+  for (const route of ordered) {
     try {
       console.log(`📄 Prerendering ${route}...`);
       

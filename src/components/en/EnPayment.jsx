@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
+import { bookingText } from '../../i18n/bookingTexts';
 
 const stripePromise = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY
   ? loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY)
   : null;
 
-function PayForm({ amount, bookingReference, onPaid, onBack }) {
+function PayForm({ amount, bookingReference, onPaid, onBack, t }) {
   const stripe = useStripe();
   const elements = useElements();
   const [busy, setBusy] = useState(false);
@@ -23,25 +24,25 @@ function PayForm({ amount, bookingReference, onPaid, onBack }) {
     try {
       result = await stripe.confirmPayment({
         elements,
-        confirmParams: { return_url: `${window.location.origin}/en/booking-confirmed?ref=${encodeURIComponent(bookingReference)}&amount=${encodeURIComponent(amount)}` },
+        confirmParams: { return_url: `${window.location.origin}${t.confirmedPath}?ref=${encodeURIComponent(bookingReference)}&amount=${encodeURIComponent(amount)}` },
         redirect: 'if_required'
       });
     } catch (e) {
       console.error('Stripe confirmPayment', e);
-      setError('Payment could not be processed. Please try again or call +32 490 19 79 14.');
+      setError(t.payError);
       setBusy(false);
       return;
     }
     const { error: err, paymentIntent } = result;
     if (err) {
-      setError(err.message || 'Payment failed. Please try another card.');
+      setError(err.message || t.payFailed);
       setBusy(false);
       return;
     }
     if (paymentIntent && (paymentIntent.status === 'succeeded' || paymentIntent.status === 'processing')) {
       onPaid(paymentIntent.status);
     } else {
-      setError('Payment was not completed. Please try again.');
+      setError(t.payIncomplete);
       setBusy(false);
     }
   };
@@ -55,29 +56,30 @@ function PayForm({ amount, bookingReference, onPaid, onBack }) {
       />
       {loadFailed && (
         <p className="text-sm text-red-700" role="alert">
-          The secure payment form could not be loaded. Please try again later or call +32 490 19 79 14 to book.
+          {t.payLoadFailed}
         </p>
       )}
       {error && <p className="text-sm text-red-700" role="alert">{error}</p>}
       <div className="flex flex-col-reverse sm:flex-row gap-3 sm:justify-between">
         <button type="button" onClick={onBack} disabled={busy} className="px-5 py-3 rounded-md border-2 border-spero text-spero font-semibold">
-          Back
+          {t.back}
         </button>
         <button type="submit" disabled={!stripe || !ready || busy || loadFailed} className="px-6 py-3 rounded-md bg-spero text-white font-semibold disabled:opacity-60">
-          {busy ? 'Processing…' : `Pay €${amount}`}
+          {busy ? t.processing : t.pay(amount)}
         </button>
       </div>
     </form>
   );
 }
 
-export default function EnPayment({ clientSecret, amount, bookingReference, onPaid, onBack }) {
+export default function EnPayment({ clientSecret, amount, bookingReference, onPaid, onBack, lang = 'en' }) {
+  const t = bookingText(lang);
   if (!stripePromise) {
-    return <p className="text-red-700">Online payment is not available yet. Please call us to book.</p>;
+    return <p className="text-red-700">{t.payUnavailable}</p>;
   }
   return (
-    <Elements stripe={stripePromise} options={{ clientSecret, locale: 'en', appearance: { theme: 'stripe', variables: { colorPrimary: '#B4513F' } } }}>
-      <PayForm amount={amount} bookingReference={bookingReference} onPaid={onPaid} onBack={onBack} />
+    <Elements stripe={stripePromise} options={{ clientSecret, locale: t.locale, appearance: { theme: 'stripe', variables: { colorPrimary: '#B4513F' } } }}>
+      <PayForm amount={amount} bookingReference={bookingReference} onPaid={onPaid} onBack={onBack} t={t} />
     </Elements>
   );
 }

@@ -3,9 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import { EN_PHONE, EN_PHONE_HREF } from '../../data/enTransfers';
 import trackEnConversion from '../../utils/trackEnConversion';
+import { bookingText } from '../../i18n/bookingTexts';
 
 // Page de retour Stripe quand le paiement passe par une redirection (3-D Secure, Bancontact…)
-const EnBookingConfirmed = () => {
+const EnBookingConfirmed = ({ lang = 'en' }) => {
+  const t = bookingText(lang);
   const [params] = useSearchParams();
   const status = params.get('redirect_status');
   const ref = params.get('ref');
@@ -20,23 +22,23 @@ const EnBookingConfirmed = () => {
 
   return (
     <>
-      <SEO title="Booking confirmation" description="Your Spero Navette transfer booking." isEnglish>
-        <html lang="en" />
+      <SEO title={t.confTitle} description={t.confDescription} isEnglish>
+        <html lang={lang} />
         <meta name="robots" content="noindex" />
       </SEO>
       <div className="max-w-2xl mx-auto py-12">
         {ok ? (
           <div className="p-6 rounded-lg border-2 border-green-200 bg-green-50 text-green-900" role="status">
-            <h1 className="text-2xl font-bold mb-2">{processing ? 'Thank you — your payment is being processed' : 'Thank you — your transfer is booked'}</h1>
-            <p>{processing ? 'Your bank is confirming the payment' : 'Your payment has been received'}{ref ? <> for booking <strong>{ref}</strong></> : null}. {processing ? 'You will receive a confirmation e-mail as soon as it is confirmed.' : 'A confirmation e-mail is on its way.'}</p>
+            <h1 className="text-2xl font-bold mb-2">{t.doneTitle(processing)}</h1>
+            <p>{processing ? t.confProcessingText : t.confPaidText}{ref ? <> {t.confForBooking} <strong>{ref}</strong></> : null}. {processing ? t.confProcessingEnd : t.confPaidEnd}</p>
           </div>
         ) : (
           <div className="p-6 rounded-lg border-2 border-red-200 bg-red-50 text-red-900" role="alert">
-            <h1 className="text-2xl font-bold mb-2">Payment not completed</h1>
-            <p>Your card was not charged. Please <Link to="/en#book" className="underline">try again</Link> or call us.</p>
+            <h1 className="text-2xl font-bold mb-2">{t.confFailTitle}</h1>
+            <p>{t.confFailText} <Link to={t.confBookPath} className="underline">{t.confTryAgain}</Link> {t.confOrCall}</p>
           </div>
         )}
-        <p className="mt-6 text-gray-700">Questions? Call <a className="underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.</p>
+        <p className="mt-6 text-gray-700">{t.questionsCall} <a className="underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.</p>
       </div>
     </>
   );
