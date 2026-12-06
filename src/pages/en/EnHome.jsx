@@ -31,6 +31,7 @@ const EnHome = () => (
           even if your flight is late.
         </p>
         <a href="#book" className="inline-block mt-6 px-8 py-3 rounded-md bg-spero text-white font-semibold">Book your transfer</a>
+        <p className="mt-2 text-sm font-semibold text-gray-800">Book at least 48 hours ahead — guaranteed driver.</p>
       </header>
 
       <WhyUs />

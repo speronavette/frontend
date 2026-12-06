@@ -30,6 +30,7 @@ const ItHome = () => (
           con il tuo nome, anche se il volo è in ritardo.
         </p>
         <a href="#book" className="inline-block mt-6 px-8 py-3 rounded-md bg-spero text-white font-semibold">Prenota il tuo transfer</a>
+        <p className="mt-2 text-sm font-semibold text-gray-800">Prenota almeno 48 ore prima: autista garantito.</p>
         <p className="mt-3 text-sm text-gray-700">
           Parliamo italiano: scrivici su <a className="underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
         </p>

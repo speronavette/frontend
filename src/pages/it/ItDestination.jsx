@@ -76,6 +76,7 @@ const ItDestination = () => {
             </div>
             <p className="text-sm text-gray-700">Durata {d.travelTime} · bagagli inclusi · nessun supplemento notturno · stesso prezzo in entrambe le direzioni</p>
             <a href="#book" className="inline-block mt-4 px-6 py-3 rounded-md bg-spero text-white font-semibold">Prenota ora</a>
+            <p className="mt-2 text-sm text-gray-700">Prenota almeno 48 ore prima: autista garantito.</p>
           </div>
         </header>
 

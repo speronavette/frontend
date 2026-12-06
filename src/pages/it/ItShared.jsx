@@ -70,6 +70,7 @@ export const itFaq = [
   ['Dove incontro il mio autista?', 'All\'aeroporto di Charleroi, davanti agli ascensori, all\'esterno dopo i tornelli. Il tuo autista ha un cartello con il tuo nome e ti contatta per telefono o SMS.'],
   ['C\'è un supplemento notturno?', 'No. Il prezzo è lo stesso di giorno e di notte.'],
   ['C\'è uno sconto per l\'andata e ritorno?', 'Sì. Prenota insieme il transfer di arrivo e quello di partenza e risparmi il 5% sul totale.'],
+  ['Posso prenotare all\'ultimo minuto?', `Scrivici su WhatsApp (${EN_PHONE}): se un autista è libero, ti confermiamo subito. Prenotando almeno 48 ore prima, l'autista è garantito.`],
   ['Potete portarmi in un\'altra destinazione?', `Sì, ovunque in Belgio e nei paesi vicini su richiesta. Inviaci i dettagli via e-mail (${EN_EMAIL}) o WhatsApp (${EN_PHONE}) per un preventivo a prezzo fisso.`],
   ['Come si paga?', 'Online con carta al momento della prenotazione (Visa, Mastercard e altre carte accettate dal nostro fornitore di pagamenti Stripe). Ricevi subito un\'e-mail di conferma.'],
   ['Fornite seggiolini per bambini?', 'Sì, gratuitamente. Basta selezionarli al momento della prenotazione.'],

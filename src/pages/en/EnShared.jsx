@@ -69,6 +69,7 @@ export const enFaq = [
   ['Where will I meet my driver?', 'At Charleroi Airport, in front of the lifts, outside after the turnstiles. Your driver holds a sign with your name and contacts you by phone or text.'],
   ['Is there a night surcharge?', 'No. The price is the same day and night.'],
   ['Is there a discount for a return trip?', 'Yes. Book your arrival and departure transfers together and save 5% on the total.'],
+  ['Can I book at the last minute?', `Message us on WhatsApp (${EN_PHONE}): if a driver is free, we confirm right away. Book at least 48 hours ahead and your driver is guaranteed.`],
   ['Can you take me to another destination?', `Yes, anywhere in Belgium and to neighbouring countries on request. Send us your details by e-mail (${EN_EMAIL}) or WhatsApp (${EN_PHONE}) for a fixed-price quote.`],
   ['How do I pay?', 'Online by card when you book (Visa, Mastercard and other cards accepted by our payment provider Stripe). You receive a confirmation e-mail straight away.'],
   ['Do you provide child seats?', 'Yes, free of charge. Just select them when you book.']

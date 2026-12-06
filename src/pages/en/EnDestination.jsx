@@ -76,6 +76,7 @@ const EnDestination = () => {
             </div>
             <p className="text-sm text-gray-700">Travel time {d.travelTime} · luggage included · no night surcharge · same price both ways</p>
             <a href="#book" className="inline-block mt-4 px-6 py-3 rounded-md bg-spero text-white font-semibold">Book now</a>
+            <p className="mt-2 text-sm text-gray-700">Book at least 48 hours ahead — guaranteed driver.</p>
           </div>
         </header>
 
