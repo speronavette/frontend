@@ -25,6 +25,8 @@ const EnHome = lazy(() => import('./pages/en/EnHome'));
 const CityPage = lazy(() => import('./pages/CityPage'));
 const EnDestination = lazy(() => import('./pages/en/EnDestination'));
 const EnBookingConfirmed = lazy(() => import('./pages/en/EnBookingConfirmed'));
+const QuoteBooking = lazy(() => import('./pages/quote/QuoteBooking'));
+const QuoteAdmin = lazy(() => import('./pages/quote/QuoteAdmin'));
 const ItHome = lazy(() => import('./pages/it/ItHome'));
 const ItDestination = lazy(() => import('./pages/it/ItDestination'));
 
@@ -319,6 +321,11 @@ function App() {
               <Route path="/it" element={<ItHome />} />
               <Route path="/it/:route" element={<ItDestination />} />
               <Route path="/it/prenotazione-confermata" element={<EnBookingConfirmed lang="it" />} />
+
+              {/* Liens de devis (prix convenu sur WhatsApp) + page privée pour les créer */}
+              <Route path="/en/quote/:token" element={<QuoteBooking lang="en" />} />
+              <Route path="/it/preventivo/:token" element={<QuoteBooking lang="it" />} />
+              <Route path="/devis" element={<QuoteAdmin />} />
             </Routes>
           </Suspense>
         </main>

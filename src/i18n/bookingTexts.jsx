@@ -106,7 +106,21 @@ export const BOOKING_TEXTS = {
     confTryAgain: 'try again',
     confOrCall: 'or call us.',
     confBookPath: '/en#book',
-    questionsCall: 'Questions? Call'
+    questionsCall: 'Questions? Call',
+    // Lien de devis
+    country: 'Country',
+    roundTripPlain: 'Return trip',
+    quoteAddressRound: 'Your address (drop-off and pick-up)',
+    quoteAddressDrop: 'Drop-off address',
+    quoteAddressPick: 'Pick-up address',
+    quoteAddressHint: 'Full address: street, number, postcode, city and country.',
+    quotePriceLine: 'Price agreed with Spero Navette · per vehicle · luggage included',
+    quoteTitle: 'Complete your booking',
+    quoteIntro: (price) => `Fill in your trip details below and pay the agreed price of €${price}. You will receive your confirmation by e-mail right away.`,
+    quoteLoading: 'Loading your booking…',
+    quoteValidUntil: (d) => `This link is valid until ${d}.`,
+    quoteExpiredTitle: 'This link is no longer valid',
+    dateLocale: 'en-GB'
   },
   it: {
     locale: 'it',
@@ -208,7 +222,20 @@ export const BOOKING_TEXTS = {
     confTryAgain: 'riprovare',
     confOrCall: 'o chiamarci.',
     confBookPath: '/it#book',
-    questionsCall: 'Domande? Chiama il'
+    questionsCall: 'Domande? Chiama il',
+    country: 'Paese',
+    roundTripPlain: 'Andata e ritorno',
+    quoteAddressRound: 'Il tuo indirizzo (arrivo e partenza)',
+    quoteAddressDrop: 'Indirizzo di arrivo',
+    quoteAddressPick: 'Indirizzo di partenza',
+    quoteAddressHint: 'Indirizzo completo: via, numero civico, CAP, città e paese.',
+    quotePriceLine: 'Prezzo concordato con Spero Navette · per veicolo · bagagli inclusi',
+    quoteTitle: 'Completa la tua prenotazione',
+    quoteIntro: (price) => `Inserisci qui sotto i dettagli del viaggio e paga il prezzo concordato di ${price} €. Riceverai subito la conferma via e-mail.`,
+    quoteLoading: 'Caricamento della prenotazione…',
+    quoteValidUntil: (d) => `Questo link è valido fino al ${d}.`,
+    quoteExpiredTitle: 'Questo link non è più valido',
+    dateLocale: 'it-IT'
   }
 };
 

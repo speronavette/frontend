@@ -25,7 +25,8 @@ const tomorrow = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
-export default function EnBookingForm({ defaultDestination = 'brussels', lang = 'en' }) {
+// quote = { token, price } : lien de devis (prix convenu sur WhatsApp, destination libre, tous pays)
+export default function EnBookingForm({ defaultDestination = 'brussels', lang = 'en', quote = null }) {
   const t = bookingText(lang);
   const DESTS = lang === 'it' ? IT_DESTINATIONS : EN_DESTINATIONS;
   const [form, setForm] = useState({
@@ -39,7 +40,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
     date: '',
     time: '',
     flightNumber: '',
-    street: '', number: '', postalCode: '', city: '',
+    street: '', number: '', postalCode: '', city: '', country: '',
     firstName: '', lastName: '', email: '', phone: '',
     luggageCount: 2, childSeatsCount: 0, boosterSeatsCount: 0,
     notes: '',
@@ -52,20 +53,22 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
   const [payment, setPayment] = useState(null);
 
   const roundTrip = form.tripType === 'roundTrip';
-  const isOther = form.destination === 'other';
-  const quote = useMemo(() => getEnQuote(
+  const isOther = !quote && form.destination === 'other';
+  const tariff = useMemo(() => getEnQuote(
     form.destination, form.passengers, roundTrip,
     roundTrip
       ? [{ date: form.date, time: form.time }, { date: form.returnDate, time: form.returnTime }]
       : [{ date: form.date, time: form.time }]
   ), [form.destination, form.passengers, roundTrip, form.date, form.time, form.returnDate, form.returnTime]);
-  const price = quote ? quote.total : null;
-  const fullPrice = quote && roundTrip ? quote.fullPrice : null;
-  const holiday = !!quote?.hasSurcharge;
+  const price = quote ? quote.price : tariff ? tariff.total : null;
+  const fullPrice = !quote && tariff && roundTrip ? tariff.fullPrice : null;
+  const holiday = !quote && !!tariff?.hasSurcharge;
   const days = daysUntil(form.date);
-  const shortNotice = days !== null && days < EN_SHORT_NOTICE_DAYS;
+  const shortNotice = !quote && days !== null && days < EN_SHORT_NOTICE_DAYS;
   const shortNoticeBlocked = shortNotice && !form.shortNoticeCode.trim();
-  const dest = DESTS.find((d) => d.key === form.destination) || { name: t.yourDestination };
+  const dest = quote
+    ? { name: [form.city, form.country].filter(Boolean).join(', ') || t.yourDestination }
+    : DESTS.find((d) => d.key === form.destination) || { name: t.yourDestination };
   const fromAirport = roundTrip || form.direction === 'fromAirport';
 
   const set = (e) => {
@@ -94,13 +97,14 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
           time: form.time,
           flightNumber: form.flightNumber,
           client: { firstName: form.firstName, lastName: form.lastName, email: form.email, phone: form.phone },
-          address: { street: form.street, number: form.number, postalCode: form.postalCode, city: form.city },
+          address: { street: form.street, number: form.number, postalCode: form.postalCode, city: form.city, country: form.country },
           luggageCount: Number(form.luggageCount),
           childSeatsCount: Number(form.childSeatsCount),
           boosterSeatsCount: Number(form.boosterSeatsCount),
           notes: form.notes,
           acceptTerms: form.acceptTerms,
           shortNoticeCode: shortNotice ? form.shortNoticeCode.trim() : '',
+          quoteToken: quote ? quote.token : undefined,
           lang
         })
       });
@@ -142,7 +146,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
             bookingReference={payment.bookingReference}
             lang={lang}
             onPaid={(status) => {
-              trackEnConversion({ bookingReference: payment.bookingReference, amount: payment.amount, destination: form.destination });
+              trackEnConversion({ bookingReference: payment.bookingReference, amount: payment.amount, destination: quote ? 'quote' : form.destination });
               setPayment((p) => ({ ...p, status }));
               setStep('done');
             }}
@@ -159,7 +163,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
       <fieldset>
         <legend className={label}>{t.trip}</legend>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {[['oneWay', t.oneWay], ['roundTrip', t.roundTrip]].map(([v, l]) => (
+          {[['oneWay', t.oneWay], ['roundTrip', quote ? t.roundTripPlain : t.roundTrip]].map(([v, l]) => (
             <label key={v} className={`flex items-center gap-2 p-3 border-2 rounded-md cursor-pointer ${form.tripType === v ? 'border-spero bg-spero/5' : 'border-gray-200'}`}>
               <input type="radio" name="tripType" value={v} checked={form.tripType === v} onChange={set} />
               {l}
@@ -183,6 +187,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {!quote && (
         <div>
           <label htmlFor="destination" className={label}>{fromAirport ? t.destination : t.pickupCity}</label>
           <select id="destination" name="destination" value={form.destination} onChange={set} className={field}>
@@ -190,6 +195,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
             <option value="other">{t.otherDestination}</option>
           </select>
         </div>
+        )}
         <div>
           <label htmlFor="passengers" className={label}>{t.passengers}</label>
           <select id="passengers" name="passengers" value={form.passengers} onChange={set} className={field}>
@@ -216,7 +222,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="date" className={label}>{fromAirport ? t.arrivalDate : t.flightDate}</label>
-          <input id="date" type="date" name="date" min={tomorrow()} value={form.date} onChange={set} required className={field} />
+          <input id="date" type="date" name="date" min={quote ? undefined : tomorrow()} value={form.date} onChange={set} required className={field} />
         </div>
         <div>
           <label htmlFor="time" className={label}>{fromAirport ? t.landingTime : t.departureTime}</label>
@@ -258,14 +264,21 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
       )}
 
       <fieldset>
-        <legend className={label}>{roundTrip ? t.addressRound(dest.name) : fromAirport ? t.addressDrop(dest.name) : t.addressPick(dest.name)}</legend>
+        <legend className={label}>{quote
+          ? (roundTrip ? t.quoteAddressRound : fromAirport ? t.quoteAddressDrop : t.quoteAddressPick)
+          : (roundTrip ? t.addressRound(dest.name) : fromAirport ? t.addressDrop(dest.name) : t.addressPick(dest.name))}</legend>
         <div className="grid grid-cols-6 gap-3">
           <input aria-label={t.street} name="street" value={form.street} onChange={set} required placeholder={t.street} className={`${field} col-span-4`} />
-          <input aria-label={t.number} name="number" value={form.number} onChange={set} required placeholder={t.numberPlaceholder} className={`${field} col-span-2`} />
-          <input aria-label={t.postcode} name="postalCode" value={form.postalCode} onChange={set} required pattern="\d{4}" inputMode="numeric" placeholder={t.postcode} className={`${field} col-span-3`} />
-          <input aria-label={t.city} name="city" value={form.city} onChange={set} required placeholder={t.city} className={`${field} col-span-3`} />
+          <input aria-label={t.number} name="number" value={form.number} onChange={set} required={!quote} placeholder={t.numberPlaceholder} className={`${field} col-span-2`} />
+          {quote ? (
+            <input aria-label={t.postcode} name="postalCode" value={form.postalCode} onChange={set} required maxLength={12} placeholder={t.postcode} className={`${field} col-span-2`} />
+          ) : (
+            <input aria-label={t.postcode} name="postalCode" value={form.postalCode} onChange={set} required pattern="\d{4}" inputMode="numeric" placeholder={t.postcode} className={`${field} col-span-3`} />
+          )}
+          <input aria-label={t.city} name="city" value={form.city} onChange={set} required placeholder={t.city} className={`${field} ${quote ? 'col-span-4' : 'col-span-3'}`} />
+          {quote && <input aria-label={t.country} name="country" value={form.country} onChange={set} required maxLength={40} placeholder={t.country} className={`${field} col-span-6`} />}
         </div>
-        <p className="text-xs text-gray-600 mt-1">{t.addressHint}</p>
+        <p className="text-xs text-gray-600 mt-1">{quote ? t.quoteAddressHint : t.addressHint}</p>
       </fieldset>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -303,19 +316,21 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
 
       <div className="p-4 rounded-lg bg-spero/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <p className="text-sm text-gray-700">{roundTrip ? t.priceLineRound : t.priceLineOne} · {t.perVehicle} · {Number(form.passengers) <= 4 ? t.pax14 : t.pax58}</p>
+          <p className="text-sm text-gray-700">{quote ? t.quotePriceLine : <>{roundTrip ? t.priceLineRound : t.priceLineOne} · {t.perVehicle} · {Number(form.passengers) <= 4 ? t.pax14 : t.pax58}</>}</p>
           <p className="text-2xl font-bold text-gray-900">
             {t.eur(price)}
-            {roundTrip && <span className="ml-2 text-base font-normal text-gray-500 line-through">{t.eur(fullPrice)}</span>}
+            {roundTrip && fullPrice && <span className="ml-2 text-base font-normal text-gray-500 line-through">{t.eur(fullPrice)}</span>}
           </p>
         </div>
         <p className="text-sm text-gray-700">{t.noNight}</p>
       </div>
 
+      {!quote && (
       <p className={holiday ? 'text-sm p-3 rounded-md border-2 border-amber-300 bg-amber-50 text-amber-900' : 'text-xs text-gray-600'} role={holiday ? 'status' : undefined}>
         {holiday && <strong>{t.holidayIncluded}</strong>}
         {t.holidayInfo}
       </p>
+      )}
 
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" name="acceptTerms" checked={form.acceptTerms} onChange={set} required className="mt-1 h-4 w-4" />
@@ -330,7 +345,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
       <button type="submit" disabled={busy || shortNoticeBlocked} className="w-full sm:w-auto px-8 py-3 rounded-md bg-spero text-white font-semibold text-lg disabled:opacity-60">
         {busy ? t.wait : t.continuePay(price)}
       </button>
-      <p className="text-xs text-gray-600">{t.minHours(EN_MIN_HOURS_AHEAD)} <a className="underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.</p>
+      {!quote && <p className="text-xs text-gray-600">{t.minHours(EN_MIN_HOURS_AHEAD)} <a className="underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.</p>}
       </>
       )}
     </form>
