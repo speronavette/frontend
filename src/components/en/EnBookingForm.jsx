@@ -42,7 +42,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
     flightNumber: '',
     street: '', number: '', postalCode: '', city: '', country: '',
     firstName: '', lastName: '', email: '', phone: '',
-    luggageCount: 2, childSeatsCount: 0, boosterSeatsCount: 0,
+    luggageCount: '', handLuggageCount: '', childSeatsCount: 0, boosterSeatsCount: 0,
     notes: '',
     acceptTerms: false,
     shortNoticeCode: ''
@@ -99,6 +99,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
           client: { firstName: form.firstName, lastName: form.lastName, email: form.email, phone: form.phone },
           address: { street: form.street, number: form.number, postalCode: form.postalCode, city: form.city, country: form.country },
           luggageCount: Number(form.luggageCount),
+          handLuggageCount: Number(form.handLuggageCount),
           childSeatsCount: Number(form.childSeatsCount),
           boosterSeatsCount: Number(form.boosterSeatsCount),
           notes: form.notes,
@@ -288,13 +289,25 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
         <div><label htmlFor="phone" className={label}>{t.phone}</label><input id="phone" type="tel" name="phone" value={form.phone} onChange={set} required placeholder={t.phonePlaceholder} className={field} /></div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <div>
           <label htmlFor="luggageCount" className={label}>{t.suitcases}</label>
-          <select id="luggageCount" name="luggageCount" value={form.luggageCount} onChange={set} className={field}>
+          <select id="luggageCount" name="luggageCount" value={form.luggageCount} onChange={set} required className={field}>
+            <option value="" disabled>{t.selectPlaceholder}</option>
             {Array.from({ length: 13 }, (_, i) => <option key={i} value={i}>{i}</option>)}
           </select>
         </div>
+        <div>
+          <label htmlFor="handLuggageCount" className={label}>{t.handLuggage}</label>
+          <select id="handLuggageCount" name="handLuggageCount" value={form.handLuggageCount} onChange={set} required className={field}>
+            <option value="" disabled>{t.selectPlaceholder}</option>
+            {Array.from({ length: 13 }, (_, i) => <option key={i} value={i}>{i}</option>)}
+          </select>
+        </div>
+        <p className="col-span-2 -mt-2 text-xs text-gray-500">{t.luggageHint}</p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
         <div>
           <label htmlFor="childSeatsCount" className={label}>{t.childSeats}</label>
           <select id="childSeatsCount" name="childSeatsCount" value={form.childSeatsCount} onChange={set} className={field}>
