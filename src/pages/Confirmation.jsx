@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Loader2, CreditCard, Users, Calendar, MapPin, Luggage, Clock } from 'lucide-react';
 import SEO from '../components/SEO'; // Importation du composant SEO
+import { ensureGtag } from '../utils/trackEnConversion';
 import { isTransferDeadlinePassed, TRANSFER_TEXT_STANDARD, TRANSFER_TEXT_URGENT } from '../utils/paymentDeadline';
 
 function Confirmation() {
@@ -342,7 +343,8 @@ function Confirmation() {
     
     // ✅ TRACKING DE CONVERSION PRINCIPAL - Google Analytics 4 + Google Ads
     useEffect(() => {
-        if (booking && window.gtag) {
+        // gtag.js n'est pas chargé par GTM : on le charge pour envoyer la conversion Google Ads
+        if (booking && ensureGtag()) {
             // Déterminer le type de réservation
             const bookingType = booking.isRoundTrip ? 'round_trip' : 'one_way';
             

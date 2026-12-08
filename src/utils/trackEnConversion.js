@@ -7,7 +7,7 @@
 // Sans lui, rien n'était envoyé à Google Ads. On charge donc gtag.js pour le compte Ads
 // au moment du paiement (une seule fois), puis on envoie la conversion.
 const ADS_ID = 'AW-704820281';
-function ensureGtag() {
+export function ensureGtag() {
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
@@ -24,6 +24,7 @@ function ensureGtag() {
     window.gtag('js', new Date());
     window.gtag('config', ADS_ID);
   }
+  return true;
 }
 
 export default function trackEnConversion({ bookingReference, amount, destination }) {
