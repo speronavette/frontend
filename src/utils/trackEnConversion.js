@@ -3,6 +3,29 @@
 // répartit par campagne, donc la campagne "EN | Charleroi Airport Transfers"
 // affiche ses propres conversions.
 // Une seule fois par réservation (si la page est rechargée, rien n'est renvoyé).
+// Le site charge Google Tag Manager, pas gtag.js : window.gtag n'existe pas forcément.
+// Sans lui, rien n'était envoyé à Google Ads. On charge donc gtag.js pour le compte Ads
+// au moment du paiement (une seule fois), puis on envoie la conversion.
+const ADS_ID = 'AW-704820281';
+function ensureGtag() {
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  }
+  if (!window.__speroAdsTagLoaded) {
+    window.__speroAdsTagLoaded = true;
+    const already = [...document.scripts].some((sc) => sc.src && sc.src.includes(`gtag/js?id=${ADS_ID}`));
+    if (!already) {
+      const sc = document.createElement('script');
+      sc.async = true;
+      sc.src = `https://www.googletagmanager.com/gtag/js?id=${ADS_ID}`;
+      document.head.appendChild(sc);
+    }
+    window.gtag('js', new Date());
+    window.gtag('config', ADS_ID);
+  }
+}
+
 export default function trackEnConversion({ bookingReference, amount, destination }) {
   if (typeof window === 'undefined' || !bookingReference) return;
 
@@ -15,6 +38,9 @@ export default function trackEnConversion({ bookingReference, amount, destinatio
   }
 
   const value = Number(amount) || 0;
+  ensureGtag();
+  // Événement aussi poussé dans GTM (utilisable comme déclencheur si besoin)
+  window.dataLayer.push({ event: 'transfer_paid', transaction_id: bookingReference, value, currency: 'EUR', destination: destination || '' });
   const send = () => {
     if (!window.gtag) return false;
     window.gtag('event', 'conversion', {
