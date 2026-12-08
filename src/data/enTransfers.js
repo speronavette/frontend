@@ -21,8 +21,8 @@ export const EN_DESTINATIONS = [
     tip: 'On weekdays, traffic around the Brussels ring road (R0) can be heavy at rush hour. Your driver plans the route accordingly — the price stays the same.',
     slug: 'brussels',
     name: 'Brussels',
-    small: 115,
-    large: 150,
+    small: 125,
+    large: 160,
     travelTime: '50–60 min',
     intro: 'Door-to-door from Charleroi Airport to your hotel, apartment or office anywhere in Brussels — no bus to Brussels-Midi, no metro with your suitcases.',
     highlights: ['Any address in the 19 Brussels municipalities', 'Grand-Place, EU district, Brussels-Midi station', 'Perfect for late-night arrivals when buses stop']
