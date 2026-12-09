@@ -4,6 +4,7 @@ import { EN_DESTINATIONS, EN_MIN_HOURS_AHEAD, EN_PHONE, EN_PHONE_HREF, EN_EMAIL,
 import trackEnConversion from '../../utils/trackEnConversion';
 import { bookingText } from '../../i18n/bookingTexts';
 import { IT_DESTINATIONS } from '../../data/itTransfers';
+import { ES_DESTINATIONS } from '../../data/esTransfers';
 const EnPayment = lazy(() => import('./EnPayment'));
 
 const field = 'w-full p-3 border border-gray-300 rounded-md bg-white';
@@ -28,7 +29,7 @@ const tomorrow = () => {
 // quote = { token, price } : lien de devis (prix convenu sur WhatsApp, destination libre, tous pays)
 export default function EnBookingForm({ defaultDestination = 'brussels', lang = 'en', quote = null }) {
   const t = bookingText(lang);
-  const DESTS = lang === 'it' ? IT_DESTINATIONS : EN_DESTINATIONS;
+  const DESTS = lang === 'it' ? IT_DESTINATIONS : lang === 'es' ? ES_DESTINATIONS : EN_DESTINATIONS;
   const [form, setForm] = useState({
     tripType: 'oneWay',
     direction: 'fromAirport',

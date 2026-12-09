@@ -13,7 +13,7 @@ const ItHome = () => (
       description="Transfer privato dall'aeroporto di Charleroi (CRL) a Bruxelles, Bruges, Gand, Anversa e Namur. Prezzo fisso per veicolo, autista che ti aspetta, nessun supplemento notturno, -5% sull'andata e ritorno."
       keywords="transfer aeroporto Charleroi, navetta Charleroi Bruxelles, aeroporto Charleroi Bruxelles, taxi aeroporto Charleroi, transfer privato Belgio"
       canonicalUrl="https://spero-navette.be/it"
-      alternates={{ en: 'https://spero-navette.be/en', it: 'https://spero-navette.be/it' }}
+      alternates={{ en: 'https://spero-navette.be/en', it: 'https://spero-navette.be/it', es: 'https://spero-navette.be/es' }}
       isEnglish
     >
       <html lang="it" />

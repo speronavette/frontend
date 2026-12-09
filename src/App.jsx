@@ -29,6 +29,8 @@ const QuoteBooking = lazy(() => import('./pages/quote/QuoteBooking'));
 const QuoteAdmin = lazy(() => import('./pages/quote/QuoteAdmin'));
 const ItHome = lazy(() => import('./pages/it/ItHome'));
 const ItDestination = lazy(() => import('./pages/it/ItDestination'));
+const EsHome = lazy(() => import('./pages/es/EsHome'));
+const EsDestination = lazy(() => import('./pages/es/EsDestination'));
 
 
 // Pages spécialisées avec preload
@@ -99,53 +101,40 @@ const GoogleAnalytics = memo(() => {
   return null;
 });
 
+// Sélecteur de langue commun (FR | EN | IT | ES)
+const LANGS = [['fr', '/', 'FR'], ['en', '/en', 'EN'], ['it', '/it', 'IT'], ['es', '/es', 'ES']];
+const LangSwitch = ({ current, label }) => (
+  <div className="text-sm font-semibold" aria-label={label}>
+    {LANGS.map(([code, to, txt], i) => (
+      <React.Fragment key={code}>
+        {i > 0 && <span className="mx-2" aria-hidden="true">|</span>}
+        {code === current
+          ? <span aria-current="true">{txt}</span>
+          : <Link to={to} lang={code} className="opacity-80 hover:opacity-100">{txt}</Link>}
+      </React.Fragment>
+    ))}
+  </div>
+);
+
+const FOREIGN_NAV = {
+  en: { aria: 'Main navigation', lang: 'Language', home: ['/en', 'Airport transfers'], links: [['/en/charleroi-airport-to-brussels', 'Brussels'], ['/en/charleroi-airport-to-bruges', 'Bruges'], ['/en/charleroi-airport-to-ghent', 'Ghent'], ['/en/charleroi-airport-to-antwerp', 'Antwerp'], ['/en/charleroi-airport-to-namur', 'Namur']] },
+  it: { aria: 'Navigazione principale', lang: 'Lingua', home: ['/it', 'Transfer aeroporto'], links: [['/it/aeroporto-charleroi-bruxelles', 'Bruxelles'], ['/it/aeroporto-charleroi-bruges', 'Bruges'], ['/it/aeroporto-charleroi-gand', 'Gand'], ['/it/aeroporto-charleroi-anversa', 'Anversa'], ['/it/aeroporto-charleroi-namur', 'Namur']] },
+  es: { aria: 'Navegación principal', lang: 'Idioma', home: ['/es', 'Traslado aeropuerto'], links: [['/es/aeropuerto-charleroi-bruselas', 'Bruselas'], ['/es/aeropuerto-charleroi-brujas', 'Brujas'], ['/es/aeropuerto-charleroi-gante', 'Gante'], ['/es/aeropuerto-charleroi-amberes', 'Amberes'], ['/es/aeropuerto-charleroi-namur', 'Namur']] }
+};
+
 // Navigation memoized pour éviter les re-renders
 const Navigation = memo(() => {
   const { pathname } = useLocation();
-  const isEn = pathname === '/en' || pathname.startsWith('/en/');
-  const isIt = pathname === '/it' || pathname.startsWith('/it/');
-  if (isIt) {
+  const foreign = ['en', 'it', 'es'].find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+  if (foreign) {
+    const n = FOREIGN_NAV[foreign];
     return (
-      <nav className="bg-spero text-white p-4" aria-label="Navigazione principale">
+      <nav className="bg-spero text-white p-4" aria-label={n.aria}>
         <div className="max-w-6xl mx-auto flex flex-wrap gap-y-2 justify-between items-center px-4">
           <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link to="/it" className="hover:text-opacity-80">Transfer aeroporto</Link>
-            <Link to="/it/aeroporto-charleroi-bruxelles" className="hover:text-opacity-80">Bruxelles</Link>
-            <Link to="/it/aeroporto-charleroi-bruges" className="hover:text-opacity-80">Bruges</Link>
-            <Link to="/it/aeroporto-charleroi-gand" className="hover:text-opacity-80">Gand</Link>
-            <Link to="/it/aeroporto-charleroi-anversa" className="hover:text-opacity-80">Anversa</Link>
-            <Link to="/it/aeroporto-charleroi-namur" className="hover:text-opacity-80">Namur</Link>
+            {[n.home, ...n.links].map(([to, txt]) => <Link key={to} to={to} className="hover:text-opacity-80">{txt}</Link>)}
           </div>
-          <div className="text-sm font-semibold" aria-label="Lingua">
-            <Link to="/" lang="fr" className="opacity-80 hover:opacity-100">FR</Link>
-            <span className="mx-2" aria-hidden="true">|</span>
-            <Link to="/en" lang="en" className="opacity-80 hover:opacity-100">EN</Link>
-            <span className="mx-2" aria-hidden="true">|</span>
-            <span aria-current="true">IT</span>
-          </div>
-        </div>
-      </nav>
-    );
-  }
-  if (isEn) {
-    return (
-      <nav className="bg-spero text-white p-4" aria-label="Main navigation">
-        <div className="max-w-6xl mx-auto flex flex-wrap gap-y-2 justify-between items-center px-4">
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            <Link to="/en" className="hover:text-opacity-80">Airport transfers</Link>
-            <Link to="/en/charleroi-airport-to-brussels" className="hover:text-opacity-80">Brussels</Link>
-            <Link to="/en/charleroi-airport-to-bruges" className="hover:text-opacity-80">Bruges</Link>
-            <Link to="/en/charleroi-airport-to-ghent" className="hover:text-opacity-80">Ghent</Link>
-            <Link to="/en/charleroi-airport-to-antwerp" className="hover:text-opacity-80">Antwerp</Link>
-            <Link to="/en/charleroi-airport-to-namur" className="hover:text-opacity-80">Namur</Link>
-          </div>
-          <div className="text-sm font-semibold" aria-label="Language">
-            <Link to="/" lang="fr" className="opacity-80 hover:opacity-100">FR</Link>
-            <span className="mx-2" aria-hidden="true">|</span>
-            <span aria-current="true">EN</span>
-            <span className="mx-2" aria-hidden="true">|</span>
-            <Link to="/it" lang="it" className="opacity-80 hover:opacity-100">IT</Link>
-          </div>
+          <LangSwitch current={foreign} label={n.lang} />
         </div>
       </nav>
     );
@@ -161,15 +150,7 @@ const Navigation = memo(() => {
           <Link to="/contact" className="hover:text-opacity-80">Contactez-nous</Link>
           <Link to="/faq" className="hover:text-opacity-80">FAQ</Link>
         </div>
-        {EN_LIVE && (
-          <div className="text-sm font-semibold" aria-label="Langue">
-            <span aria-current="true">FR</span>
-            <span className="mx-2" aria-hidden="true">|</span>
-            <Link to="/en" lang="en" className="opacity-80 hover:opacity-100">EN</Link>
-            <span className="mx-2" aria-hidden="true">|</span>
-            <Link to="/it" lang="it" className="opacity-80 hover:opacity-100">IT</Link>
-          </div>
-        )}
+        {EN_LIVE && <LangSwitch current="fr" label="Langue" />}
       </div>
     </nav>
   );
@@ -322,9 +303,15 @@ function App() {
               <Route path="/it/:route" element={<ItDestination />} />
               <Route path="/it/prenotazione-confermata" element={<EnBookingConfirmed lang="it" />} />
 
+              {/* Pages espagnoles */}
+              <Route path="/es" element={<EsHome />} />
+              <Route path="/es/:route" element={<EsDestination />} />
+              <Route path="/es/reserva-confirmada" element={<EnBookingConfirmed lang="es" />} />
+
               {/* Liens de devis (prix convenu sur WhatsApp) + page privée pour les créer */}
               <Route path="/en/quote/:token" element={<QuoteBooking lang="en" />} />
               <Route path="/it/preventivo/:token" element={<QuoteBooking lang="it" />} />
+              <Route path="/es/presupuesto/:token" element={<QuoteBooking lang="es" />} />
               <Route path="/devis" element={<QuoteAdmin />} />
             </Routes>
           </Suspense>

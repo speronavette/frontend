@@ -43,7 +43,13 @@ const routes = [
   '/it/aeroporto-charleroi-bruges',
   '/it/aeroporto-charleroi-gand',
   '/it/aeroporto-charleroi-anversa',
-  '/it/aeroporto-charleroi-namur'
+  '/it/aeroporto-charleroi-namur',
+  '/es',
+  '/es/aeropuerto-charleroi-bruselas',
+  '/es/aeropuerto-charleroi-brujas',
+  '/es/aeropuerto-charleroi-gante',
+  '/es/aeropuerto-charleroi-amberes',
+  '/es/aeropuerto-charleroi-namur'
 ];
 
 /**

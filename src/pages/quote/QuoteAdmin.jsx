@@ -9,6 +9,7 @@ const store = {
 
 const MESSAGE = {
   it: (price, url) => `Ecco il link per completare la prenotazione e pagare in modo sicuro (${price} €). Basta inserire i dettagli del viaggio e riceverai subito la conferma via e-mail:\n${url}`,
+  es: (price, url) => `Aquí tienes el enlace para completar la reserva y pagar de forma segura (${price} €). Solo tienes que rellenar los datos del viaje y recibirás la confirmación por e-mail al momento:\n${url}`,
   en: (price, url) => `Here is your link to complete your booking and pay securely (€${price}). Just fill in your trip details and you will receive your confirmation by e-mail right away:\n${url}`
 };
 
@@ -68,8 +69,8 @@ const QuoteAdmin = () => {
         </div>
         <fieldset>
           <legend className="block text-sm font-medium mb-1">Langue du client</legend>
-          <div className="grid grid-cols-2 gap-3">
-            {[['it', '🇮🇹 Italien'], ['en', '🇬🇧 Anglais']].map(([v, l]) => (
+          <div className="grid grid-cols-3 gap-3">
+            {[['it', '🇮🇹 Italien'], ['es', '🇪🇸 Espagnol'], ['en', '🇬🇧 Anglais']].map(([v, l]) => (
               <label key={v} className={`flex items-center justify-center gap-2 p-3 border-2 rounded-md cursor-pointer ${lang === v ? 'border-spero bg-spero/5 font-semibold' : 'border-gray-200'}`}>
                 <input type="radio" name="lang" value={v} checked={lang === v} onChange={() => setLang(v)} className="sr-only" />
                 {l}
@@ -90,7 +91,7 @@ const QuoteAdmin = () => {
 
       {result && (
         <div className="mt-8 p-4 rounded-lg border-2 border-green-200 bg-green-50 space-y-3">
-          <p className="font-semibold">✅ Lien créé : {result.price} € ({result.lang === 'it' ? 'italien' : 'anglais'})</p>
+          <p className="font-semibold">✅ Lien créé : {result.price} € ({{ it: 'italien', es: 'espagnol' }[result.lang] || 'anglais'})</p>
           <p className="text-xs break-all text-gray-700">{result.url}</p>
           <a
             href={`https://wa.me/?text=${encodeURIComponent(result.message)}`}
