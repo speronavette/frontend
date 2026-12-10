@@ -1,7 +1,8 @@
 // Suivi d'un transfert anglais payé (Stripe) dans Google Ads et GA4.
-// Même action de conversion que les réservations françaises : Google Ads la
-// répartit par campagne, donc la campagne "EN | Charleroi Airport Transfers"
-// affiche ses propres conversions.
+// Action de conversion dédiée « Réservation transfert en ligne (EN/IT/ES) »
+// (catégorie Achat, principale), avec le montant payé. L'action française
+// « Achat (Chargement de page confirmation) » ne compte que les URL contenant
+// "confirmation" : elle ne voyait jamais les paiements EN/IT/ES.
 // Une seule fois par réservation (si la page est rechargée, rien n'est renvoyé).
 // Le site charge Google Tag Manager, pas gtag.js : window.gtag n'existe pas forcément.
 // Sans lui, rien n'était envoyé à Google Ads. On charge donc gtag.js pour le compte Ads
@@ -45,7 +46,7 @@ export default function trackEnConversion({ bookingReference, amount, destinatio
   const send = () => {
     if (!window.gtag) return false;
     window.gtag('event', 'conversion', {
-      send_to: 'AW-704820281/KeZGCNiw36waELnoitAC',
+      send_to: 'AW-704820281/V1moCObXvckdELnoitAC',
       value,
       currency: 'EUR',
       transaction_id: bookingReference
