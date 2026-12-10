@@ -20,9 +20,8 @@ const daysUntil = (dateStr) => {
   return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
 };
 
-const tomorrow = () => {
+const today = () => {
   const d = new Date();
-  d.setDate(d.getDate() + 1);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
@@ -224,7 +223,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="date" className={label}>{fromAirport ? t.arrivalDate : t.flightDate}</label>
-          <input id="date" type="date" name="date" min={quote ? undefined : tomorrow()} value={form.date} onChange={set} required className={field} />
+          <input id="date" type="date" name="date" min={quote ? undefined : today()} value={form.date} onChange={set} required className={field} />
         </div>
         <div>
           <label htmlFor="time" className={label}>{fromAirport ? t.landingTime : t.departureTime}</label>
@@ -252,7 +251,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
           <legend className={`${label} sm:col-span-2`}>{t.returnLegend}</legend>
           <div>
             <label htmlFor="returnDate" className={label}>{t.returnDate}</label>
-            <input id="returnDate" type="date" name="returnDate" min={form.date || tomorrow()} value={form.returnDate} onChange={set} required className={field} />
+            <input id="returnDate" type="date" name="returnDate" min={form.date || today()} value={form.returnDate} onChange={set} required className={field} />
           </div>
           <div>
             <label htmlFor="returnTime" className={label}>{t.returnTime}</label>
