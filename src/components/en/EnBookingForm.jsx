@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useMemo, useState } from 'react';
 import { EN_DESTINATIONS, EN_MIN_HOURS_AHEAD, EN_PHONE, EN_PHONE_HREF, EN_EMAIL, EN_WHATSAPP_HREF, getEnQuote } from '../../data/enTransfers';
 
-import trackEnConversion from '../../utils/trackEnConversion';
+import trackEnConversion, { rememberUserData } from '../../utils/trackEnConversion';
 import { bookingText } from '../../i18n/bookingTexts';
 import { IT_DESTINATIONS } from '../../data/itTransfers';
 import { ES_DESTINATIONS } from '../../data/esTransfers';
@@ -82,6 +82,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
     setBusy(true);
     try {
       const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      rememberUserData({ email: form.email, phone: form.phone });
       const res = await fetch(`${baseUrl}/api/transfers/payment-intent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -147,7 +148,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
             bookingReference={payment.bookingReference}
             lang={lang}
             onPaid={(status) => {
-              trackEnConversion({ bookingReference: payment.bookingReference, amount: payment.amount, destination: quote ? 'quote' : form.destination });
+              trackEnConversion({ bookingReference: payment.bookingReference, amount: payment.amount, destination: quote ? 'quote' : form.destination, email: form.email, phone: form.phone });
               setPayment((p) => ({ ...p, status }));
               setStep('done');
             }}
