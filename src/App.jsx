@@ -312,6 +312,8 @@ function App() {
               <Route path="/en/quote/:token" element={<QuoteBooking lang="en" />} />
               <Route path="/it/preventivo/:token" element={<QuoteBooking lang="it" />} />
               <Route path="/es/presupuesto/:token" element={<QuoteBooking lang="es" />} />
+              <Route path="/reservation-devis/:token" element={<QuoteBooking lang="fr" />} />
+              <Route path="/reservation-confirmee" element={<EnBookingConfirmed lang="fr" />} />
               <Route path="/devis" element={<QuoteAdmin />} />
             </Routes>
           </Suspense>
