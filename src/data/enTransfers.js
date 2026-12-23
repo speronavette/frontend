@@ -116,8 +116,8 @@ export const EN_DESTINATIONS = [
     tip: "Staying overnight in one of the park's lodges? Your driver drops you at the main entrance, the closest point to reception.",
     slug: "pairi-daiza",
     name: "Pairi Daiza",
-    small: 103,
-    large: 138,
+    small: 110,
+    large: 145,
     travelTime: "35–40 min",
     intro: "From Charleroi Airport straight to Pairi Daiza, one of Europe's favourite animal parks — no train changes with children and luggage.",
     highlights: ["Drop-off at the park entrance or your hotel", "Ideal for families with children", "Fixed price per vehicle, up to 8 passengers"]
@@ -130,8 +130,8 @@ export const EN_DESTINATIONS = [
     tip: "Dinant is a good base for the Han-sur-Lesse caves and the Lesse valley. Your driver can also drop you directly at a holiday home outside town.",
     slug: "dinant",
     name: "Dinant",
-    small: 114,
-    large: 149,
+    small: 122,
+    large: 157,
     travelTime: "50 min",
     intro: "From Charleroi Airport to Dinant and the Meuse valley in under an hour, door to door, with no train change in Namur.",
     highlights: ["Hotels, guesthouses and holiday homes", "Gateway to the Meuse valley and the Ardennes", "Ideal for families and groups up to 8"]
@@ -144,8 +144,8 @@ export const EN_DESTINATIONS = [
     tip: "Visiting the battlefield? The Memorial 1815 and the Lion's Mound are a short drive from the town centre — your driver can drop you at your hotel or directly at the site.",
     slug: "waterloo",
     name: "Waterloo",
-    small: 86,
-    large: 121,
+    small: 92,
+    large: 127,
     travelTime: "30–35 min",
     intro: "The shortest of our transfers: from Charleroi Airport to Waterloo and its famous battlefield in about half an hour.",
     highlights: ["Hotels, homes and offices in Waterloo", "Battlefield, Lion's Mound and Memorial 1815", "Ideal for families and groups up to 8"]
@@ -158,8 +158,8 @@ export const EN_DESTINATIONS = [
     tip: "Starting a semester at UCLouvain? Your driver takes you straight to your student residence or kot, with all your suitcases.",
     slug: "louvain-la-neuve",
     name: "Louvain-la-Neuve",
-    small: 100,
-    large: 135,
+    small: 107,
+    large: 142,
     travelTime: "35–40 min",
     intro: "From Charleroi Airport to Louvain-la-Neuve and the UCLouvain campus in about 40 minutes — ideal for Erasmus and international students.",
     highlights: ["Student residences, kots and hotels", "UCLouvain campus and Ottignies station", "Room for big suitcases at the start of term"]
@@ -172,8 +172,8 @@ export const EN_DESTINATIONS = [
     tip: "Renting a holiday home in the Ardennes? Give us the exact address — your driver takes you right to the door, even down country lanes.",
     slug: "durbuy",
     name: "Durbuy",
-    small: 147,
-    large: 182,
+    small: 157,
+    large: 192,
     travelTime: "1h15",
     intro: "From Charleroi Airport to Durbuy, \"the smallest town in the world\", and the Ardennes holiday homes around it — no car hire needed.",
     highlights: ["Hotels, cottages and holiday homes", "No railway station in Durbuy — we drive you to the door", "Ideal for families and groups up to 8"]
@@ -200,8 +200,8 @@ export const EN_DESTINATIONS = [
     tip: "Visiting family in the Liège area? Give us the full address — your driver takes you to the door, in Liège or in the surrounding towns.",
     slug: "liege",
     name: "Liège",
-    small: 134,
-    large: 169,
+    small: 143,
+    large: 178,
     travelTime: "1h15",
     intro: "From Charleroi Airport to Liège and its surroundings in about an hour and a quarter, door to door, at a fixed price per vehicle.",
     highlights: ["Any address in Liège and surrounding towns", "Ideal for visiting family with luggage", "Fixed price, whatever the traffic on the E42"]
@@ -214,11 +214,25 @@ export const EN_DESTINATIONS = [
     tip: "On race weekends (Formula 1 Belgian Grand Prix, 24 Hours of Spa) traffic around the circuit is restricted. Book early: your driver drops you as close as access allows.",
     slug: "spa-francorchamps",
     name: "Spa-Francorchamps",
-    small: 194,
-    large: 229,
+    small: 207,
+    large: 242,
     travelTime: "1h30–1h45",
     intro: "From Charleroi Airport to Spa-Francorchamps for the Grand Prix, the 24 Hours or a stay in Spa — your group travels together, door to door.",
     highlights: ["Race weekends: F1, 24 Hours of Spa, WEC", "Spa, Stavelot, Malmedy and surroundings", "Ideal for groups of fans up to 8"]
+  },
+  {
+    key: "luxembourg",
+    distanceKm: 250,
+    areas: ["Luxembourg City centre (Ville-Haute)", "Kirchberg and the European institutions", "Luxembourg railway station district", "Hotels and homes around Luxembourg City"],
+    publicTransport: "By public transport you need a bus to Charleroi-Central, a train to Namur and then a long train journey to Luxembourg — well over three hours with your luggage.",
+    tip: "Flights to Charleroi are often much cheaper than to Luxembourg. With a fixed price per vehicle, the transfer is easily shared by a family or a group of colleagues.",
+    slug: "luxembourg",
+    name: "Luxembourg",
+    small: 320,
+    large: 355,
+    travelTime: "2h30",
+    intro: "From Charleroi Airport to Luxembourg City in about two and a half hours, door to door, at a fixed price for the whole vehicle.",
+    highlights: ["Luxembourg City, Kirchberg and the station district", "Fixed price per vehicle, not per person", "Ideal for families and groups up to 8"]
   }
 ];
 

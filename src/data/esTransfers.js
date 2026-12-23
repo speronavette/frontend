@@ -162,6 +162,16 @@ const ES_CONTENT = {
     tip: "Los fines de semana de carreras (Gran Premio de Bélgica de Fórmula 1, 24 Horas de Spa) el tráfico alrededor del circuito está restringido. Reserva con antelación: tu conductor te deja lo más cerca posible.",
     intro: "Del aeropuerto de Charleroi a Spa-Francorchamps para el Gran Premio, las 24 Horas o una estancia en Spa: tu grupo viaja junto, puerta a puerta.",
     highlights: ["Fines de semana de carreras: F1, 24 Horas de Spa, WEC", "Spa, Stavelot, Malmedy y alrededores", "Ideal para grupos de aficionados de hasta 8 personas"]
+  },
+  luxembourg: {
+    slug: "luxemburgo",
+    name: "Luxemburgo",
+    travelTime: "2h30",
+    areas: ["Centro de Luxemburgo (Ville-Haute)", "Kirchberg y las instituciones europeas", "Barrio de la estación de Luxemburgo", "Hoteles y viviendas alrededor de la ciudad de Luxemburgo"],
+    publicTransport: "En transporte público necesitas un autobús hasta Charleroi-Central, un tren a Namur y luego un largo trayecto en tren hasta Luxemburgo: bastante más de tres horas con el equipaje.",
+    tip: "Los vuelos a Charleroi suelen ser mucho más baratos que a Luxemburgo. Con un precio fijo por vehículo, el traslado se comparte fácilmente en familia o entre compañeros.",
+    intro: "Del aeropuerto de Charleroi a la ciudad de Luxemburgo en unas dos horas y media, puerta a puerta, con precio fijo por todo el vehículo.",
+    highlights: ["Ciudad de Luxemburgo, Kirchberg y barrio de la estación", "Precio fijo por vehículo, no por persona", "Ideal para familias y grupos de hasta 8 personas"]
   }
 };
 

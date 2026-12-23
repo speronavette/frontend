@@ -162,6 +162,16 @@ const IT_CONTENT = {
     tip: "Nei weekend di gara (Gran Premio del Belgio di Formula 1, 24 Ore di Spa) il traffico intorno al circuito è limitato. Prenota in anticipo: il tuo autista ti lascia il più vicino possibile.",
     intro: "Dall'aeroporto di Charleroi a Spa-Francorchamps per il Gran Premio, la 24 Ore o un soggiorno a Spa: il tuo gruppo viaggia insieme, porta a porta.",
     highlights: ["Weekend di gara: F1, 24 Ore di Spa, WEC", "Spa, Stavelot, Malmedy e dintorni", "Ideale per gruppi di tifosi fino a 8 persone"]
+  },
+  luxembourg: {
+    slug: "lussemburgo",
+    name: "Lussemburgo",
+    travelTime: "2h30",
+    areas: ["Centro di Lussemburgo (Ville-Haute)", "Kirchberg e le istituzioni europee", "Quartiere della stazione di Lussemburgo", "Hotel e abitazioni intorno alla città di Lussemburgo"],
+    publicTransport: "Con i mezzi pubblici servono un autobus fino a Charleroi-Central, un treno fino a Namur e poi un lungo viaggio in treno fino a Lussemburgo: ben più di tre ore con i bagagli.",
+    tip: "I voli per Charleroi costano spesso molto meno di quelli per Lussemburgo. Con un prezzo fisso per veicolo, il transfer si divide facilmente in famiglia o tra colleghi.",
+    intro: "Dall'aeroporto di Charleroi alla città di Lussemburgo in circa due ore e mezza, porta a porta, a prezzo fisso per l'intero veicolo.",
+    highlights: ["Città di Lussemburgo, Kirchberg e quartiere della stazione", "Prezzo fisso per veicolo, non a persona", "Ideale per famiglie e gruppi fino a 8 persone"]
   }
 };
 

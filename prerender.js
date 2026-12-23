@@ -46,6 +46,7 @@ const routes = [
   '/en/charleroi-airport-to-leuven',
   '/en/charleroi-airport-to-liege',
   '/en/charleroi-airport-to-spa-francorchamps',
+  '/en/charleroi-airport-to-luxembourg',
   '/it',
   '/it/aeroporto-charleroi-bruxelles',
   '/it/aeroporto-charleroi-bruges',
@@ -60,6 +61,7 @@ const routes = [
   '/it/aeroporto-charleroi-lovanio',
   '/it/aeroporto-charleroi-liegi',
   '/it/aeroporto-charleroi-spa-francorchamps',
+  '/it/aeroporto-charleroi-lussemburgo',
   '/es',
   '/es/aeropuerto-charleroi-bruselas',
   '/es/aeropuerto-charleroi-brujas',
@@ -73,7 +75,8 @@ const routes = [
   '/es/aeropuerto-charleroi-durbuy',
   '/es/aeropuerto-charleroi-lovaina',
   '/es/aeropuerto-charleroi-lieja',
-  '/es/aeropuerto-charleroi-spa-francorchamps'
+  '/es/aeropuerto-charleroi-spa-francorchamps',
+  '/es/aeropuerto-charleroi-luxemburgo'
 ];
 
 /**

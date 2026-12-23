@@ -275,7 +275,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
           {quote ? (
             <input aria-label={t.postcode} name="postalCode" value={form.postalCode} onChange={set} required maxLength={12} placeholder={t.postcode} className={`${field} col-span-2`} />
           ) : (
-            <input aria-label={t.postcode} name="postalCode" value={form.postalCode} onChange={set} required pattern="\d{4}" inputMode="numeric" placeholder={t.postcode} className={`${field} col-span-3`} />
+            <input aria-label={t.postcode} name="postalCode" value={form.postalCode} onChange={set} required pattern="(L-?)?\d{4}" placeholder={t.postcode} className={`${field} col-span-3`} />
           )}
           <input aria-label={t.city} name="city" value={form.city} onChange={set} required placeholder={t.city} className={`${field} ${quote ? 'col-span-4' : 'col-span-3'}`} />
           {quote && <input aria-label={t.country} name="country" value={form.country} onChange={set} required maxLength={40} placeholder={t.country} className={`${field} col-span-6`} />}
