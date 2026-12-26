@@ -8,6 +8,7 @@
 // Sans lui, rien n'était envoyé à Google Ads. On charge donc gtag.js pour le compte Ads
 // au moment du paiement (une seule fois), puis on envoie la conversion.
 const ADS_ID = 'AW-704820281';
+const GA4_ID = 'G-F5B5DN321P';
 export function ensureGtag() {
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
@@ -24,6 +25,10 @@ export function ensureGtag() {
     }
     window.gtag('js', new Date());
     window.gtag('config', ADS_ID, { allow_enhanced_conversions: true });
+    // Analytics (GA4) : sans cette ligne, les réservations n'arrivaient jamais dans Analytics
+    // (0 événement clé), donc impossible de savoir d'où venait le client (Google, ChatGPT, pub…).
+    // Pas de page vue ici : GTM les envoie déjà.
+    window.gtag('config', GA4_ID, { send_page_view: false });
   }
   return true;
 }
@@ -86,7 +91,7 @@ export default function trackEnConversion({ bookingReference, amount, destinatio
       value,
       currency: 'EUR',
       items: [{
-        item_name: 'EN private transfer',
+        item_name: `Transfert privé (${(window.location.pathname.match(/^\/(en|it|es)\b/) || [, 'fr'])[1]})`,
         item_category: destination || 'charleroi-airport',
         price: value,
         quantity: 1
