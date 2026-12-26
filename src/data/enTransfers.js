@@ -41,8 +41,8 @@ export const EN_DESTINATIONS = [
     tip: 'Parts of Bruges\' historic centre have restricted car access. Your driver drops you as close as possible to your hotel entrance.',
     slug: 'bruges',
     name: 'Bruges',
-    small: 210,
-    large: 245,
+    small: 225,
+    large: 260,
     travelTime: '1h30–1h45',
     intro: 'Go straight from your plane to the medieval centre of Bruges, with no train changes in Brussels and no luggage on cobblestones.',
     highlights: ['Drop-off at your hotel in the historic centre', 'No change of train in Brussels', 'Ideal for families and groups up to 8']
@@ -61,8 +61,8 @@ export const EN_DESTINATIONS = [
     tip: 'Ghent city centre has a traffic circulation plan with car-free zones. Your driver knows the access routes to hotels in the centre.',
     slug: 'ghent',
     name: 'Ghent',
-    small: 150,
-    large: 185,
+    small: 165,
+    large: 200,
     travelTime: '1h15',
     intro: 'A direct private transfer from Charleroi Airport to Ghent, at a fixed price per vehicle — not per person.',
     highlights: ['Drop-off at your door in Ghent', 'Fixed price, whatever the traffic', 'Ideal for families and groups up to 8']
@@ -81,8 +81,8 @@ export const EN_DESTINATIONS = [
     tip: 'Allow extra time at rush hour on the Brussels and Antwerp ring roads. Your driver adapts the route — the price is fixed in advance.',
     slug: 'antwerp',
     name: 'Antwerp',
-    small: 150,
-    large: 185,
+    small: 165,
+    large: 200,
     travelTime: '1h15–1h30',
     intro: 'From Charleroi Airport to Antwerp without changing buses or trains: your driver takes you directly to your address.',
     highlights: ['Hotels, Antwerp-Central station, port and business areas', 'Fixed price, whatever the traffic', 'Ideal for families and groups up to 8']
