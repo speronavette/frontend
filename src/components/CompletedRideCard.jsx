@@ -163,7 +163,7 @@ const CompletedRideCard = ({ ride, isCancelled = false }) => {
           <div className="flex items-center gap-2 text-gray-600">
             <CreditCard className="h-4 w-4" />
             <span className="text-sm">
-              {ride.paymentMethod === 'cash' ? 'Espèces' : 
+              {ride.paymentMethod === 'driver' ? 'Au chauffeur (espèces ou carte)' : ride.paymentMethod === 'cash' ? 'Espèces' : 
                ride.paymentMethod === 'card' ? 'Carte' : 
                ride.paymentMethod === 'invoice' ? 'Facture' : 'Non spécifié'}
             </span>

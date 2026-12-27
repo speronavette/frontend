@@ -187,6 +187,16 @@ function Confirmation() {
         const client = getClientInfo();
             
         switch(paymentMethod) {
+            case 'driver':
+                return (
+                    <div className="flex items-start gap-3">
+                        <CreditCard className="h-5 w-5 text-spero mt-0.5" />
+                        <div>
+                            <p className="font-medium">Règlement au chauffeur le jour de la navette</p>
+                        </div>
+                    </div>
+                );
+
             case 'cash':
                 return (
                     <div className="flex items-start gap-3">

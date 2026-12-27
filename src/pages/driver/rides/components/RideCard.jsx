@@ -203,7 +203,7 @@ function RideCard({ ride, onComplete, onCancel }) {
               <div className="flex items-center gap-1">
                 <CreditCard className="h-4 w-4 text-gray-600" />
                 <span className="text-sm">
-                  {ride.paymentMethod === 'cash' ? 'Espèces' : 
+                  {ride.paymentMethod === 'driver' ? 'Au chauffeur (espèces ou carte)' : ride.paymentMethod === 'cash' ? 'Espèces' : 
                    ride.paymentMethod === 'card' ? 'Carte' : 
                    ride.paymentMethod === 'invoice' ? 'Facture' : 'Non spécifié'}
                 </span>
@@ -361,7 +361,7 @@ function RideCard({ ride, onComplete, onCancel }) {
     <div className="flex justify-between items-center">
       <span>Méthode de paiement</span>
       <span className="font-medium">
-        {ride.paymentMethod === 'cash' ? 'Espèces' : 
+        {ride.paymentMethod === 'driver' ? 'Au chauffeur (espèces ou carte)' : ride.paymentMethod === 'cash' ? 'Espèces' : 
          ride.paymentMethod === 'card' ? 'Carte' : 
          ride.paymentMethod === 'invoice' ? 'Facture' : 'Non spécifié'}
       </span>

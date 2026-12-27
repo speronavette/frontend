@@ -13,6 +13,7 @@ import {
 
 const PAYMENT_METHODS = {
   'card': 'Carte',
+  'driver': 'Au chauffeur',
   'cash': 'Cash',
   'invoice': 'Facturation',
   'paid': 'Payé'

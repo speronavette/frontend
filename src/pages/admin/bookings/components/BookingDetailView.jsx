@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 
 const PAYMENT_METHODS = [
+  { value: 'driver', label: 'Au chauffeur' },
   { value: 'cash', label: 'En cash' },
   { value: 'invoice', label: 'Facturation' },
   { value: 'card', label: 'Par carte' },

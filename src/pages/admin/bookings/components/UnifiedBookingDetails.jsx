@@ -15,6 +15,7 @@ import { useToast } from "@/components/ui/use-toast";
 
 const PAYMENT_METHODS = [
   { value: 'card', label: 'Carte' },
+  { value: 'driver', label: 'Au chauffeur' },
   { value: 'cash', label: 'Cash' },
   { value: 'invoice', label: 'Facturation' },
   { value: 'paid', label: 'Payé' }

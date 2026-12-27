@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CreditCard } from 'lucide-react';
 
 const PAYMENT_METHODS = [
+  { value: 'driver', label: 'Au chauffeur' },
   { value: 'cash', label: 'En cash' },
   { value: 'invoice', label: 'Facturation' },
   { value: 'paid', label: 'Payé' },

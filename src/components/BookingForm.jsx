@@ -93,7 +93,7 @@ function BookingForm() {
 
  // Modes de paiement autorisés selon le type de navette
  const PAYMENT_METHODS_BY_SERVICE = {
-   shared: ['cash', 'card', 'invoice'],
+   shared: ['driver', 'invoice'],
    private: ['transfer', 'invoice']
  };
  const [journeyType, setJourneyType] = useState('roundTrip');
@@ -136,7 +136,7 @@ function BookingForm() {
  const [additionalInfo, setAdditionalInfo] = useState({
    recommendedBy: '',
    agencyName: '',
-   paymentMethod: 'cash', // Valeur par défaut: espèces
+   paymentMethod: 'driver', // Valeur par défaut: règlement au chauffeur (espèces ou carte)
    vatNumber: '',
    comments: ''
  });
@@ -1063,28 +1063,15 @@ function BookingForm() {
                  <div className="flex items-center">
                    <input
                      type="radio"
-                     id="payment-cash"
+                     id="payment-driver"
                      name="paymentMethod"
-                     value="cash"
-                     checked={additionalInfo.paymentMethod === 'cash'}
+                     value="driver"
+                     checked={additionalInfo.paymentMethod === 'driver'}
                      onChange={handleAdditionalInfoChange}
                      className="mr-2"
                      required
                    />
-                   <label htmlFor="payment-cash">En espèces au chauffeur le jour de la navette</label>
-                 </div>
-
-                 <div className="flex items-center">
-                   <input
-                     type="radio"
-                     id="payment-card"
-                     name="paymentMethod"
-                     value="card"
-                     checked={additionalInfo.paymentMethod === 'card'}
-                     onChange={handleAdditionalInfoChange}
-                     className="mr-2"
-                   />
-                   <label htmlFor="payment-card">Par carte au chauffeur le jour de la navette</label>
+                   <label htmlFor="payment-driver">Règlement au chauffeur le jour de la navette</label>
                  </div>
                </>
              )}
