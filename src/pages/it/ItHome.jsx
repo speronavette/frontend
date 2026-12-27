@@ -4,7 +4,7 @@ import SEO from '../../components/SEO';
 import EnBookingForm from '../../components/en/EnBookingForm';
 import { EN_PHONE, EN_PHONE_HREF, EN_WHATSAPP_HREF } from '../../data/enTransfers';
 import { IT_DESTINATIONS, itPath } from '../../data/itTransfers';
-import { WhyUs, PriceTable, Cancellation, Faq, faqJsonLd } from './ItShared';
+import { WhyUs, RatingLine, PriceTable, Cancellation, Faq, faqJsonLd } from './ItShared';
 
 const ItHome = () => (
   <>
@@ -29,14 +29,26 @@ const ItHome = () => (
           Prezzo fisso per veicolo per Bruxelles, Bruges, Gand, Anversa e Namur. Il tuo autista ti aspetta con un cartello
           con il tuo nome, anche se il volo è in ritardo.
         </p>
-        <a href="#book" className="inline-block mt-6 px-8 py-3 rounded-md bg-spero text-white font-semibold">Prenota il tuo transfer</a>
-        <p className="mt-2 text-sm font-semibold text-gray-800">Prenota almeno 48 ore prima: autista garantito.</p>
+        <div className="mt-4 space-y-1">
+          <RatingLine />
+          <p className="text-sm font-semibold text-gray-800">Prenota almeno 48 ore prima: autista garantito.</p>
+        </div>
         <p className="mt-3 text-sm text-gray-700">
           Parliamo italiano: scrivici su <a className="underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
         </p>
       </header>
 
+      <section id="book" className="bg-white rounded-lg shadow-lg border border-gray-100 p-6 md:p-8 scroll-mt-24">
+        <h2 className="text-2xl font-semibold mb-6">Prenota il tuo transfer</h2>
+        <EnBookingForm lang="it" />
+      </section>
+
       <WhyUs />
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Prezzi</h2>
+        <PriceTable />
+      </section>
 
       <section className="max-w-3xl mx-auto text-gray-700 space-y-3">
         <h2 className="text-2xl font-semibold text-gray-900">Un transfer privato dall'aeroporto di Charleroi (CRL)</h2>
@@ -51,22 +63,12 @@ const ItHome = () => (
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Prezzi</h2>
-        <PriceTable />
-      </section>
-
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {IT_DESTINATIONS.map((d) => (
-          <Link key={d.key} to={itPath(d)} className="block bg-white rounded-lg border border-gray-200 p-5 hover:border-spero">
-            <h3 className="font-semibold text-lg text-gray-900">Aeroporto di Charleroi → {d.name}</h3>
-            <p className="text-sm text-gray-700 mt-1">{d.travelTime} · da {d.small} € per veicolo</p>
-          </Link>
-        ))}
-      </section>
-
-      <section id="book" className="bg-white rounded-lg shadow-lg border border-gray-100 p-6 md:p-8 scroll-mt-24">
-        <h2 className="text-2xl font-semibold mb-6">Prenota il tuo transfer</h2>
-        <EnBookingForm lang="it" />
+        <h2 className="text-xl font-semibold mb-3">Tutte le destinazioni</h2>
+        <ul className="grid gap-x-6 gap-y-1 grid-cols-2 sm:grid-cols-3 text-sm">
+          {IT_DESTINATIONS.map((d) => (
+            <li key={d.key}><Link to={itPath(d)} className="text-spero hover:underline">{d.name}</Link> <span className="text-gray-600">· da {d.small} € per veicolo</span></li>
+          ))}
+        </ul>
       </section>
 
       <Cancellation />

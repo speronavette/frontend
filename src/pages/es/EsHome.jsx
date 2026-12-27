@@ -4,7 +4,7 @@ import SEO from '../../components/SEO';
 import EnBookingForm from '../../components/en/EnBookingForm';
 import { EN_PHONE, EN_PHONE_HREF, EN_WHATSAPP_HREF } from '../../data/enTransfers';
 import { ES_DESTINATIONS, esPath } from '../../data/esTransfers';
-import { WhyUs, PriceTable, Cancellation, Faq, faqJsonLd } from './EsShared';
+import { WhyUs, RatingLine, PriceTable, Cancellation, Faq, faqJsonLd } from './EsShared';
 
 const EsHome = () => (
   <>
@@ -29,14 +29,26 @@ const EsHome = () => (
           Precio fijo por vehículo a Bruselas, Brujas, Gante, Amberes y Namur. Tu conductor te espera con un cartel
           con tu nombre, aunque el vuelo llegue con retraso.
         </p>
-        <a href="#book" className="inline-block mt-6 px-8 py-3 rounded-md bg-spero text-white font-semibold">Reserva tu traslado</a>
-        <p className="mt-2 text-sm font-semibold text-gray-800">Reserva con al menos 48 horas de antelación: conductor garantizado.</p>
+        <div className="mt-4 space-y-1">
+          <RatingLine />
+          <p className="text-sm font-semibold text-gray-800">Reserva con al menos 48 horas de antelación: conductor garantizado.</p>
+        </div>
         <p className="mt-3 text-sm text-gray-700">
           ¿Preguntas? Escríbenos en español por <a className="underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
         </p>
       </header>
 
+      <section id="book" className="bg-white rounded-lg shadow-lg border border-gray-100 p-6 md:p-8 scroll-mt-24">
+        <h2 className="text-2xl font-semibold mb-6">Reserva tu traslado</h2>
+        <EnBookingForm lang="es" />
+      </section>
+
       <WhyUs />
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4">Precios</h2>
+        <PriceTable />
+      </section>
 
       <section className="max-w-3xl mx-auto text-gray-700 space-y-3">
         <h2 className="text-2xl font-semibold text-gray-900">Un traslado privado desde el aeropuerto de Charleroi (CRL)</h2>
@@ -51,22 +63,12 @@ const EsHome = () => (
       </section>
 
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Precios</h2>
-        <PriceTable />
-      </section>
-
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {ES_DESTINATIONS.map((d) => (
-          <Link key={d.key} to={esPath(d)} className="block bg-white rounded-lg border border-gray-200 p-5 hover:border-spero">
-            <h3 className="font-semibold text-lg text-gray-900">Aeropuerto de Charleroi → {d.name}</h3>
-            <p className="text-sm text-gray-700 mt-1">{d.travelTime} · desde {d.small} € por vehículo</p>
-          </Link>
-        ))}
-      </section>
-
-      <section id="book" className="bg-white rounded-lg shadow-lg border border-gray-100 p-6 md:p-8 scroll-mt-24">
-        <h2 className="text-2xl font-semibold mb-6">Reserva tu traslado</h2>
-        <EnBookingForm lang="es" />
+        <h2 className="text-xl font-semibold mb-3">Todos los destinos</h2>
+        <ul className="grid gap-x-6 gap-y-1 grid-cols-2 sm:grid-cols-3 text-sm">
+          {ES_DESTINATIONS.map((d) => (
+            <li key={d.key}><Link to={esPath(d)} className="text-spero hover:underline">{d.name}</Link> <span className="text-gray-600">· desde {d.small} € por vehículo</span></li>
+          ))}
+        </ul>
       </section>
 
       <Cancellation />

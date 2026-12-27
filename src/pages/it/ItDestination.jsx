@@ -5,7 +5,7 @@ import EnBookingForm from '../../components/en/EnBookingForm';
 import { EN_DESTINATIONS, EN_PHONE, EN_PHONE_HREF } from '../../data/enTransfers';
 import { IT_DESTINATIONS, itPath, aCity } from '../../data/itTransfers';
 import { ES_DESTINATIONS, esPath } from '../../data/esTransfers';
-import { WhyUs, PriceTable, Cancellation, Faq, faqJsonLd } from './ItShared';
+import { WhyUs, RatingLine, PriceTable, Cancellation, Faq, faqJsonLd } from './ItShared';
 
 const ItDestination = () => {
   const { route } = useParams();
@@ -61,25 +61,31 @@ const ItDestination = () => {
           <Link to="/it" className="underline">Transfer aeroporto di Charleroi</Link> › {d.name}
         </nav>
 
-        <header className="grid gap-6 md:grid-cols-2 md:items-center">
-          <div>
+        <header className="space-y-4">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Dall'aeroporto di Charleroi {aCity(d.name)}</h1>
-            <p className="text-lg text-gray-700 mb-4">{d.intro}</p>
-            <ul className="list-disc pl-6 text-gray-700 space-y-1">
-              {d.highlights.map((h) => <li key={h}>{h}</li>)}
-            </ul>
-          </div>
-          <div className="bg-white rounded-lg border-2 border-spero/30 p-6">
+          <div className="bg-white rounded-lg border-2 border-spero/30 p-5 max-w-xl">
             <p className="text-sm text-gray-700">Transfer privato, prezzo per veicolo</p>
             <div className="grid grid-cols-2 gap-4 my-3">
               <div><p className="text-sm text-gray-700">1–4 passeggeri</p><p className="text-3xl font-bold">{d.small} €</p></div>
               <div><p className="text-sm text-gray-700">5–8 passeggeri</p><p className="text-3xl font-bold">{d.large} €</p></div>
             </div>
             <p className="text-sm text-gray-700">Durata {d.travelTime} · bagagli inclusi · nessun supplemento notturno · stesso prezzo in entrambe le direzioni</p>
-            <a href="#book" className="inline-block mt-4 px-6 py-3 rounded-md bg-spero text-white font-semibold">Prenota ora</a>
-            <p className="mt-2 text-sm text-gray-700">Prenota almeno 48 ore prima: autista garantito.</p>
+            <p className="mt-2 text-sm font-semibold text-gray-800">Prenota almeno 48 ore prima: autista garantito.</p>
           </div>
+          <RatingLine />
         </header>
+
+        <section id="book" className="bg-white rounded-lg shadow-lg border border-gray-100 p-6 md:p-8 scroll-mt-24">
+          <h2 className="text-2xl font-semibold mb-6">Prenota il tuo transfer per {d.name}</h2>
+          <EnBookingForm key={d.key} defaultDestination={d.key} lang="it" />
+        </section>
+
+        <section className="text-gray-700 space-y-3">
+          <p className="text-lg text-gray-700">{d.intro}</p>
+            <ul className="list-disc pl-6 text-gray-700 space-y-1">
+              {d.highlights.map((h) => <li key={h}>{h}</li>)}
+            </ul>
+        </section>
 
         <WhyUs />
 
@@ -112,11 +118,6 @@ const ItDestination = () => {
             {d.areas.map((a) => <li key={a}>{a}</li>)}
           </ul>
           <p className="text-gray-700 mt-3">{d.tip}</p>
-        </section>
-
-        <section id="book" className="bg-white rounded-lg shadow-lg border border-gray-100 p-6 md:p-8 scroll-mt-24">
-          <h2 className="text-2xl font-semibold mb-6">Prenota il tuo transfer per {d.name}</h2>
-          <EnBookingForm key={d.key} defaultDestination={d.key} lang="it" />
         </section>
 
         <section>

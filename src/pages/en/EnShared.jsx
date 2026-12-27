@@ -4,12 +4,11 @@ import { EN_DESTINATIONS, EN_PHONE, EN_PHONE_HREF, EN_EMAIL, EN_WHATSAPP_HREF } 
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../../data/business';
 
 export const WhyUs = () => (
-  <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <section className="grid gap-4 sm:grid-cols-3">
     {[
       ['Fixed price per vehicle', 'One price for 1–4 passengers, another for 5–8. Not per person, no surge pricing, no night surcharge.'],
       ['We wait for you', 'Your driver follows your flight and adapts to the actual landing time. If your flight is delayed, there may be a short wait once you exit.'],
-      ['Easy meeting point', 'Your driver waits for you in front of the lifts, outside after the turnstiles, with a sign showing your name, and helps with your luggage.'],
-      [`${GOOGLE_RATING.replace(',', '.')}/5 on Google`, `Rated by ${GOOGLE_REVIEW_COUNT} customers for punctuality and friendly drivers.`]
+      ['Easy meeting point', 'Your driver waits for you in front of the lifts, outside after the turnstiles, with a sign showing your name, and helps with your luggage.']
     ].map(([t, d]) => (
       <div key={t} className="bg-white rounded-lg border border-gray-200 p-5">
         <h3 className="font-semibold text-gray-900 mb-1">{t}</h3>
@@ -28,7 +27,7 @@ export const PriceTable = ({ only }) => (
           <th scope="col" className="p-3">Charleroi Airport ↔</th>
           <th scope="col" className="p-3">1–4 passengers</th>
           <th scope="col" className="p-3">5–8 passengers</th>
-          <th scope="col" className="p-3">Travel time</th>
+          <th scope="col" className="p-3 hidden sm:table-cell">Travel time</th>
         </tr>
       </thead>
       <tbody>
@@ -39,7 +38,7 @@ export const PriceTable = ({ only }) => (
             </th>
             <td className="p-3 font-bold">€{d.small}</td>
             <td className="p-3 font-bold">€{d.large}</td>
-            <td className="p-3 text-gray-700">{d.travelTime}</td>
+            <td className="p-3 text-gray-700 hidden sm:table-cell">{d.travelTime}</td>
           </tr>
         ))}
       </tbody>
@@ -94,3 +93,7 @@ export const faqJsonLd = () => ({
   '@type': 'FAQPage',
   mainEntity: enFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
 });
+
+export const RatingLine = () => (
+  <p className="text-sm text-gray-800"><span className="text-yellow-500">★★★★★</span> <strong>{GOOGLE_RATING.replace(',', '.')}/5 on Google</strong> · {GOOGLE_REVIEW_COUNT} reviews</p>
+);

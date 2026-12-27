@@ -5,12 +5,11 @@ import { IT_DESTINATIONS, itPath } from '../../data/itTransfers';
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../../data/business';
 
 export const WhyUs = () => (
-  <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <section className="grid gap-4 sm:grid-cols-3">
     {[
       ['Prezzo fisso per veicolo', 'Un prezzo da 1 a 4 passeggeri, un altro da 5 a 8. Non a persona, senza tariffe dinamiche e senza supplemento notturno.'],
       ['Ti aspettiamo noi', 'Il tuo autista segue il tuo volo e si adatta all\'orario reale di atterraggio. Se il volo è in ritardo, potresti dover attendere qualche minuto all\'uscita.'],
-      ['Punto d\'incontro semplice', 'Il tuo autista ti aspetta davanti agli ascensori, all\'esterno dopo i tornelli, con un cartello con il tuo nome, e ti aiuta con i bagagli.'],
-      [`${GOOGLE_RATING}/5 su Google`, `Valutati da ${GOOGLE_REVIEW_COUNT} clienti per la puntualità e la cortesia dei nostri autisti.`]
+      ['Punto d\'incontro semplice', 'Il tuo autista ti aspetta davanti agli ascensori, all\'esterno dopo i tornelli, con un cartello con il tuo nome, e ti aiuta con i bagagli.']
     ].map(([t, d]) => (
       <div key={t} className="bg-white rounded-lg border border-gray-200 p-5">
         <h3 className="font-semibold text-gray-900 mb-1">{t}</h3>
@@ -29,7 +28,7 @@ export const PriceTable = () => (
           <th scope="col" className="p-3">Aeroporto di Charleroi ↔</th>
           <th scope="col" className="p-3">1–4 passeggeri</th>
           <th scope="col" className="p-3">5–8 passeggeri</th>
-          <th scope="col" className="p-3">Durata</th>
+          <th scope="col" className="p-3 hidden sm:table-cell">Durata</th>
         </tr>
       </thead>
       <tbody>
@@ -40,7 +39,7 @@ export const PriceTable = () => (
             </th>
             <td className="p-3 font-bold">{d.small} €</td>
             <td className="p-3 font-bold">{d.large} €</td>
-            <td className="p-3 text-gray-700">{d.travelTime}</td>
+            <td className="p-3 text-gray-700 hidden sm:table-cell">{d.travelTime}</td>
           </tr>
         ))}
       </tbody>
@@ -97,3 +96,7 @@ export const faqJsonLd = () => ({
   inLanguage: 'it',
   mainEntity: itFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
 });
+
+export const RatingLine = () => (
+  <p className="text-sm text-gray-800"><span className="text-yellow-500">★★★★★</span> <strong>{GOOGLE_RATING}/5 su Google</strong> · {GOOGLE_REVIEW_COUNT} recensioni</p>
+);
