@@ -42,7 +42,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
     flightNumber: '',
     street: '', number: '', postalCode: '', city: '', country: '',
     firstName: '', lastName: '', email: '', phone: '',
-    luggageCount: '', handLuggageCount: '', childSeatsCount: 0, boosterSeatsCount: 0,
+    luggageCount: '', handLuggageCount: '', childSeatsCount: 0, boosterSeatsCount: 0, recommendedBy: '',
     notes: '',
     acceptTerms: false,
     shortNoticeCode: ''
@@ -104,6 +104,7 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
           childSeatsCount: Number(form.childSeatsCount),
           boosterSeatsCount: Number(form.boosterSeatsCount),
           notes: form.notes,
+          recommendedBy: form.recommendedBy,
           acceptTerms: form.acceptTerms,
           shortNoticeCode: shortNotice ? form.shortNoticeCode.trim() : '',
           quoteToken: quote ? quote.token : undefined,
@@ -322,6 +323,14 @@ export default function EnBookingForm({ defaultDestination = 'brussels', lang = 
           </select>
         </div>
       </div>
+
+      {t.heardLabel && <div>
+        <label htmlFor="recommendedBy" className={label}>{t.heardLabel}</label>
+        <select id="recommendedBy" name="recommendedBy" value={form.recommendedBy} onChange={set} className={field}>
+          <option value="">{t.selectPlaceholder}</option>
+          {Object.entries(t.heardOptions || {}).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>
+      </div>}
 
       <div>
         <label htmlFor="notes" className={label}>{t.notes}</label>
