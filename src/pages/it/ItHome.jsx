@@ -30,9 +30,9 @@ const ItHome = () => (
           <span className="text-gray-600"> — per veicolo, 1–4 persone</span>
         </p>
         <a href="#prices" className="inline-block mt-1 text-sm font-semibold text-spero underline">Vedi tutte le destinazioni ↓</a>
-        <div className="mt-3 flex flex-wrap justify-center items-center gap-x-1 text-sm text-gray-800">
+        <div className="mt-3 space-y-1 text-sm text-gray-800">
           <RatingLine />
-          <span>· Prenota 48 h prima · Meno? <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a></span>
+          <p>Prenota 48 h prima · <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Contattaci su WhatsApp</a></p>
         </div>
       </header>
 

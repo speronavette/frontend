@@ -30,9 +30,9 @@ const EsHome = () => (
           <span className="text-gray-600"> — por vehículo, 1–4 personas</span>
         </p>
         <a href="#prices" className="inline-block mt-1 text-sm font-semibold text-spero underline">Ver todos los destinos ↓</a>
-        <div className="mt-3 flex flex-wrap justify-center items-center gap-x-1 text-sm text-gray-800">
+        <div className="mt-3 space-y-1 text-sm text-gray-800">
           <RatingLine />
-          <span>· Reserva 48 h antes · ¿Menos? <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a></span>
+          <p>Reserva 48 h antes · <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Contáctanos por WhatsApp</a></p>
         </div>
       </header>
 

@@ -31,9 +31,9 @@ const EnHome = () => (
           <span className="text-gray-600"> — per vehicle, 1–4 people</span>
         </p>
         <a href="#prices" className="inline-block mt-1 text-sm font-semibold text-spero underline">See all destinations ↓</a>
-        <div className="mt-3 flex flex-wrap justify-center items-center gap-x-1 text-sm text-gray-800">
+        <div className="mt-3 space-y-1 text-sm text-gray-800">
           <RatingLine />
-          <span>· Book 48 h ahead · Less? <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a></span>
+          <p>Book 48 h ahead · <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Contact us on WhatsApp</a></p>
         </div>
       </header>
 
