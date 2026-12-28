@@ -35,7 +35,7 @@ const EsHome = () => (
           <strong>{['brussels', 'ghent', 'bruges'].map((k) => ES_DESTINATIONS.find((d) => d.key === k)).map((d) => `${d.name} ${d.small} €`).join(' · ')}</strong>
           <span className="text-gray-600"> · precio por vehículo, 1–4 personas</span>
         </p>
-        <a href="#book" className="inline-block mt-1 text-sm font-semibold text-spero underline">Ver el precio de mi destino ↓</a>
+        <a href="#prices" className="inline-block mt-1 text-sm font-semibold text-spero underline">Ver el precio de mi destino ↓</a>
         <div className="mt-4 space-y-1">
           <RatingLine />
           <p className="text-sm font-semibold text-gray-800">Reserva con al menos 48 horas de antelación: conductor garantizado.</p>
@@ -52,7 +52,7 @@ const EsHome = () => (
 
       <WhyUs />
 
-      <section>
+      <section id="prices" className="scroll-mt-20">
         <h2 className="text-2xl font-semibold mb-4">Precios</h2>
         <PriceTable />
       </section>
