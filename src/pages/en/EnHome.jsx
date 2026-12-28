@@ -23,26 +23,17 @@ const EnHome = () => (
 
     <div className="max-w-6xl mx-auto py-8 space-y-12">
       <header className="text-center max-w-3xl mx-auto">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
           Your private driver from Charleroi Airport
         </h1>
-        <p className="text-xl font-semibold text-gray-900 mb-2">
-          Transfers to Brussels, Ghent, Bruges and many more destinations
-        </p>
-        <p className="text-lg text-gray-700">
-          Fixed price per vehicle. Your driver waits for you with your name, even if your flight is late.
-        </p>
-        <p className="mt-3 text-base text-gray-900">
+        <p className="text-lg text-gray-900">
           <strong>{['brussels', 'ghent', 'bruges'].map((k) => EN_DESTINATIONS.find((d) => d.key === k)).map((d) => `${d.name} €${d.small}`).join(' · ')}</strong>
-          <span className="text-gray-600"> · price per vehicle, 1–4 people</span>
+          <span className="text-gray-600"> — per vehicle, 1–4 people</span>
         </p>
-        <a href="#prices" className="inline-block mt-1 text-sm font-semibold text-spero underline">See the price for my destination ↓</a>
-        <div className="mt-4 space-y-1">
+        <a href="#prices" className="inline-block mt-1 text-sm font-semibold text-spero underline">See all destinations ↓</a>
+        <div className="mt-3 flex flex-wrap justify-center items-center gap-x-1 text-sm text-gray-800">
           <RatingLine />
-          <p className="text-sm font-semibold text-gray-800">Book at least 48 hours ahead — guaranteed driver.</p>
-          <p className="text-sm text-gray-800">
-            Less than 48 hours? <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> to check availability.
-          </p>
+          <span>· Book 48 h ahead · Less? <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a></span>
         </div>
       </header>
 

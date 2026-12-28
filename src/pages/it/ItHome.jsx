@@ -22,26 +22,17 @@ const ItHome = () => (
 
     <div className="max-w-6xl mx-auto py-8 space-y-12">
       <header className="text-center max-w-3xl mx-auto">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
           Il tuo autista privato dall'aeroporto di Charleroi
         </h1>
-        <p className="text-xl font-semibold text-gray-900 mb-2">
-          Transfer per Bruxelles, Gand, Bruges e molte altre destinazioni
-        </p>
-        <p className="text-lg text-gray-700">
-          Prezzo fisso per veicolo. Il tuo autista ti aspetta con un cartello con il tuo nome, anche se il volo è in ritardo.
-        </p>
-        <p className="mt-3 text-base text-gray-900">
+        <p className="text-lg text-gray-900">
           <strong>{['brussels', 'ghent', 'bruges'].map((k) => IT_DESTINATIONS.find((d) => d.key === k)).map((d) => `${d.name} ${d.small} €`).join(' · ')}</strong>
-          <span className="text-gray-600"> · prezzo per veicolo, 1–4 persone</span>
+          <span className="text-gray-600"> — per veicolo, 1–4 persone</span>
         </p>
-        <a href="#prices" className="inline-block mt-1 text-sm font-semibold text-spero underline">Vedi il prezzo per la mia destinazione ↓</a>
-        <div className="mt-4 space-y-1">
+        <a href="#prices" className="inline-block mt-1 text-sm font-semibold text-spero underline">Vedi tutte le destinazioni ↓</a>
+        <div className="mt-3 flex flex-wrap justify-center items-center gap-x-1 text-sm text-gray-800">
           <RatingLine />
-          <p className="text-sm font-semibold text-gray-800">Prenota almeno 48 ore prima: autista garantito.</p>
-          <p className="text-sm text-gray-800">
-            Meno di 48 ore? <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Scrivici in italiano su WhatsApp</a> per verificare la disponibilità.
-          </p>
+          <span>· Prenota 48 h prima · Meno? <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a></span>
         </div>
       </header>
 
