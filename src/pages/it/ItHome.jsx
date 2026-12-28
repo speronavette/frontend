@@ -31,6 +31,11 @@ const ItHome = () => (
         <p className="text-lg text-gray-700">
           Prezzo fisso per veicolo. Il tuo autista ti aspetta con un cartello con il tuo nome, anche se il volo è in ritardo.
         </p>
+        <p className="mt-3 text-base text-gray-900">
+          <strong>{['brussels', 'ghent', 'bruges'].map((k) => IT_DESTINATIONS.find((d) => d.key === k)).map((d) => `${d.name} ${d.small} €`).join(' · ')}</strong>
+          <span className="text-gray-600"> · prezzo per veicolo, 1–4 persone</span>
+        </p>
+        <a href="#book" className="inline-block mt-1 text-sm font-semibold text-spero underline">Vedi il prezzo per la mia destinazione ↓</a>
         <div className="mt-4 space-y-1">
           <RatingLine />
           <p className="text-sm font-semibold text-gray-800">Prenota almeno 48 ore prima: autista garantito.</p>

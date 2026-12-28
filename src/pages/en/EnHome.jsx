@@ -32,6 +32,11 @@ const EnHome = () => (
         <p className="text-lg text-gray-700">
           Fixed price per vehicle. Your driver waits for you with your name, even if your flight is late.
         </p>
+        <p className="mt-3 text-base text-gray-900">
+          <strong>{['brussels', 'ghent', 'bruges'].map((k) => EN_DESTINATIONS.find((d) => d.key === k)).map((d) => `${d.name} €${d.small}`).join(' · ')}</strong>
+          <span className="text-gray-600"> · price per vehicle, 1–4 people</span>
+        </p>
+        <a href="#book" className="inline-block mt-1 text-sm font-semibold text-spero underline">See the price for my destination ↓</a>
         <div className="mt-4 space-y-1">
           <RatingLine />
           <p className="text-sm font-semibold text-gray-800">Book at least 48 hours ahead — guaranteed driver.</p>

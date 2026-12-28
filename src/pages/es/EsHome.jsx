@@ -31,6 +31,11 @@ const EsHome = () => (
         <p className="text-lg text-gray-700">
           Precio fijo por vehículo. Tu conductor te espera con un cartel con tu nombre, aunque el vuelo llegue con retraso.
         </p>
+        <p className="mt-3 text-base text-gray-900">
+          <strong>{['brussels', 'ghent', 'bruges'].map((k) => ES_DESTINATIONS.find((d) => d.key === k)).map((d) => `${d.name} ${d.small} €`).join(' · ')}</strong>
+          <span className="text-gray-600"> · precio por vehículo, 1–4 personas</span>
+        </p>
+        <a href="#book" className="inline-block mt-1 text-sm font-semibold text-spero underline">Ver el precio de mi destino ↓</a>
         <div className="mt-4 space-y-1">
           <RatingLine />
           <p className="text-sm font-semibold text-gray-800">Reserva con al menos 48 horas de antelación: conductor garantizado.</p>
