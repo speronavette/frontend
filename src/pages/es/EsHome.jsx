@@ -25,17 +25,19 @@ const EsHome = () => (
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
           Tu conductor privado desde el aeropuerto de Charleroi
         </h1>
+        <p className="text-xl font-semibold text-gray-900 mb-2">
+          Traslados a Bruselas, Gante, Brujas y muchos destinos más
+        </p>
         <p className="text-lg text-gray-700">
-          Precio fijo por vehículo a Bruselas, Brujas, Gante, Amberes y Namur. Tu conductor te espera con un cartel
-          con tu nombre, aunque el vuelo llegue con retraso.
+          Precio fijo por vehículo. Tu conductor te espera con un cartel con tu nombre, aunque el vuelo llegue con retraso.
         </p>
         <div className="mt-4 space-y-1">
           <RatingLine />
           <p className="text-sm font-semibold text-gray-800">Reserva con al menos 48 horas de antelación: conductor garantizado.</p>
+          <p className="text-sm text-gray-800">
+            ¿Menos de 48 horas? <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Escríbenos en español por WhatsApp</a> para consultar la disponibilidad.
+          </p>
         </div>
-        <p className="mt-3 text-sm text-gray-700">
-          ¿Preguntas? Escríbenos en español por <a className="underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
-        </p>
       </header>
 
       <section id="book" className="bg-white rounded-lg shadow-lg border border-gray-100 p-6 md:p-8 scroll-mt-24">

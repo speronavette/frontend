@@ -25,17 +25,19 @@ const ItHome = () => (
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
           Il tuo autista privato dall'aeroporto di Charleroi
         </h1>
+        <p className="text-xl font-semibold text-gray-900 mb-2">
+          Transfer per Bruxelles, Gand, Bruges e molte altre destinazioni
+        </p>
         <p className="text-lg text-gray-700">
-          Prezzo fisso per veicolo per Bruxelles, Bruges, Gand, Anversa e Namur. Il tuo autista ti aspetta con un cartello
-          con il tuo nome, anche se il volo è in ritardo.
+          Prezzo fisso per veicolo. Il tuo autista ti aspetta con un cartello con il tuo nome, anche se il volo è in ritardo.
         </p>
         <div className="mt-4 space-y-1">
           <RatingLine />
           <p className="text-sm font-semibold text-gray-800">Prenota almeno 48 ore prima: autista garantito.</p>
+          <p className="text-sm text-gray-800">
+            Meno di 48 ore? <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Scrivici in italiano su WhatsApp</a> per verificare la disponibilità.
+          </p>
         </div>
-        <p className="mt-3 text-sm text-gray-700">
-          Parliamo italiano: scrivici su <a className="underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
-        </p>
       </header>
 
       <section id="book" className="bg-white rounded-lg shadow-lg border border-gray-100 p-6 md:p-8 scroll-mt-24">
