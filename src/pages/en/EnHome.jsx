@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import EnBookingForm from '../../components/en/EnBookingForm';
 import { EN_LIVE } from '../../data/enTransfers';
-import { EN_DESTINATIONS, EN_PHONE, EN_PHONE_HREF } from '../../data/enTransfers';
+import { EN_DESTINATIONS, EN_PHONE, EN_PHONE_HREF, EN_WHATSAPP_HREF } from '../../data/enTransfers';
 import { WhyUs, RatingLine, PriceTable, Cancellation, Faq, faqJsonLd } from './EnShared';
 
 const EnHome = () => (
@@ -26,13 +26,18 @@ const EnHome = () => (
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
           Your private driver from Charleroi Airport
         </h1>
+        <p className="text-xl font-semibold text-gray-900 mb-2">
+          Transfers to Brussels, Ghent, Bruges and many more destinations
+        </p>
         <p className="text-lg text-gray-700">
-          Fixed price per vehicle to Brussels, Bruges, Ghent, Antwerp and Namur. Your driver waits for you with your name,
-          even if your flight is late.
+          Fixed price per vehicle. Your driver waits for you with your name, even if your flight is late.
         </p>
         <div className="mt-4 space-y-1">
           <RatingLine />
           <p className="text-sm font-semibold text-gray-800">Book at least 48 hours ahead — guaranteed driver.</p>
+          <p className="text-sm text-gray-800">
+            Less than 48 hours? <a className="font-semibold text-spero underline" href={EN_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> to check availability.
+          </p>
         </div>
       </header>
 
