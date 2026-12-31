@@ -74,6 +74,7 @@ function BookingForm() {
  const [isSubmitting, setIsSubmitting] = useState(false);
  const [error, setError] = useState('');
  const [termsAccepted, setTermsAccepted] = useState(false);
+ const [marketingConsent, setMarketingConsent] = useState(false);
 
  // États principaux
  const [personalInfo, setPersonalInfo] = useState({
@@ -354,6 +355,7 @@ function BookingForm() {
          agencyName: additionalInfo.recommendedBy === 'agency' ? additionalInfo.agencyName : '',
          paymentMethod: additionalInfo.paymentMethod,
          vatNumber: additionalInfo.paymentMethod === 'invoice' ? additionalInfo.vatNumber : '',
+          marketingConsent,
          status: 'pending'
        };
 
@@ -445,6 +447,7 @@ function BookingForm() {
           agencyName: additionalInfo.recommendedBy === 'agency' ? additionalInfo.agencyName : '',
           paymentMethod: additionalInfo.paymentMethod,
           vatNumber: additionalInfo.paymentMethod === 'invoice' ? additionalInfo.vatNumber : '',
+          marketingConsent,
           status: 'pending'
         };
 
@@ -1152,6 +1155,20 @@ function BookingForm() {
                conditions générales
              </a>
              .
+           </label>
+         </div>
+
+         {/* Accord facultatif pour les offres par e-mail (jamais précoché) */}
+         <div className="mt-3 flex items-start gap-2">
+           <input
+             type="checkbox"
+             id="marketingConsent"
+             checked={marketingConsent}
+             onChange={(e) => setMarketingConsent(e.target.checked)}
+             className="mt-1"
+           />
+           <label htmlFor="marketingConsent" className="text-sm">
+             Je souhaite recevoir par e-mail les offres et actualités de Spero Navette (facultatif). Je peux me désinscrire à tout moment.
            </label>
          </div>
 
