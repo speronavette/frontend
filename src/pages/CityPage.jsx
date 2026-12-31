@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { CITY_PAGES, CITY_AIRPORTS } from '../data/cityPages';
-import { pricesDB } from '../data/prices';
+import { pricesDB, calculatePrice } from '../data/prices';
 import { isPromoActive, applyPromo, PROMO } from '../data/promo';
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../data/business';
 
@@ -24,6 +24,16 @@ const CityPage = ({ slug }) => {
   const bru = rows.find((r) => r.code === 'BRU');
   const shown = (p) => (promo ? applyPromo(p) : p);
   const url = `https://spero-navette.be/navette-aeroport-depuis-${city.slug}`;
+  const heading = city.title || city.name;
+  // Prix par village, uniquement si l'entité compte plusieurs codes postaux
+  const villageRows = city.villages && Object.keys(city.villages).length > 1
+    ? Object.entries(city.villages).map(([code, names]) => ({ code, names, crl: pricesDB[`${code}-CRL`], bru: pricesDB[`${code}-BRU`] }))
+    : [];
+  // Prix « à partir de » pour 4 personnes (la promo ne porte que sur le prix de base, pas sur le supplément)
+  const familyPrice = (airport) => Math.min(...city.postalCodes.filter((c) => pricesDB[`${c}-${airport}`]).map((c) => {
+    const base = pricesDB[`${c}-${airport}`];
+    return shown(base) + calculatePrice(c, airport, 4).sharedPrice - base;
+  }));
   const others = CITY_PAGES.filter((c) => c.slug !== city.slug);
 
   const faq = [
@@ -31,10 +41,12 @@ const CityPage = ({ slug }) => {
       `À partir de ${crl.price} € en navette partagée pour 1 à 2 personnes${promo ? ` (${applyPromo(crl.price)} € en prix promo pour toute navette jusqu'au 31/03/2027, réservée à partir du 26/11/2026)` : ''}. Le prix exact dépend de votre adresse, du nombre de passagers et des options.`],
     [`Combien coûte une navette de ${city.name} à l'aéroport de Bruxelles-Zaventem ?`,
       `À partir de ${bru.price} € en navette partagée pour 1 à 2 personnes${promo ? ` (${applyPromo(bru.price)} € en prix promo)` : ''}.`],
+    [`Quel est le prix pour une famille de 4 personnes au départ de ${city.name} ?`,
+      `En navette partagée, à partir de ${familyPrice('CRL')} € vers l'aéroport de Charleroi et de ${familyPrice('BRU')} € vers Bruxelles-Zaventem${promo ? " (prix promo, pour toute navette jusqu'au 31/03/2027)" : ''}. C'est le prix total pour les 4 personnes, pas un prix par personne.`],
     ['Venez-vous me chercher à domicile ?',
       `Oui, à votre adresse à ${city.fullName || city.name}, dans tous les villages de l'entité et dans les communes alentour.`],
     ['Comment payer ?',
-      'En navette partagée, en espèces ou par carte au chauffeur. En navette privée, par virement bancaire. Facturation possible pour les entreprises.']
+      'En navette partagée, vous réglez au chauffeur le jour de la navette. En navette privée, par virement bancaire. Facturation possible pour les entreprises.']
   ];
 
   const jsonLd = [
@@ -63,8 +75,8 @@ const CityPage = ({ slug }) => {
   return (
     <>
       <SEO
-        title={`Navette aéroport depuis ${city.name} dès ${shown(crl.price)} €`}
-        description={`Navette aéroport à domicile depuis ${city.name} vers Charleroi (dès ${shown(crl.price)} €), Bruxelles-Zaventem (dès ${shown(bru.price)} €) et Paris. 24h/24, ${GOOGLE_RATING}/5 sur Google.`}
+        title={`Navette aéroport depuis ${heading} dès ${shown(crl.price)} €`}
+        description={`Navette aéroport à domicile depuis ${heading} vers Charleroi (dès ${shown(crl.price)} €), Bruxelles-Zaventem (dès ${shown(bru.price)} €) et Paris. 24h/24, ${GOOGLE_RATING}/5 sur Google.`}
         keywords={`navette aéroport ${city.name}, taxi aéroport ${city.name}, navette ${city.name} Charleroi aéroport, navette ${city.name} Zaventem, transfert aéroport ${city.name}`}
         canonicalUrl={url}
       >
@@ -73,7 +85,7 @@ const CityPage = ({ slug }) => {
 
       <div className="max-w-5xl mx-auto py-8 px-4 space-y-10">
         <header>
-          <h1 className="text-3xl md:text-4xl font-bold text-spero mb-4">Navette aéroport depuis {city.name}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-spero mb-4">Navette aéroport depuis {heading}</h1>
           <p className="text-lg text-gray-700">{city.intro}</p>
           <p className="mt-3 text-gray-700">
             <strong>{GOOGLE_RATING}/5</strong> sur <Link to="/avis" className="text-spero underline">{GOOGLE_REVIEW_COUNT} avis Google</Link> · prise en charge à domicile · navettes 24h/24, 7j/7
@@ -116,17 +128,52 @@ const CityPage = ({ slug }) => {
             </table>
           </div>
           <p className="text-sm text-gray-600 mt-2">
-            Prix par véhicule, selon votre adresse exacte. Supplément à partir de la 3e personne et pour la navette privée.
+            Prix par véhicule, selon votre adresse exacte. Supplément à partir de la 3e personne (de la 4e vers l'aéroport de Charleroi) et pour la navette privée.
             {promo && ` ${PROMO.label}.`}
           </p>
         </section>
+
+        {villageRows.length > 0 && (
+          <section>
+            <h2 className="text-2xl font-semibold mb-3">Prix par village dans l'entité de {city.name}</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left bg-white rounded-lg border border-gray-200">
+                <caption className="sr-only">Prix par code postal, navette partagée pour 1 à 2 personnes</caption>
+                <thead className="bg-gray-50 text-sm text-gray-700">
+                  <tr>
+                    <th scope="col" className="p-3">Village</th>
+                    <th scope="col" className="p-3">Vers Charleroi</th>
+                    <th scope="col" className="p-3">Vers Zaventem</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {villageRows.map((v) => (
+                    <tr key={v.code} className="border-t border-gray-100">
+                      <th scope="row" className="p-3 font-medium">{v.names.join(', ')} <span className="text-sm font-normal text-gray-600">({v.code})</span></th>
+                      <td className="p-3 whitespace-nowrap">{shown(v.crl)} €</td>
+                      <td className="p-3 whitespace-nowrap">{shown(v.bru)} €</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-gray-600 mt-2">Navette partagée, 1 à 2 personnes, par trajet{promo ? ', prix promo' : ''}.</p>
+          </section>
+        )}
+
+        {city.local && (
+          <section>
+            <h2 className="text-2xl font-semibold mb-3">Bon à savoir</h2>
+            <p className="text-gray-700">{city.local}</p>
+          </section>
+        )}
 
         <section className="grid gap-6 md:grid-cols-2">
           <div>
             <h2 className="text-2xl font-semibold mb-3">Partout autour de {city.name}</h2>
             <p className="text-gray-700">
               Nous venons vous chercher à votre adresse dans toute l'entité de {city.fullName || city.name} et dans les communes alentour,
-              notamment à {city.localities.slice(0, 6).join(', ')}…
+              notamment à {city.localities.slice(0, 6).join(', ')}{city.localities.length > 6 ? '…' : '.'}
             </p>
             <p className="text-gray-700 mt-2">Indiquez simplement votre code postal dans le calculateur pour voir votre prix exact.</p>
           </div>

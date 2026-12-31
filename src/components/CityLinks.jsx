@@ -16,7 +16,7 @@ const CityLinks = ({ airport = 'CRL', title = 'On vient vous chercher à' }) => 
   return (
     <section className="mb-12">
       <h2 className="text-2xl font-semibold text-spero mb-4 text-center">{title}</h2>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((c) => (
           <Link
             key={c.slug}

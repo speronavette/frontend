@@ -173,7 +173,7 @@ const Footer = memo(() => (
         <Link to="/faq" className="block hover:text-opacity-80">FAQ</Link>
         <div className="mt-4">
           <h4 className="font-medium mb-1">Navette aéroport depuis</h4>
-          <ul className="text-sm mb-3">
+          <ul className="text-sm mb-3 columns-2 gap-4">
             {CITY_PAGES.map((c) => (
               <li key={c.slug}><Link to={`/navette-aeroport-depuis-${c.slug}`} className="hover:underline">{c.name}</Link></li>
             ))}
