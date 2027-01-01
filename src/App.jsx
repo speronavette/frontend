@@ -3,6 +3,7 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Toaster } from "./components/ui/toaster";
 import { HelmetProvider } from 'react-helmet-async';
 import { EN_LIVE } from './data/enTransfers';
+import ForeignFooter from './components/en/ForeignFooter';
 import { NEED_KEYS, needPath } from './data/needSlugs';
 import { CITY_PAGES } from './data/cityPages';
 
@@ -210,6 +211,13 @@ const Footer = memo(() => (
   </footer>
 ));
 
+// Pied de page dans la langue de la page
+const SiteFooter = () => {
+  const { pathname } = useLocation();
+  const lang = ['en', 'it', 'es'].find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+  return lang ? <ForeignFooter lang={lang} /> : <Footer />;
+};
+
 // Preload des routes critiques
 const preloadCriticalRoutes = () => {
   const criticalRoutes = [
@@ -324,7 +332,7 @@ function App() {
           </Suspense>
         </main>
 
-        <Footer />
+        <SiteFooter />
         <Toaster />
       </div>
     </HelmetProvider>

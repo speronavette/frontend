@@ -23,6 +23,7 @@ export const NEEDS = {
         ['Why it is easier with children', ['Your driver waits for you with a sign showing your name and helps with the luggage. You go straight to your door, with no platform change, no stairs with a pushchair and no second journey from the station.', 'If your flight is late, your driver adapts to the actual landing time at no extra charge.']]
       ],
       faq: [['Are child seats really free?', 'Yes. Child seats and booster seats are included in the price. Just select them when you book.'],
+        ['Do you have a seat for a baby?', 'Yes, one baby seat per vehicle, free of charge. Tell us your baby\'s age and weight when you book.'],
         ['Does a baby count as a passenger?', 'Yes. Every traveller needs a seat, so count babies and children in the number of passengers.'],
         ['Can we bring a pushchair?', 'Yes. Tell us when you book, so that we plan enough space with your suitcases.']]
     },
@@ -37,7 +38,7 @@ export const NEEDS = {
         ['Luggage for 8 people', ['Luggage is included in the price. With 7 or 8 passengers, space is not unlimited: tell us how many large suitcases you have when you book, and mention sports equipment, pushchairs or wheelchairs.']]
       ],
       faq: [['Is the price per person?', 'No. It is one price for the whole vehicle, for 5 to 8 passengers.'],
-        ['We are more than 8. Can you help?', `Send us a message on WhatsApp (${EN_PHONE}) with your flight details. We will tell you whether we can arrange two vehicles.`],
+        ['We are more than 8. Can you help?', `Send us a message on WhatsApp (${EN_PHONE}) with your flight details as early as possible. We can often arrange two vehicles if you book well in advance.`],
         ['Can we make two stops in the same city?', 'Ask us before you book. We will confirm whether it is possible and at what price.']]
     },
     late: {
@@ -84,6 +85,7 @@ export const NEEDS = {
         ['Perché è più semplice con i bambini', ['L\'autista ti aspetta con un cartello con il tuo nome e ti aiuta con i bagagli. Vai direttamente a destinazione, senza cambiare binario, senza scale con il passeggino e senza un secondo tragitto dalla stazione.', 'Se il volo è in ritardo, l\'autista si adatta all\'orario reale di atterraggio, senza costi aggiuntivi.']]
       ],
       faq: [['I seggiolini sono davvero gratuiti?', 'Sì. Seggiolini e rialzi sono inclusi nel prezzo. Basta selezionarli quando prenoti.'],
+        ['Avete un seggiolino per neonati?', 'Sì, uno per veicolo, gratuito. Indicaci l\'età e il peso del bambino quando prenoti.'],
         ['Un neonato conta come passeggero?', 'Sì. Ogni viaggiatore ha bisogno di un posto: conta anche neonati e bambini nel numero di passeggeri.'],
         ['Possiamo portare un passeggino?', 'Sì. Segnalalo quando prenoti, così prevediamo lo spazio necessario insieme alle valigie.']]
     },
@@ -98,7 +100,7 @@ export const NEEDS = {
         ['I bagagli di 8 persone', ['I bagagli sono inclusi nel prezzo. Con 7 o 8 passeggeri lo spazio non è illimitato: indicaci quante valigie grandi avete quando prenoti, e segnala attrezzatura sportiva, passeggini o sedie a rotelle.']]
       ],
       faq: [['Il prezzo è a persona?', 'No. È un unico prezzo per l\'intero veicolo, da 5 a 8 passeggeri.'],
-        ['Siamo più di 8. Potete aiutarci?', `Scrivici su WhatsApp (${EN_PHONE}) con i dettagli del volo. Ti diremo se possiamo organizzare due veicoli.`],
+        ['Siamo più di 8. Potete aiutarci?', `Scrivici su WhatsApp (${EN_PHONE}) con i dettagli del volo, il prima possibile. Prenotando con largo anticipo, spesso possiamo organizzare due veicoli.`],
         ['Possiamo fare due fermate nella stessa città?', 'Chiedicelo prima di prenotare: ti confermiamo se è possibile e a quale prezzo.']]
     },
     late: {
@@ -145,6 +147,7 @@ export const NEEDS = {
         ['Por qué es más fácil con niños', ['El conductor te espera con un cartel con tu nombre y te ayuda con el equipaje. Vas directamente a tu puerta, sin cambiar de andén, sin escaleras con el carrito y sin un segundo trayecto desde la estación.', 'Si el vuelo se retrasa, el conductor se adapta a la hora real de aterrizaje, sin coste adicional.']]
       ],
       faq: [['¿Las sillas infantiles son realmente gratis?', 'Sí. Las sillas y los elevadores están incluidos en el precio. Solo tienes que seleccionarlos al reservar.'],
+        ['¿Tenéis silla para bebés?', 'Sí, una por vehículo y gratis. Indícanos la edad y el peso del bebé al reservar.'],
         ['¿Un bebé cuenta como pasajero?', 'Sí. Cada viajero necesita un asiento, así que cuenta también a bebés y niños en el número de pasajeros.'],
         ['¿Podemos llevar un carrito?', 'Sí. Avísanos al reservar para prever espacio suficiente junto a las maletas.']]
     },
@@ -159,7 +162,7 @@ export const NEEDS = {
         ['El equipaje de 8 personas', ['El equipaje está incluido en el precio. Con 7 u 8 pasajeros, el espacio no es ilimitado: indícanos cuántas maletas grandes lleváis al reservar y avísanos si hay material deportivo, carritos o sillas de ruedas.']]
       ],
       faq: [['¿El precio es por persona?', 'No. Es un precio único por todo el vehículo, de 5 a 8 pasajeros.'],
-        ['Somos más de 8. ¿Podéis ayudarnos?', `Escríbenos por WhatsApp (${EN_PHONE}) con los datos del vuelo. Te diremos si podemos organizar dos vehículos.`],
+        ['Somos más de 8. ¿Podéis ayudarnos?', `Escríbenos por WhatsApp (${EN_PHONE}) con los datos del vuelo lo antes posible. Con suficiente antelación, a menudo podemos organizar dos vehículos.`],
         ['¿Podemos hacer dos paradas en la misma ciudad?', 'Pregúntanos antes de reservar: te confirmamos si es posible y a qué precio.']]
     },
     late: {
