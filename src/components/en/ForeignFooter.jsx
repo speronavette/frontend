@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { NEED_KEYS, needPath } from '../../data/needSlugs';
 
-// Pied de page des pages touristes (EN / IT / ES)
+// Pied de page des pages touristes (EN / IT / ES / PT)
 const T = {
   en: {
     tag: 'Private transfers from Charleroi Airport, door to door', about: 'Brussels, Bruges, Ghent and all of Belgium, at a fixed price per vehicle.',
@@ -24,6 +24,13 @@ const T = {
     contact: 'Contacto', phone: 'Teléfono', week: 'De lunes a viernes: 10:00–19:00', sat: 'Sábado: 10:00–16:00', online: 'Reserva en línea las 24 horas · Traslados de día y de noche, los 7 días de la semana',
     licence: 'Transportista autorizado y asegurado', rights: 'Todos los derechos reservados.',
     needs: { family: 'Familias y sillas infantiles', group: 'Grupos de 5 a 8 personas', late: 'Llegadas nocturnas y vuelos de madrugada', compare: '¿Autobús, tren o traslado privado?' }
+  },
+  pt: {
+    tag: 'Transfers privados a partir do aeroporto de Charleroi, porta a porta', about: 'Bruxelas, Bruges, Gante e toda a Bélgica, a preço fixo por veículo.',
+    guides: 'Destinos', home: 'Todos os destinos e preços', terms: 'Condições gerais (em francês)', reviews: 'Avaliações de clientes (em francês)',
+    contact: 'Contacto', phone: 'Telefone', week: 'De segunda a sexta: 10h00–19h00', sat: 'Sábado: 10h00–16h00', online: 'Reserva online 24 horas por dia · Transfers de dia e de noite, 7 dias por semana',
+    licence: 'Transportador licenciado e segurado', rights: 'Todos os direitos reservados.',
+    pages: [['/pt/aeroporto-charleroi-bruxelas', 'Charleroi – Bruxelas'], ['/pt/aeroporto-charleroi-bruges', 'Charleroi – Bruges'], ['/pt/aeroporto-charleroi-gante', 'Charleroi – Gante']]
   }
 };
 
@@ -40,7 +47,7 @@ const ForeignFooter = ({ lang }) => {
         <div>
           <h3 className="font-bold mb-2">{t.guides}</h3>
           <Link to={`/${lang}`} className="block hover:underline">{t.home}</Link>
-          {NEED_KEYS.map((k) => <Link key={k} to={needPath(lang, k)} className="block hover:underline">{t.needs[k]}</Link>)}
+          {(t.pages || NEED_KEYS.map((k) => [needPath(lang, k), t.needs[k]])).map(([to, txt]) => <Link key={to} to={to} className="block hover:underline">{txt}</Link>)}
           <div className="mt-3 text-sm">
             <Link to="/conditions-generales" className="block hover:underline">{t.terms}</Link>
             <Link to="/avis" className="block hover:underline">{t.reviews}</Link>

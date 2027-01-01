@@ -71,7 +71,7 @@ const QuoteAdmin = () => {
         <fieldset>
           <legend className="block text-sm font-medium mb-1">Langue du client</legend>
           <div className="grid grid-cols-2 gap-3">
-            {[['fr', '🇧🇪 Français'], ['it', '🇮🇹 Italien'], ['es', '🇪🇸 Espagnol'], ['en', '🇬🇧 Anglais']].map(([v, l]) => (
+            {[['fr', '🇧🇪 Français'], ['it', '🇮🇹 Italien'], ['es', '🇪🇸 Espagnol'], ['pt', '🇵🇹 Portugais'], ['en', '🇬🇧 Anglais']].map(([v, l]) => (
               <label key={v} className={`flex items-center justify-center gap-2 p-3 border-2 rounded-md cursor-pointer ${lang === v ? 'border-spero bg-spero/5 font-semibold' : 'border-gray-200'}`}>
                 <input type="radio" name="lang" value={v} checked={lang === v} onChange={() => setLang(v)} className="sr-only" />
                 {l}

@@ -6,6 +6,7 @@ import EnBookingForm from '../../components/en/EnBookingForm';
 import { Answer, TransitTable, cityFaq } from '../../components/en/TransitInfo';
 import { EN_LIVE } from '../../data/enTransfers';
 import { EN_DESTINATIONS, EN_PHONE, EN_PHONE_HREF } from '../../data/enTransfers';
+import { ptUrl } from '../../data/ptTransfers';
 import { WhyUs, RatingLine, PriceTable, Cancellation, Faq, faqJsonLd } from './EnShared';
 import { IT_DESTINATIONS, itPath } from '../../data/itTransfers';
 import { ES_DESTINATIONS, esPath } from '../../data/esTransfers';
@@ -48,7 +49,7 @@ const EnDestination = () => {
         description={`Private transfer from Charleroi Airport (CRL) to ${d.name}: €${d.small} for 1–4 passengers, €${d.large} for 5–8, per vehicle. Your driver waits for you. Book online.`}
         keywords={`Charleroi airport to ${d.name}, Charleroi airport ${d.name} transfer, taxi Charleroi airport ${d.name}, CRL ${d.name}`}
         canonicalUrl={url}
-        alternates={{ en: url, it: `https://spero-navette.be${itPath(IT_DESTINATIONS.find((x) => x.key === d.key))}`, es: `https://spero-navette.be${esPath(ES_DESTINATIONS.find((x) => x.key === d.key))}` }}
+        alternates={{ en: url, it: `https://spero-navette.be${itPath(IT_DESTINATIONS.find((x) => x.key === d.key))}`, es: `https://spero-navette.be${esPath(ES_DESTINATIONS.find((x) => x.key === d.key))}`, pt: ptUrl(d.key) }}
         isEnglish
       >
         <html lang="en" />

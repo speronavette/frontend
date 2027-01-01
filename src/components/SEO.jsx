@@ -65,6 +65,7 @@ const SEO = ({
       {alternates?.en && <link rel="alternate" hrefLang="en" href={alternates.en} />}
       {alternates?.it && <link rel="alternate" hrefLang="it" href={alternates.it} />}
       {alternates?.es && <link rel="alternate" hrefLang="es" href={alternates.es} />}
+      {alternates?.pt && <link rel="alternate" hrefLang="pt" href={alternates.pt} />}
       {alternates?.en && alternates?.it && <link rel="alternate" hrefLang="x-default" href={alternates.en} />}
       
       {/* Contenu supplémentaire si nécessaire (ex: JSON-LD) */}

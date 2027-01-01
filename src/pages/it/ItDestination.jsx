@@ -7,6 +7,7 @@ import { Answer, TransitTable, cityFaq } from '../../components/en/TransitInfo';
 import { EN_DESTINATIONS, EN_PHONE, EN_PHONE_HREF } from '../../data/enTransfers';
 import { IT_DESTINATIONS, itPath, aCity } from '../../data/itTransfers';
 import { ES_DESTINATIONS, esPath } from '../../data/esTransfers';
+import { ptUrl } from '../../data/ptTransfers';
 import { WhyUs, RatingLine, PriceTable, Cancellation, Faq, faqJsonLd } from './ItShared';
 
 const ItDestination = () => {
@@ -49,7 +50,7 @@ const ItDestination = () => {
         description={`Transfer privato dall'aeroporto di Charleroi (CRL) ${aCity(d.name)}: ${d.small} € da 1 a 4 passeggeri, ${d.large} € da 5 a 8, per veicolo. Il tuo autista ti aspetta. Prenota online.`}
         keywords={`aeroporto Charleroi ${d.name}, transfer Charleroi ${d.name}, navetta Charleroi ${d.name}, taxi aeroporto Charleroi ${d.name}`}
         canonicalUrl={url}
-        alternates={{ en: `https://spero-navette.be/en/charleroi-airport-to-${en.slug}`, it: url, es: `https://spero-navette.be${esPath(ES_DESTINATIONS.find((x) => x.key === d.key))}` }}
+        alternates={{ en: `https://spero-navette.be/en/charleroi-airport-to-${en.slug}`, it: url, es: `https://spero-navette.be${esPath(ES_DESTINATIONS.find((x) => x.key === d.key))}`, pt: ptUrl(d.key) }}
         isEnglish
       >
         <html lang="it" />

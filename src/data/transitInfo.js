@@ -1,14 +1,14 @@
 // Comparatif transports depuis l'aéroport de Charleroi + questions propres à chaque ville (EN / IT / ES).
 // Bus : durées et liaisons relevées sur flibco.com ; billet de bus A1 (6 €) sur belgiantrain.be. Relevé : janvier 2027.
 // À revérifier une ou deux fois par an.
-export const TRANSIT_CHECKED = { en: 'January 2027', it: 'gennaio 2027', es: 'enero de 2027' };
+export const TRANSIT_CHECKED = { en: 'January 2027', it: 'gennaio 2027', es: 'enero de 2027', pt: 'janeiro de 2027' };
 export const AIRPORT_BUS_PRICE = 6;
 
 // Bus directs Flibco depuis l'aéroport (les prix varient selon la date ; « from » seulement s'il est publié)
 export const COACH = {
-  brussels: { time: '55–60 min', from: 14.99, stop: { en: 'Brussels-Midi station', it: 'stazione di Bruxelles-Midi', es: 'estación de Bruselas-Midi' } },
-  bruges: { time: '2h20', stop: { en: 'a coach stop in Bruges', it: 'fermata dell\'autobus a Bruges', es: 'parada de autobús en Brujas' } },
-  ghent: { time: '1h40', stop: { en: 'near Gent-Sint-Pieters station', it: 'vicino alla stazione Gent-Sint-Pieters', es: 'cerca de la estación Gent-Sint-Pieters' } },
+  brussels: { time: '55–60 min', from: 14.99, stop: { en: 'Brussels-Midi station', it: 'stazione di Bruxelles-Midi', es: 'estación de Bruselas-Midi', pt: 'estação de Bruxelas-Midi' } },
+  bruges: { time: '2h20', stop: { en: 'a coach stop in Bruges', it: 'fermata dell\'autobus a Bruges', es: 'parada de autobús en Brujas', pt: 'paragem de autocarro em Bruges' } },
+  ghent: { time: '1h40', stop: { en: 'near Gent-Sint-Pieters station', it: 'vicino alla stazione Gent-Sint-Pieters', es: 'cerca de la estación Gent-Sint-Pieters', pt: 'perto da estação Gent-Sint-Pieters' } },
   antwerp: { time: '1h45', stop: { en: 'a coach stop in Antwerp', it: 'fermata dell\'autobus ad Anversa', es: 'parada de autobús en Amberes' } },
   luxembourg: { time: '2h30', from: 20.5, stop: { en: 'Bouillon P+R, Luxembourg', it: 'P+R Bouillon, Lussemburgo', es: 'P+R Bouillon, Luxemburgo' } }
 };
@@ -106,5 +106,14 @@ export const CITY_FAQ = {
       ['¿Podéis dejarnos en la misma puerta del circuito?', 'Depende del plan de tráfico del evento. El conductor llega hasta donde permitan la policía y los organizadores.']],
     luxembourg: [['¿El autobús es más barato que un traslado privado a Luxemburgo?', 'Sí, para una o dos personas. El traslado privado compensa para una familia o un grupo, o si necesitas llegar a una dirección concreta.'],
       ['¿Vais a otras localidades de Luxemburgo?', 'Sí, bajo petición. El precio indicado es para la ciudad de Luxemburgo y sus alrededores inmediatos.']]
+  },
+  // Português: só as cidades com página própria
+  pt: {
+    brussels: [['Podem deixar-me na estação de Bruxelas-Midi para apanhar o Eurostar?', 'Sim. Bruxelas-Midi está incluída no preço de Bruxelas. Preveja uma boa margem: nas horas de ponta, a circular pode estar muito congestionada.'],
+      ['O preço é o mesmo em toda a cidade de Bruxelas?', 'Sim, para qualquer morada nos 19 municípios de Bruxelas. Para o aeroporto de Zaventem ou localidades fora de Bruxelas, peça-nos um preço fixo.']],
+    bruges: [['O carro consegue chegar ao meu hotel no centro histórico de Bruges?', 'Na maioria dos casos, sim. Algumas ruas têm acesso condicionado: nesse caso, o motorista para o mais perto possível da entrada.'],
+      ['Podem levar-nos ao terminal de cruzeiros de Zeebrugge?', 'Sim, a pedido. Envie-nos por WhatsApp o nome do navio e os horários dos voos e damos-lhe um preço fixo.']],
+    ghent: [['A paragem do autocarro fica perto do centro histórico de Gante?', 'Não propriamente. O autocarro para perto da estação Gent-Sint-Pieters, por isso ainda precisa de um elétrico ou de um táxi até ao centro. O transfer privado vai até à sua morada.'],
+      ['Conseguem chegar aos hotéis da zona pedonal de Gante?', 'O motorista utiliza os acessos autorizados e deixa-o o mais perto possível do hotel.']]
   }
 };

@@ -14,7 +14,7 @@ const EsHome = () => (
       description="Traslado privado desde el aeropuerto de Charleroi (CRL) a Bruselas, Brujas, Gante, Amberes y Namur. Precio fijo por vehículo, conductor esperándote, sin recargo nocturno, -5 % en ida y vuelta."
       keywords="traslado aeropuerto Charleroi, transfer Charleroi Bruselas, aeropuerto Charleroi Bruselas, taxi aeropuerto Charleroi, traslado privado Bélgica"
       canonicalUrl="https://spero-navette.be/es"
-      alternates={{ en: 'https://spero-navette.be/en', it: 'https://spero-navette.be/it', es: 'https://spero-navette.be/es' }}
+      alternates={{ en: 'https://spero-navette.be/en', it: 'https://spero-navette.be/it', es: 'https://spero-navette.be/es', pt: 'https://spero-navette.be/pt' }}
       isEnglish
     >
       <html lang="es" />

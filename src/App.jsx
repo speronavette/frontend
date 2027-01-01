@@ -35,6 +35,8 @@ const ItHome = lazy(() => import('./pages/it/ItHome'));
 const ItDestination = lazy(() => import('./pages/it/ItDestination'));
 const EsHome = lazy(() => import('./pages/es/EsHome'));
 const EsDestination = lazy(() => import('./pages/es/EsDestination'));
+const PtHome = lazy(() => import('./pages/pt/PtHome'));
+const PtDestination = lazy(() => import('./pages/pt/PtDestination'));
 
 
 // Pages spécialisées avec preload
@@ -105,8 +107,8 @@ const GoogleAnalytics = memo(() => {
   return null;
 });
 
-// Sélecteur de langue commun (FR | EN | IT | ES)
-const LANGS = [['fr', '/', 'FR'], ['en', '/en', 'EN'], ['it', '/it', 'IT'], ['es', '/es', 'ES']];
+// Sélecteur de langue commun (FR | EN | IT | ES | PT)
+const LANGS = [['fr', '/', 'FR'], ['en', '/en', 'EN'], ['it', '/it', 'IT'], ['es', '/es', 'ES'], ['pt', '/pt', 'PT']];
 const LangSwitch = ({ current, label, pathname = '' }) => (
   <div className="text-sm font-semibold" aria-label={label}>
     {LANGS.map(([code, to, txt], i) => (
@@ -123,13 +125,14 @@ const LangSwitch = ({ current, label, pathname = '' }) => (
 const FOREIGN_NAV = {
   en: { aria: 'Main navigation', lang: 'Language', home: ['/en', 'Airport transfers'], links: [['/en/charleroi-airport-to-brussels', 'Brussels'], ['/en/charleroi-airport-to-bruges', 'Bruges'], ['/en/charleroi-airport-to-ghent', 'Ghent'], ['/en/charleroi-airport-to-antwerp', 'Antwerp'], ['/en/charleroi-airport-to-namur', 'Namur']] },
   it: { aria: 'Navigazione principale', lang: 'Lingua', home: ['/it', 'Transfer aeroporto'], links: [['/it/aeroporto-charleroi-bruxelles', 'Bruxelles'], ['/it/aeroporto-charleroi-bruges', 'Bruges'], ['/it/aeroporto-charleroi-gand', 'Gand'], ['/it/aeroporto-charleroi-anversa', 'Anversa'], ['/it/aeroporto-charleroi-namur', 'Namur']] },
-  es: { aria: 'Navegación principal', lang: 'Idioma', home: ['/es', 'Traslado aeropuerto'], links: [['/es/aeropuerto-charleroi-bruselas', 'Bruselas'], ['/es/aeropuerto-charleroi-brujas', 'Brujas'], ['/es/aeropuerto-charleroi-gante', 'Gante'], ['/es/aeropuerto-charleroi-amberes', 'Amberes'], ['/es/aeropuerto-charleroi-namur', 'Namur']] }
+  es: { aria: 'Navegación principal', lang: 'Idioma', home: ['/es', 'Traslado aeropuerto'], links: [['/es/aeropuerto-charleroi-bruselas', 'Bruselas'], ['/es/aeropuerto-charleroi-brujas', 'Brujas'], ['/es/aeropuerto-charleroi-gante', 'Gante'], ['/es/aeropuerto-charleroi-amberes', 'Amberes'], ['/es/aeropuerto-charleroi-namur', 'Namur']] },
+  pt: { aria: 'Navegação principal', lang: 'Idioma', home: ['/pt', 'Transfer aeroporto'], links: [['/pt/aeroporto-charleroi-bruxelas', 'Bruxelas'], ['/pt/aeroporto-charleroi-bruges', 'Bruges'], ['/pt/aeroporto-charleroi-gante', 'Gante']] }
 };
 
 // Navigation memoized pour éviter les re-renders
 const Navigation = memo(() => {
   const { pathname } = useLocation();
-  const foreign = ['en', 'it', 'es'].find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+  const foreign = ['en', 'it', 'es', 'pt'].find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
   if (foreign) {
     const n = FOREIGN_NAV[foreign];
     return (
@@ -215,7 +218,7 @@ const Footer = memo(() => (
 // Pied de page dans la langue de la page
 const SiteFooter = () => {
   const { pathname } = useLocation();
-  const lang = ['en', 'it', 'es'].find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
+  const lang = ['en', 'it', 'es', 'pt'].find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
   return lang ? <ForeignFooter lang={lang} /> : <Footer />;
 };
 
@@ -322,10 +325,16 @@ function App() {
               <Route path="/es/:route" element={<EsDestination />} />
               <Route path="/es/reserva-confirmada" element={<EnBookingConfirmed lang="es" />} />
 
+              {/* Pages portugaises */}
+              <Route path="/pt" element={<PtHome />} />
+              <Route path="/pt/:route" element={<PtDestination />} />
+              <Route path="/pt/reserva-confirmada" element={<EnBookingConfirmed lang="pt" />} />
+
               {/* Liens de devis (prix convenu sur WhatsApp) + page privée pour les créer */}
               <Route path="/en/quote/:token" element={<QuoteBooking lang="en" />} />
               <Route path="/it/preventivo/:token" element={<QuoteBooking lang="it" />} />
               <Route path="/es/presupuesto/:token" element={<QuoteBooking lang="es" />} />
+              <Route path="/pt/orcamento/:token" element={<QuoteBooking lang="pt" />} />
               <Route path="/reservation-devis/:token" element={<QuoteBooking lang="fr" />} />
               <Route path="/reservation-confirmee" element={<EnBookingConfirmed lang="fr" />} />
               <Route path="/devis" element={<QuoteAdmin />} />

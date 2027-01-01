@@ -95,7 +95,11 @@ const routes = [
   '/es/traslado-aeropuerto-charleroi-sillas-infantiles',
   '/es/minibus-aeropuerto-charleroi-grupos',
   '/es/traslado-nocturno-aeropuerto-charleroi',
-  '/es/aeropuerto-charleroi-autobus-tren-o-traslado-privado'
+  '/es/aeropuerto-charleroi-autobus-tren-o-traslado-privado',
+  '/pt',
+  '/pt/aeroporto-charleroi-bruxelas',
+  '/pt/aeroporto-charleroi-bruges',
+  '/pt/aeroporto-charleroi-gante'
 ];
 
 /**

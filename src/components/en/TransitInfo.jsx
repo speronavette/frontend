@@ -11,7 +11,8 @@ const eur = (lang, n) => {
 export const answerText = (lang, d) => ({
   en: `A private transfer from Charleroi Airport (CRL) to ${d.name} costs €${d.small} per vehicle for 1 to 4 passengers and €${d.large} for 5 to 8, with luggage and child seats included. The drive takes about ${d.travelTime}, door to door.`,
   it: `Un transfer privato dall'aeroporto di Charleroi (CRL) ${aCity(d.name)} costa ${d.small} € per veicolo da 1 a 4 passeggeri e ${d.large} € da 5 a 8, con bagagli e seggiolini per bambini inclusi. Il viaggio dura circa ${d.travelTime}, porta a porta.`,
-  es: `Un traslado privado del aeropuerto de Charleroi (CRL) a ${d.name} cuesta ${d.small} € por vehículo de 1 a 4 pasajeros y ${d.large} € de 5 a 8, con equipaje y sillas infantiles incluidos. El trayecto dura unos ${d.travelTime}, puerta a puerta.`
+  es: `Un traslado privado del aeropuerto de Charleroi (CRL) a ${d.name} cuesta ${d.small} € por vehículo de 1 a 4 pasajeros y ${d.large} € de 5 a 8, con equipaje y sillas infantiles incluidos. El trayecto dura unos ${d.travelTime}, puerta a puerta.`,
+  pt: `Um transfer privado do aeroporto de Charleroi (CRL) para ${d.name} custa ${d.small} € por veículo de 1 a 4 passageiros e ${d.large} € de 5 a 8, com bagagem e cadeiras de criança incluídas. A viagem dura cerca de ${d.travelTime}, porta a porta.`
 }[lang]);
 
 const directQuestion = (lang, d) => {
@@ -20,17 +21,20 @@ const directQuestion = (lang, d) => {
   const q = {
     en: `Is there a direct bus or train from Charleroi Airport to ${d.name}?`,
     it: `C'è un autobus o un treno diretto dall'aeroporto di Charleroi ${aCity(d.name)}?`,
-    es: `¿Hay autobús o tren directo del aeropuerto de Charleroi a ${d.name}?`
+    es: `¿Hay autobús o tren directo del aeropuerto de Charleroi a ${d.name}?`,
+    pt: `Há autocarro ou comboio direto do aeroporto de Charleroi para ${d.name}?`
   }[lang];
   const coach = c ? {
     en: `There is a direct Flibco coach (about ${c.time}); check the timetable for your date. `,
     it: `C'è un autobus diretto Flibco (circa ${c.time}); verifica gli orari per la tua data. `,
-    es: `Hay un autobús directo de Flibco (unos ${c.time}); consulta los horarios de tu fecha. `
-  }[lang] : { en: 'We know of no direct coach. ', it: 'Non ci risulta alcun autobus diretto. ', es: 'No nos consta ningún autobús directo. ' }[lang];
+    es: `Hay un autobús directo de Flibco (unos ${c.time}); consulta los horarios de tu fecha. `,
+    pt: `Há um autocarro direto da Flibco (cerca de ${c.time}); consulte os horários para a sua data. `
+  }[lang] : { en: 'We know of no direct coach. ', it: 'Non ci risulta alcun autobus diretto. ', es: 'No nos consta ningún autobús directo. ', pt: 'Não temos conhecimento de nenhum autocarro direto. ' }[lang];
   const train = {
     en: `There is no train station at the airport: you first take bus A1 to Charleroi-Central, then ${one ? 'a train' : 'at least two trains'}.`,
     it: `In aeroporto non c'è una stazione ferroviaria: prima si prende l'autobus A1 fino a Charleroi-Central, poi ${one ? 'un treno' : 'almeno due treni'}.`,
-    es: `En el aeropuerto no hay estación de tren: primero se toma el autobús A1 hasta Charleroi-Central y luego ${one ? 'un tren' : 'al menos dos trenes'}.`
+    es: `En el aeropuerto no hay estación de tren: primero se toma el autobús A1 hasta Charleroi-Central y luego ${one ? 'un tren' : 'al menos dos trenes'}.`,
+    pt: `No aeroporto não há estação de comboios: primeiro apanha-se o autocarro A1 até Charleroi-Central e depois ${one ? 'um comboio' : 'pelo menos dois comboios'}.`
   }[lang];
   return [q, coach + train];
 };
@@ -64,6 +68,15 @@ const T = {
       ? '¿Viajas solo o en pareja, de día y con poco equipaje? El autobús suele ser más barato. El traslado privado compensa para familias y grupos, si llegas tarde o si quieres ir directamente a tu puerta.'
       : '¿Viajas solo, de día y con poco equipaje? El tren suele ser más barato. El traslado privado compensa para familias y grupos, si llegas tarde o si quieres evitar los transbordos.',
     checked: 'Datos del autobús directo y del autobús del aeropuerto comprobados en', on: 'en', and: 'y', change: 'Pueden cambiar.'
+  },
+  pt: {
+    h: (d) => `Autocarro, comboio ou transfer privado para ${d.name}?`, cols: ['Opção', 'Duração', 'Preço', 'Leva-o até'],
+    priv: 'Transfer privado', door: 'À sua morada', perVeh: 'por veículo', coach: 'Autocarro direto (Flibco)', from: 'desde', pp: 'por pessoa', varies: 'varia consoante a data, por pessoa',
+    train: (n) => `Autocarro A1 + ${n === 1 ? 'comboio' : 'dois ou mais comboios'}`, depends: 'consoante as ligações', rail: (p) => `${p} autocarro do aeroporto + bilhete de comboio`, station: 'À estação',
+    advice: (c) => c
+      ? 'Viaja sozinho ou a dois, de dia e com pouca bagagem? O autocarro costuma ser mais barato. O transfer privado compensa para famílias e grupos, se chegar tarde ou se quiser ir diretamente até à sua porta.'
+      : 'Viaja sozinho, de dia e com pouca bagagem? O comboio costuma ser mais barato. O transfer privado compensa para famílias e grupos, se chegar tarde ou se quiser evitar as mudanças.',
+    checked: 'Dados do autocarro direto e do autocarro do aeroporto verificados em', on: 'em', and: 'e', change: 'Podem mudar.'
   }
 };
 
