@@ -72,7 +72,7 @@ export const itFaq = [
   ['Posso prenotare all\'ultimo minuto?', `Scrivici su WhatsApp (${EN_PHONE}): se un autista è libero, ti confermiamo subito. Prenotando almeno 48 ore prima, l'autista è garantito.`],
   ['Potete portarmi in un\'altra destinazione?', `Sì, ovunque in Belgio e nei paesi vicini su richiesta. Inviaci i dettagli via e-mail (${EN_EMAIL}) o WhatsApp (${EN_PHONE}) per un preventivo a prezzo fisso.`],
   ['Come si paga?', 'Online con carta al momento della prenotazione (Visa, Mastercard e altre carte accettate dal nostro fornitore di pagamenti Stripe). Ricevi subito un\'e-mail di conferma.'],
-  ['Fornite seggiolini per bambini?', 'Sì, gratuitamente. Basta selezionarli al momento della prenotazione.'],
+  ['Fornite seggiolini per bambini?', 'Sì, gratuitamente: fino a due seggiolini per veicolo, più i rialzi. Basta selezionarli al momento della prenotazione.'],
   ['Parlate italiano?', 'Sì, puoi scriverci in italiano su WhatsApp o via e-mail.']
 ];
 

@@ -22,7 +22,7 @@ export const NEEDS = {
         ['How to book the right seats', ['Choose the number of child seats and booster seats in the booking form. Then tell us each child\'s age, and height or weight if you know it, so that the right seat is ready in the vehicle.', 'Travelling with a baby? Mention it in your booking or on WhatsApp, so we can confirm the seat before you fly.']],
         ['Why it is easier with children', ['Your driver waits for you with a sign showing your name and helps with the luggage. You go straight to your door, with no platform change, no stairs with a pushchair and no second journey from the station.', 'If your flight is late, your driver adapts to the actual landing time at no extra charge.']]
       ],
-      faq: [['Are child seats really free?', 'Yes. Child seats and booster seats are included in the price. Just select them when you book.'],
+      faq: [['Are child seats really free?', 'Yes. Up to two child seats per vehicle, plus booster seats, are included in the price. Just select them when you book.'],
         ['Do you have a seat for a baby?', 'Yes, one baby seat per vehicle, free of charge. Tell us your baby\'s age and weight when you book.'],
         ['Does a baby count as a passenger?', 'Yes. Every traveller needs a seat, so count babies and children in the number of passengers.'],
         ['Can we bring a pushchair?', 'Yes. Tell us when you book, so that we plan enough space with your suitcases.']]
@@ -84,7 +84,7 @@ export const NEEDS = {
         ['Come prenotare i seggiolini giusti', ['Scegli il numero di seggiolini e di rialzi nel modulo di prenotazione. Poi indicaci l\'età di ogni bambino e, se li conosci, altezza o peso: così il seggiolino adatto sarà già nel veicolo.', 'Viaggi con un neonato? Scrivilo nella prenotazione o su WhatsApp: ti confermiamo il seggiolino prima della partenza.']],
         ['Perché è più semplice con i bambini', ['L\'autista ti aspetta con un cartello con il tuo nome e ti aiuta con i bagagli. Vai direttamente a destinazione, senza cambiare binario, senza scale con il passeggino e senza un secondo tragitto dalla stazione.', 'Se il volo è in ritardo, l\'autista si adatta all\'orario reale di atterraggio, senza costi aggiuntivi.']]
       ],
-      faq: [['I seggiolini sono davvero gratuiti?', 'Sì. Seggiolini e rialzi sono inclusi nel prezzo. Basta selezionarli quando prenoti.'],
+      faq: [['I seggiolini sono davvero gratuiti?', 'Sì. Fino a due seggiolini per veicolo, più i rialzi, sono inclusi nel prezzo. Basta selezionarli quando prenoti.'],
         ['Avete un seggiolino per neonati?', 'Sì, uno per veicolo, gratuito. Indicaci l\'età e il peso del bambino quando prenoti.'],
         ['Un neonato conta come passeggero?', 'Sì. Ogni viaggiatore ha bisogno di un posto: conta anche neonati e bambini nel numero di passeggeri.'],
         ['Possiamo portare un passeggino?', 'Sì. Segnalalo quando prenoti, così prevediamo lo spazio necessario insieme alle valigie.']]
@@ -146,7 +146,7 @@ export const NEEDS = {
         ['Cómo reservar las sillas adecuadas', ['Elige el número de sillas infantiles y de elevadores en el formulario de reserva. Después, indícanos la edad de cada niño y, si los sabes, su altura o peso, para que la silla adecuada esté ya en el vehículo.', '¿Viajas con un bebé? Indícalo en la reserva o por WhatsApp y te confirmamos la silla antes del vuelo.']],
         ['Por qué es más fácil con niños', ['El conductor te espera con un cartel con tu nombre y te ayuda con el equipaje. Vas directamente a tu puerta, sin cambiar de andén, sin escaleras con el carrito y sin un segundo trayecto desde la estación.', 'Si el vuelo se retrasa, el conductor se adapta a la hora real de aterrizaje, sin coste adicional.']]
       ],
-      faq: [['¿Las sillas infantiles son realmente gratis?', 'Sí. Las sillas y los elevadores están incluidos en el precio. Solo tienes que seleccionarlos al reservar.'],
+      faq: [['¿Las sillas infantiles son realmente gratis?', 'Sí. Hasta dos sillas infantiles por vehículo, además de elevadores, están incluidas en el precio. Solo tienes que seleccionarlas al reservar.'],
         ['¿Tenéis silla para bebés?', 'Sí, una por vehículo y gratis. Indícanos la edad y el peso del bebé al reservar.'],
         ['¿Un bebé cuenta como pasajero?', 'Sí. Cada viajero necesita un asiento, así que cuenta también a bebés y niños en el número de pasajeros.'],
         ['¿Podemos llevar un carrito?', 'Sí. Avísanos al reservar para prever espacio suficiente junto a las maletas.']]

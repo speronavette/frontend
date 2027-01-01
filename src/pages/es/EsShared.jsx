@@ -72,7 +72,7 @@ export const esFaq = [
   ['¿Puedo reservar en el último momento?', `Escríbenos por WhatsApp (${EN_PHONE}): si hay un conductor libre, te lo confirmamos enseguida. Reservando con al menos 48 horas de antelación, el conductor está garantizado.`],
   ['¿Podéis llevarme a otro destino?', `Sí, a cualquier lugar de Bélgica y de los países vecinos bajo petición. Envíanos los detalles por e-mail (${EN_EMAIL}) o WhatsApp (${EN_PHONE}) y te damos un precio fijo.`],
   ['¿Cómo se paga?', 'En línea con tarjeta al reservar (Visa, Mastercard y otras tarjetas aceptadas por nuestro proveedor de pagos Stripe). Recibes al momento un e-mail de confirmación.'],
-  ['¿Tenéis sillas para niños?', 'Sí, gratis. Solo tienes que seleccionarlas al reservar.'],
+  ['¿Tenéis sillas para niños?', 'Sí, gratis: hasta dos sillas infantiles por vehículo, además de elevadores. Solo tienes que seleccionarlas al reservar.'],
   ['¿Habláis español?', 'Puedes escribirnos en español por WhatsApp o por e-mail y te responderemos.']
 ];
 
