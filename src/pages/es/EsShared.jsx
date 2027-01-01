@@ -67,7 +67,7 @@ export const esFaq = [
   ['¿El precio es por persona o por vehículo?', 'Por vehículo. Un precio de 1 a 4 pasajeros y otro de 5 a 8 pasajeros, equipaje incluido.'],
   ['¿Qué pasa si mi vuelo se retrasa?', 'Tu conductor sigue el vuelo y se adapta a la hora real de aterrizaje, sin límite de espera y sin coste adicional. Si el vuelo se retrasa, puede que tengas que esperar unos minutos a tu conductor en la salida.'],
   ['¿Dónde me encuentro con mi conductor?', 'En el aeropuerto de Charleroi, delante de los ascensores, en el exterior después de los tornos. Tu conductor lleva un cartel con tu nombre y te contacta por teléfono o SMS.'],
-  ['¿Hay recargo nocturno?', 'No. El precio es el mismo de día y de noche.'],
+  ['¿Hay recargo nocturno?', 'No. El precio es el mismo de día y de noche. Solo las fiestas de fin de año tienen un recargo del 50 %: desde las 14:00 del 24 de diciembre hasta el final del 25, y desde las 14:00 del 31 de diciembre hasta el final del 1 de enero.'],
   ['¿Hay descuento por ida y vuelta?', 'Sí. Reserva juntos el traslado de llegada y el de salida y ahorra un 5 % sobre el total.'],
   ['¿Puedo reservar en el último momento?', `Escríbenos por WhatsApp (${EN_PHONE}): si hay un conductor libre, te lo confirmamos enseguida. Reservando con al menos 48 horas de antelación, el conductor está garantizado.`],
   ['¿Podéis llevarme a otro destino?', `Sí, a cualquier lugar de Bélgica y de los países vecinos bajo petición. Envíanos los detalles por e-mail (${EN_EMAIL}) o WhatsApp (${EN_PHONE}) y te damos un precio fijo.`],

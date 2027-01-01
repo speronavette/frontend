@@ -52,7 +52,7 @@ export const NEEDS = {
         ['What if my flight is delayed?', ['Your driver follows your flight and adapts to the actual landing time. There is no maximum waiting time and no extra charge. There may be a short wait once you exit.']],
         ['Early flights from Charleroi', ['Staying in Brussels, Bruges or Ghent before a morning flight? We pick you up at your door. Give us your flight time and we help you choose a safe pick-up time.']]
       ],
-      faq: [['Is there a night surcharge?', 'No. The price is the same day and night. Only the end-of-year holidays have a surcharge (from 2 pm on 24 December to the end of 25 December, and from 2 pm on 31 December to the end of 1 January).'],
+      faq: [['Is there a night surcharge?', 'No. The price is the same day and night. Only the end-of-year holidays have a 50% surcharge (from 2 pm on 24 December to the end of 25 December, and from 2 pm on 31 December to the end of 1 January).'],
         ['Can I book for tonight?', `Online booking needs at least 48 hours. For tonight, message us on WhatsApp (${EN_PHONE}): if a driver is free, we confirm right away.`],
         ['Where do I meet my driver at night?', 'In the same place as during the day: in front of the lifts, outside after the turnstiles. Your driver holds a sign with your name.']]
     },
@@ -114,7 +114,7 @@ export const NEEDS = {
         ['E se il mio volo è in ritardo?', ['L\'autista segue il volo e si adatta all\'orario reale di atterraggio. Non c\'è un limite di attesa né un costo aggiuntivo. Potresti dover attendere qualche minuto all\'uscita.']],
         ['Voli all\'alba da Charleroi', ['Dormi a Bruxelles, Bruges o Gand prima di un volo mattutino? Veniamo a prenderti alla porta. Indicaci l\'orario del volo e ti aiutiamo a scegliere un orario di partenza sicuro.']]
       ],
-      faq: [['C\'è un supplemento notturno?', 'No. Il prezzo è lo stesso di giorno e di notte. Solo le feste di fine anno hanno un supplemento (dalle 14 del 24 dicembre a tutto il 25 dicembre, e dalle 14 del 31 dicembre a tutto il 1° gennaio).'],
+      faq: [['C\'è un supplemento notturno?', 'No. Il prezzo è lo stesso di giorno e di notte. Solo le feste di fine anno hanno un supplemento del 50% (dalle 14 del 24 dicembre a tutto il 25 dicembre, e dalle 14 del 31 dicembre a tutto il 1° gennaio).'],
         ['Posso prenotare per stasera?', `La prenotazione online richiede almeno 48 ore. Per stasera, scrivici su WhatsApp (${EN_PHONE}): se un autista è libero, ti confermiamo subito.`],
         ['Dove incontro l\'autista di notte?', 'Nello stesso posto che di giorno: davanti agli ascensori, all\'esterno dopo i tornelli. L\'autista ha un cartello con il tuo nome.']]
     },
@@ -176,7 +176,7 @@ export const NEEDS = {
         ['¿Y si mi vuelo se retrasa?', ['El conductor sigue el vuelo y se adapta a la hora real de aterrizaje. No hay límite de espera ni coste adicional. Puede que tengas que esperar unos minutos en la salida.']],
         ['Vuelos de madrugada desde Charleroi', ['¿Duermes en Bruselas, Brujas o Gante antes de un vuelo por la mañana? Te recogemos en la puerta. Dinos la hora del vuelo y te ayudamos a elegir una hora de recogida segura.']]
       ],
-      faq: [['¿Hay recargo nocturno?', 'No. El precio es el mismo de día y de noche. Solo las fiestas de fin de año tienen recargo (desde las 14:00 del 24 de diciembre hasta el final del 25, y desde las 14:00 del 31 de diciembre hasta el final del 1 de enero).'],
+      faq: [['¿Hay recargo nocturno?', 'No. El precio es el mismo de día y de noche. Solo las fiestas de fin de año tienen un recargo del 50 % (desde las 14:00 del 24 de diciembre hasta el final del 25, y desde las 14:00 del 31 de diciembre hasta el final del 1 de enero).'],
         ['¿Puedo reservar para esta noche?', `La reserva en línea requiere al menos 48 horas. Para esta noche, escríbenos por WhatsApp (${EN_PHONE}): si hay un conductor libre, te lo confirmamos enseguida.`],
         ['¿Dónde me encuentro con el conductor por la noche?', 'En el mismo lugar que de día: delante de los ascensores, en el exterior después de los tornos. El conductor lleva un cartel con tu nombre.']]
     },

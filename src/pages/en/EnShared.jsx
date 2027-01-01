@@ -66,7 +66,7 @@ export const enFaq = [
   ['Is the price per person or per vehicle?', 'Per vehicle. One price for 1 to 4 passengers, another for 5 to 8 passengers, luggage included.'],
   ['What happens if my flight is delayed?', 'Your driver follows your flight and adapts to the actual landing time, with no maximum waiting time and no extra charge. If your flight is delayed, there may be a short wait for your driver once you exit.'],
   ['Where will I meet my driver?', 'At Charleroi Airport, in front of the lifts, outside after the turnstiles. Your driver holds a sign with your name and contacts you by phone or text.'],
-  ['Is there a night surcharge?', 'No. The price is the same day and night.'],
+  ['Is there a night surcharge?', 'No. The price is the same day and night. Only the end-of-year holidays have a 50% surcharge: from 2 pm on 24 December to the end of 25 December, and from 2 pm on 31 December to the end of 1 January.'],
   ['Is there a discount for a return trip?', 'Yes. Book your arrival and departure transfers together and save 5% on the total.'],
   ['Can I book at the last minute?', `Message us on WhatsApp (${EN_PHONE}): if a driver is free, we confirm right away. Book at least 48 hours ahead and your driver is guaranteed.`],
   ['Can you take me to another destination?', `Yes, anywhere in Belgium and to neighbouring countries on request. Send us your details by e-mail (${EN_EMAIL}) or WhatsApp (${EN_PHONE}) for a fixed-price quote.`],

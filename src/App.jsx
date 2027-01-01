@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { EN_LIVE } from './data/enTransfers';
 import ForeignFooter from './components/en/ForeignFooter';
 import { NEED_KEYS, needPath } from './data/needSlugs';
+import { samePage } from './data/langLinks';
 import { CITY_PAGES } from './data/cityPages';
 
 // Imports directs pour les pages critiques (pas de lazy loading)
@@ -106,14 +107,14 @@ const GoogleAnalytics = memo(() => {
 
 // Sélecteur de langue commun (FR | EN | IT | ES)
 const LANGS = [['fr', '/', 'FR'], ['en', '/en', 'EN'], ['it', '/it', 'IT'], ['es', '/es', 'ES']];
-const LangSwitch = ({ current, label }) => (
+const LangSwitch = ({ current, label, pathname = '' }) => (
   <div className="text-sm font-semibold" aria-label={label}>
     {LANGS.map(([code, to, txt], i) => (
       <React.Fragment key={code}>
         {i > 0 && <span className="mx-2" aria-hidden="true">|</span>}
         {code === current
           ? <span aria-current="true">{txt}</span>
-          : <Link to={to} lang={code} className="opacity-80 hover:opacity-100">{txt}</Link>}
+          : <Link to={samePage(pathname, code) || to} hrefLang={code} lang={code} className="opacity-80 hover:opacity-100">{txt}</Link>}
       </React.Fragment>
     ))}
   </div>
@@ -137,7 +138,7 @@ const Navigation = memo(() => {
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             {[n.home, ...n.links].map(([to, txt]) => <Link key={to} to={to} className="hover:text-opacity-80">{txt}</Link>)}
           </div>
-          <LangSwitch current={foreign} label={n.lang} />
+          <LangSwitch current={foreign} label={n.lang} pathname={pathname} />
         </div>
       </nav>
     );
