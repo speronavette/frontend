@@ -74,11 +74,11 @@ export const enFaq = [
   ['Do you provide child seats?', 'Yes, free of charge. Just select them when you book.']
 ];
 
-export const Faq = () => (
+export const Faq = ({ extra = [] }) => (
   <section>
     <h2 className="text-2xl font-semibold mb-4">Frequently asked questions</h2>
     <div className="space-y-3">
-      {enFaq.map(([q, a]) => (
+      {[...extra, ...enFaq].map(([q, a]) => (
         <details key={q} className="bg-white rounded-lg border border-gray-200 p-4">
           <summary className="font-medium cursor-pointer">{q}</summary>
           <p className="mt-2 text-gray-700">{a}</p>
@@ -88,10 +88,10 @@ export const Faq = () => (
   </section>
 );
 
-export const faqJsonLd = () => ({
+export const faqJsonLd = (extra = []) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: enFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  mainEntity: [...extra, ...enFaq].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
 });
 
 export const RatingLine = () => (

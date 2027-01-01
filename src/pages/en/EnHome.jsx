@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
+import NeedLinks from '../../components/en/NeedLinks';
 import EnBookingForm from '../../components/en/EnBookingForm';
 import { EN_LIVE } from '../../data/enTransfers';
 import { EN_DESTINATIONS, EN_PHONE, EN_PHONE_HREF, EN_WHATSAPP_HREF } from '../../data/enTransfers';
@@ -72,6 +73,7 @@ const EnHome = () => (
 
       <Cancellation />
       <Faq />
+      <NeedLinks lang="en" />
 
       <p className="text-center text-gray-700">
         Questions? Call us on <a className="text-spero underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.

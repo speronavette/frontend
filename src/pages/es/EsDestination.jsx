@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import SEO from '../../components/SEO';
+import NeedLinks from '../../components/en/NeedLinks';
 import EnBookingForm from '../../components/en/EnBookingForm';
+import { Answer, TransitTable, cityFaq } from '../../components/en/TransitInfo';
 import { EN_DESTINATIONS, EN_PHONE, EN_PHONE_HREF } from '../../data/enTransfers';
 import { ES_DESTINATIONS, esPath } from '../../data/esTransfers';
 import { IT_DESTINATIONS, itPath } from '../../data/itTransfers';
@@ -52,7 +54,7 @@ const EsDestination = () => {
         isEnglish
       >
         <html lang="es" />
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd())}</script>
+        <script type="application/ld+json">{JSON.stringify(faqJsonLd(cityFaq('es', d)))}</script>
         <script type="application/ld+json">{JSON.stringify(serviceJsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       </SEO>
@@ -64,6 +66,7 @@ const EsDestination = () => {
 
         <header className="space-y-4">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Del aeropuerto de Charleroi a {d.name}</h1>
+          <Answer lang="es" d={d} />
           <div className="bg-white rounded-lg border-2 border-spero/30 p-5 max-w-xl">
             <p className="text-sm text-gray-700">Traslado privado, precio por vehículo</p>
             <div className="grid grid-cols-2 gap-4 my-3">
@@ -113,6 +116,8 @@ const EsDestination = () => {
           </div>
         </section>
 
+        <TransitTable lang="es" d={d} />
+
         <section>
           <h2 className="text-2xl font-semibold mb-3">Zonas de llegada más solicitadas en {d.name}</h2>
           <ul className="grid gap-2 sm:grid-cols-2 list-disc pl-6 text-gray-700">
@@ -135,7 +140,8 @@ const EsDestination = () => {
         </section>
 
         <Cancellation />
-        <Faq />
+        <Faq extra={cityFaq('es', d)} />
+        <NeedLinks lang="es" />
 
         <p className="text-center text-gray-700">
           ¿Preguntas? Llámanos al <a className="text-spero underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.

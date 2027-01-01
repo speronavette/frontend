@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import SEO from '../../components/SEO';
+import NeedLinks from '../../components/en/NeedLinks';
 import EnBookingForm from '../../components/en/EnBookingForm';
+import { Answer, TransitTable, cityFaq } from '../../components/en/TransitInfo';
 import { EN_LIVE } from '../../data/enTransfers';
 import { EN_DESTINATIONS, EN_PHONE, EN_PHONE_HREF } from '../../data/enTransfers';
 import { WhyUs, RatingLine, PriceTable, Cancellation, Faq, faqJsonLd } from './EnShared';
@@ -51,7 +53,7 @@ const EnDestination = () => {
       >
         <html lang="en" />
       {!EN_LIVE && <meta name="robots" content="noindex, nofollow" />}
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd())}</script>
+        <script type="application/ld+json">{JSON.stringify(faqJsonLd(cityFaq('en', d)))}</script>
         <script type="application/ld+json">{JSON.stringify(serviceJsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       </SEO>
@@ -63,6 +65,7 @@ const EnDestination = () => {
 
         <header className="space-y-4">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Charleroi Airport to {d.name}</h1>
+          <Answer lang="en" d={d} />
           <div className="bg-white rounded-lg border-2 border-spero/30 p-5 max-w-xl">
             <p className="text-sm text-gray-700">Private transfer, price per vehicle</p>
             <div className="grid grid-cols-2 gap-4 my-3">
@@ -112,6 +115,8 @@ const EnDestination = () => {
           </div>
         </section>
 
+        <TransitTable lang="en" d={d} />
+
         <section>
           <h2 className="text-2xl font-semibold mb-3">Popular drop-off areas in {d.name}</h2>
           <ul className="grid gap-2 sm:grid-cols-2 list-disc pl-6 text-gray-700">
@@ -134,7 +139,8 @@ const EnDestination = () => {
         </section>
 
         <Cancellation />
-        <Faq />
+        <Faq extra={cityFaq('en', d)} />
+        <NeedLinks lang="en" />
 
         <p className="text-center text-gray-700">
           Questions? Call us on <a className="text-spero underline" href={EN_PHONE_HREF}>{EN_PHONE}</a>.

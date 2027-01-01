@@ -30,7 +30,7 @@ const ES_CONTENT = {
       'Hoteles del casco histórico',
       'Zeebrugge y la costa bajo petición'
     ],
-    publicTransport: 'En transporte público necesitas un autobús hasta Charleroi-Central, un tren hasta Bruselas y luego un segundo tren a Brujas, a menudo cambiando de andén con las maletas.',
+    publicTransport: "Un autobús directo de Flibco llega a Brujas en unas 2h20. En tren necesitas el autobús A1 hasta Charleroi-Central, un tren a Bruselas y luego un segundo tren a Brujas.",
     tip: 'Algunas zonas del casco histórico de Brujas tienen el tráfico restringido. Tu conductor te deja lo más cerca posible de la entrada del hotel.',
     intro: 'Del avión directamente al centro medieval de Brujas, sin cambiar de tren en Bruselas y sin arrastrar las maletas por los adoquines.',
     highlights: ['Llegada a tu hotel en el casco histórico', 'Sin cambio de tren en Bruselas', 'Ideal para familias y grupos de hasta 8 personas']
@@ -46,7 +46,7 @@ const ES_CONTENT = {
       'Zona universitaria y Citadelpark',
       'Flanders Expo'
     ],
-    publicTransport: 'En transporte público necesitas un autobús hasta Charleroi-Central y al menos un cambio de tren, a menudo en Bruselas, antes de llegar a Gante.',
+    publicTransport: "Un autobús directo de Flibco llega a Gante en unas 1h40 y para cerca de la estación Gent-Sint-Pieters, fuera del casco histórico. En tren necesitas el autobús A1 hasta Charleroi-Central y al menos un transbordo, a menudo en Bruselas.",
     tip: 'El centro de Gante tiene zonas peatonales y un plan de circulación particular. Tu conductor conoce los accesos a los hoteles del centro.',
     intro: 'Un traslado privado directo del aeropuerto de Charleroi a Gante, con precio fijo por vehículo y no por persona.',
     highlights: ['Llegada hasta tu puerta en Gante', 'Precio fijo, haya el tráfico que haya', 'Ideal para familias y grupos de hasta 8 personas']
@@ -62,7 +62,7 @@ const ES_CONTENT = {
       'Puerto de Amberes y zonas de negocios',
       'Barrio Zuid'
     ],
-    publicTransport: 'En transporte público necesitas un autobús hasta Charleroi-Central y un tren con transbordo, normalmente en Bruselas, antes de llegar a Amberes.',
+    publicTransport: "Flibco anuncia un autobús directo a Amberes (unas 1h45): comprueba que circule en tu fecha. En tren necesitas el autobús A1 hasta Charleroi-Central y un transbordo, normalmente en Bruselas.",
     tip: 'En horas punta, las circunvalaciones de Bruselas y Amberes pueden estar congestionadas. Tu conductor adapta la ruta: el precio se fija de antemano.',
     intro: 'Del aeropuerto de Charleroi a Amberes sin cambiar de autobús ni de tren: tu conductor te lleva directamente a tu dirección.',
     highlights: ['Hoteles, estación central, puerto y zonas de negocios', 'Precio fijo, haya el tráfico que haya', 'Ideal para familias y grupos de hasta 8 personas']
@@ -168,7 +168,7 @@ const ES_CONTENT = {
     name: "Luxemburgo",
     travelTime: "2h30",
     areas: ["Centro de Luxemburgo (Ville-Haute)", "Kirchberg y las instituciones europeas", "Barrio de la estación de Luxemburgo", "Hoteles y viviendas alrededor de la ciudad de Luxemburgo"],
-    publicTransport: "En transporte público necesitas un autobús hasta Charleroi-Central, un tren a Namur y luego un largo trayecto en tren hasta Luxemburgo: bastante más de tres horas con el equipaje.",
+    publicTransport: "Un autobús directo de Flibco llega al P+R Bouillon, en Luxemburgo, en unas 2h30. En tren necesitas el autobús A1 hasta Charleroi-Central, un tren a Namur y luego un largo trayecto hasta Luxemburgo.",
     tip: "Los vuelos a Charleroi suelen ser mucho más baratos que a Luxemburgo. Con un precio fijo por vehículo, el traslado se comparte fácilmente en familia o entre compañeros.",
     intro: "Del aeropuerto de Charleroi a la ciudad de Luxemburgo en unas dos horas y media, puerta a puerta, con precio fijo por todo el vehículo.",
     highlights: ["Ciudad de Luxemburgo, Kirchberg y barrio de la estación", "Precio fijo por vehículo, no por persona", "Ideal para familias y grupos de hasta 8 personas"]

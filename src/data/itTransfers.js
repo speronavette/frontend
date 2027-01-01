@@ -30,7 +30,7 @@ const IT_CONTENT = {
       'Hotel nel centro storico',
       'Zeebrugge e la costa su richiesta'
     ],
-    publicTransport: 'Con i mezzi pubblici servono un autobus fino a Charleroi-Central, un treno fino a Bruxelles e poi un secondo treno per Bruges, spesso cambiando binario con le valigie.',
+    publicTransport: "Un autobus diretto Flibco arriva a Bruges in circa 2h20. In treno servono l'autobus A1 fino a Charleroi-Central, un treno per Bruxelles e poi un secondo treno per Bruges.",
     tip: 'Alcune zone del centro storico di Bruges sono a traffico limitato. Il tuo autista ti lascia il più vicino possibile all\'ingresso dell\'hotel.',
     intro: 'Dall\'aereo direttamente al centro medievale di Bruges, senza cambi di treno a Bruxelles e senza trascinare le valigie sui ciottoli.',
     highlights: ['Arrivo al tuo hotel nel centro storico', 'Nessun cambio di treno a Bruxelles', 'Ideale per famiglie e gruppi fino a 8 persone']
@@ -46,7 +46,7 @@ const IT_CONTENT = {
       'Zona universitaria e Citadelpark',
       'Flanders Expo'
     ],
-    publicTransport: 'Con i mezzi pubblici servono un autobus fino a Charleroi-Central e almeno un cambio di treno, spesso a Bruxelles, prima di arrivare a Gand.',
+    publicTransport: "Un autobus diretto Flibco arriva a Gand in circa 1h40 e si ferma vicino alla stazione Gent-Sint-Pieters, fuori dal centro storico. In treno servono l'autobus A1 fino a Charleroi-Central e almeno un cambio, spesso a Bruxelles.",
     tip: 'Il centro di Gand ha zone pedonali e un piano di circolazione particolare. Il tuo autista conosce gli accessi agli hotel del centro.',
     intro: 'Un transfer privato diretto dall\'aeroporto di Charleroi a Gand, a prezzo fisso per veicolo e non a persona.',
     highlights: ['Arrivo davanti alla tua porta a Gand', 'Prezzo fisso, qualunque sia il traffico', 'Ideale per famiglie e gruppi fino a 8 persone']
@@ -62,7 +62,7 @@ const IT_CONTENT = {
       'Porto di Anversa e zone d\'affari',
       'Quartiere Zuid'
     ],
-    publicTransport: 'Con i mezzi pubblici servono un autobus fino a Charleroi-Central e un treno con cambio, di solito a Bruxelles, prima di arrivare ad Anversa.',
+    publicTransport: "Flibco propone un autobus diretto per Anversa (circa 1h45): verifica che circoli nella tua data. In treno servono l'autobus A1 fino a Charleroi-Central e un cambio, di solito a Bruxelles.",
     tip: 'Nelle ore di punta le tangenziali di Bruxelles e Anversa possono essere trafficate. Il tuo autista adatta il percorso: il prezzo è fissato in anticipo.',
     intro: 'Dall\'aeroporto di Charleroi ad Anversa senza cambiare autobus o treno: il tuo autista ti porta direttamente al tuo indirizzo.',
     highlights: ['Hotel, stazione centrale, porto e zone d\'affari', 'Prezzo fisso, qualunque sia il traffico', 'Ideale per famiglie e gruppi fino a 8 persone']
@@ -168,7 +168,7 @@ const IT_CONTENT = {
     name: "Lussemburgo",
     travelTime: "2h30",
     areas: ["Centro di Lussemburgo (Ville-Haute)", "Kirchberg e le istituzioni europee", "Quartiere della stazione di Lussemburgo", "Hotel e abitazioni intorno alla città di Lussemburgo"],
-    publicTransport: "Con i mezzi pubblici servono un autobus fino a Charleroi-Central, un treno fino a Namur e poi un lungo viaggio in treno fino a Lussemburgo: ben più di tre ore con i bagagli.",
+    publicTransport: "Un autobus diretto Flibco arriva al P+R Bouillon, a Lussemburgo, in circa 2h30. In treno servono l'autobus A1 fino a Charleroi-Central, un treno per Namur e poi un lungo viaggio fino a Lussemburgo.",
     tip: "I voli per Charleroi costano spesso molto meno di quelli per Lussemburgo. Con un prezzo fisso per veicolo, il transfer si divide facilmente in famiglia o tra colleghi.",
     intro: "Dall'aeroporto di Charleroi alla città di Lussemburgo in circa due ore e mezza, porta a porta, a prezzo fisso per l'intero veicolo.",
     highlights: ["Città di Lussemburgo, Kirchberg e quartiere della stazione", "Prezzo fisso per veicolo, non a persona", "Ideale per famiglie e gruppi fino a 8 persone"]

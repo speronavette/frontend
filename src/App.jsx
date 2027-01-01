@@ -3,6 +3,7 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Toaster } from "./components/ui/toaster";
 import { HelmetProvider } from 'react-helmet-async';
 import { EN_LIVE } from './data/enTransfers';
+import { NEED_KEYS, needPath } from './data/needSlugs';
 import { CITY_PAGES } from './data/cityPages';
 
 // Imports directs pour les pages critiques (pas de lazy loading)
@@ -25,6 +26,7 @@ const EnHome = lazy(() => import('./pages/en/EnHome'));
 const CityPage = lazy(() => import('./pages/CityPage'));
 const EnDestination = lazy(() => import('./pages/en/EnDestination'));
 const EnBookingConfirmed = lazy(() => import('./pages/en/EnBookingConfirmed'));
+const NeedPage = lazy(() => import('./pages/en/NeedPage'));
 const QuoteBooking = lazy(() => import('./pages/quote/QuoteBooking'));
 const QuoteAdmin = lazy(() => import('./pages/quote/QuoteAdmin'));
 const ItHome = lazy(() => import('./pages/it/ItHome'));
@@ -295,6 +297,9 @@ function App() {
 
               {/* Pages anglaises : transferts depuis l'aéroport de Charleroi */}
               <Route path="/en" element={<EnHome />} />
+              {['en', 'it', 'es'].flatMap((l) => NEED_KEYS.map((k) => (
+                <Route key={l + k} path={needPath(l, k)} element={<NeedPage key={l + k} lang={l} need={k} />} />
+              )))}
               <Route path="/en/:route" element={<EnDestination />} />
               <Route path="/en/booking-confirmed" element={<EnBookingConfirmed />} />
 

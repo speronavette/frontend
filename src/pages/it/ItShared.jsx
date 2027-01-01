@@ -76,11 +76,11 @@ export const itFaq = [
   ['Parlate italiano?', 'Sì, puoi scriverci in italiano su WhatsApp o via e-mail.']
 ];
 
-export const Faq = () => (
+export const Faq = ({ extra = [] }) => (
   <section>
     <h2 className="text-2xl font-semibold mb-4">Domande frequenti</h2>
     <div className="space-y-3">
-      {itFaq.map(([q, a]) => (
+      {[...extra, ...itFaq].map(([q, a]) => (
         <details key={q} className="bg-white rounded-lg border border-gray-200 p-4">
           <summary className="font-medium cursor-pointer">{q}</summary>
           <p className="mt-2 text-gray-700">{a}</p>
@@ -90,11 +90,11 @@ export const Faq = () => (
   </section>
 );
 
-export const faqJsonLd = () => ({
+export const faqJsonLd = (extra = []) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   inLanguage: 'it',
-  mainEntity: itFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  mainEntity: [...extra, ...itFaq].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
 });
 
 export const RatingLine = () => (

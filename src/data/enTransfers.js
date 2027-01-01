@@ -37,7 +37,7 @@ export const EN_DESTINATIONS = [
       'Hotels inside the historic ring (the "egg")',
       'Zeebrugge and the coast on request'
     ],
-    publicTransport: 'By public transport you need a bus to Charleroi-Central, a train to Brussels, then a second train to Bruges — usually with luggage on several platforms.',
+    publicTransport: "A direct Flibco coach runs to Bruges in about 2h20. By train, you need bus A1 to Charleroi-Central, a train to Brussels and then a second train to Bruges.",
     tip: 'Parts of Bruges\' historic centre have restricted car access. Your driver drops you as close as possible to your hotel entrance.',
     slug: 'bruges',
     name: 'Bruges',
@@ -57,7 +57,7 @@ export const EN_DESTINATIONS = [
       'University and Citadelpark area',
       'Ghent Expo (Flanders Expo)'
     ],
-    publicTransport: 'By public transport you need a bus to Charleroi-Central and at least one train change, often in Brussels, before reaching Ghent.',
+    publicTransport: "A direct Flibco coach runs to Ghent in about 1h40 and stops near Gent-Sint-Pieters station, outside the historic centre. By train, you need bus A1 to Charleroi-Central and at least one change, often in Brussels.",
     tip: 'Ghent city centre has a traffic circulation plan with car-free zones. Your driver knows the access routes to hotels in the centre.',
     slug: 'ghent',
     name: 'Ghent',
@@ -77,7 +77,7 @@ export const EN_DESTINATIONS = [
       'Port of Antwerp and business areas',
       'Zuid district'
     ],
-    publicTransport: 'By public transport you need a bus to Charleroi-Central and a train journey with a change, usually in Brussels, before reaching Antwerp.',
+    publicTransport: "Flibco lists a direct coach to Antwerp (about 1h45); check that it runs on your date. By train, you need bus A1 to Charleroi-Central and a change, usually in Brussels.",
     tip: 'Allow extra time at rush hour on the Brussels and Antwerp ring roads. Your driver adapts the route — the price is fixed in advance.',
     slug: 'antwerp',
     name: 'Antwerp',
@@ -224,7 +224,7 @@ export const EN_DESTINATIONS = [
     key: "luxembourg",
     distanceKm: 250,
     areas: ["Luxembourg City centre (Ville-Haute)", "Kirchberg and the European institutions", "Luxembourg railway station district", "Hotels and homes around Luxembourg City"],
-    publicTransport: "By public transport you need a bus to Charleroi-Central, a train to Namur and then a long train journey to Luxembourg — well over three hours with your luggage.",
+    publicTransport: "A direct Flibco coach runs to the Bouillon P+R in Luxembourg in about 2h30. By train, you need bus A1 to Charleroi-Central, a train to Namur and then a long train journey to Luxembourg.",
     tip: "Flights to Charleroi are often much cheaper than to Luxembourg. With a fixed price per vehicle, the transfer is easily shared by a family or a group of colleagues.",
     slug: "luxembourg",
     name: "Luxembourg",

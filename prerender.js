@@ -83,7 +83,19 @@ const routes = [
   '/es/aeropuerto-charleroi-lovaina',
   '/es/aeropuerto-charleroi-lieja',
   '/es/aeropuerto-charleroi-spa-francorchamps',
-  '/es/aeropuerto-charleroi-luxemburgo'
+  '/es/aeropuerto-charleroi-luxemburgo',
+  '/en/charleroi-airport-transfer-with-child-seats',
+  '/en/charleroi-airport-minibus-transfer-groups',
+  '/en/charleroi-airport-late-night-transfer',
+  '/en/charleroi-airport-bus-train-or-private-transfer',
+  '/it/transfer-aeroporto-charleroi-seggiolini-bambini',
+  '/it/minibus-aeroporto-charleroi-gruppi',
+  '/it/transfer-notturno-aeroporto-charleroi',
+  '/it/aeroporto-charleroi-autobus-treno-o-transfer-privato',
+  '/es/traslado-aeropuerto-charleroi-sillas-infantiles',
+  '/es/minibus-aeropuerto-charleroi-grupos',
+  '/es/traslado-nocturno-aeropuerto-charleroi',
+  '/es/aeropuerto-charleroi-autobus-tren-o-traslado-privado'
 ];
 
 /**
