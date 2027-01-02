@@ -3,6 +3,8 @@
 // Rien n'est stocké par nous : on garde l'info en mémoire le temps de la visite, et pour
 // un retour plus tard on lit le cookie que la balise Google a déjà posé (s'il a été accepté).
 // Seul le nom de la campagne part avec la réservation, jamais l'identifiant du clic.
+import { hasConsent } from './consent';
+
 const CAMPAIGNS = {
   24576055090: 'en',
   24583189178: 'it',
@@ -31,5 +33,5 @@ export function captureAdSource() {
 }
 
 export function getAdSource() {
-  try { return landing || readCookieAd(document.cookie); } catch (e) { return landing; }
+  try { return landing || (hasConsent() ? readCookieAd(document.cookie) : ''); } catch (e) { return landing; }
 }

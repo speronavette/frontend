@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { CookieLink } from '../CookieBanner';
 import { NEED_KEYS, needPath } from '../../data/needSlugs';
 
 // Pied de page des pages touristes (EN / IT / ES / PT)
@@ -51,6 +52,7 @@ const ForeignFooter = ({ lang }) => {
           <div className="mt-3 text-sm">
             <Link to="/conditions-generales" className="block hover:underline">{t.terms}</Link>
             <Link to="/avis" className="block hover:underline">{t.reviews}</Link>
+            <CookieLink className="block text-left hover:underline" />
           </div>
         </div>
         <div>

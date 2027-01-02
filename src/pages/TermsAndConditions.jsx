@@ -93,9 +93,10 @@ const TermsAndConditions = () => {
           <section className="mb-8">
             <h2 className="text-xl font-semibold text-spero mb-4">Article 7 : Protection des données</h2>
             <div className="space-y-2 text-gray-700">
-              <p>7.1. Les données personnelles collectées lors de la réservation sont utilisées uniquement pour le traitement de votre réservation et la gestion de la relation client. Si vous avez coché la case facultative prévue à cet effet, votre adresse e-mail sert aussi à vous envoyer nos offres et actualités.</p>
+              <p>7.1. Les données personnelles collectées lors de la réservation sont utilisées pour le traitement de votre réservation et la gestion de la relation client. Si vous avez coché la case facultative prévue à cet effet, votre adresse e-mail sert aussi à vous envoyer nos offres et actualités.</p>
               <p>7.2. Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification et de suppression de vos données personnelles.</p>
               <p>7.3. Vous pouvez retirer votre accord pour nos offres par e-mail à tout moment, via le lien de désinscription présent dans chaque envoi ou en écrivant à info@spero-navette.be.</p>
+              <p>7.4. Avec votre accord, le site utilise des cookies Google (Analytics et Ads) pour mesurer les visites et l'efficacité de nos publicités. Dans ce cas, votre e-mail et votre téléphone peuvent être transmis à Google sous forme chiffrée lors d'une réservation. Vous pouvez refuser ou changer d'avis à tout moment via « Gérer les cookies », en bas de chaque page.</p>
             </div>
           </section>
           

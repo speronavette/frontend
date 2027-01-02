@@ -3,6 +3,7 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Toaster } from "./components/ui/toaster";
 import { HelmetProvider } from 'react-helmet-async';
 import { EN_LIVE } from './data/enTransfers';
+import CookieBanner, { CookieLink } from './components/CookieBanner';
 import ForeignFooter from './components/en/ForeignFooter';
 import { NEED_KEYS, needPath } from './data/needSlugs';
 import { samePage } from './data/langLinks';
@@ -175,6 +176,7 @@ const Footer = memo(() => (
       <div>
         <h3 className="font-bold mb-2">Information</h3>
         <Link to="/conditions-generales" className="block hover:text-opacity-80">Conditions générales</Link>
+        <CookieLink className="block text-left hover:text-opacity-80" />
         <Link to="/avis" className="block hover:text-opacity-80">Avis clients</Link>
         <Link to="/blog" className="block hover:text-opacity-80">Blog</Link>
         <Link to="/faq" className="block hover:text-opacity-80">FAQ</Link>
@@ -343,6 +345,7 @@ function App() {
         </main>
 
         <SiteFooter />
+        <CookieBanner />
         <Toaster />
       </div>
     </HelmetProvider>

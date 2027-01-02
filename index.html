@@ -7,11 +7,9 @@
     <meta name="description" content="Navette aéroport depuis votre domicile dans le Hainaut et en Wallonie vers Charleroi, Bruxelles-Zaventem et Paris CDG. Service 24/7, 4,9/5 sur Google. Réservation en ligne." data-rh="true" />
     
     <!-- ✅ OPTIMISATION : Preconnect pour ressources critiques -->
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
     <link rel="preconnect" href="https://api.spero-navette.be" crossorigin>
     
     <!-- DNS Prefetch en fallback pour navigateurs anciens -->
-    <link rel="dns-prefetch" href="//www.googletagmanager.com">
     <link rel="dns-prefetch" href="//api.spero-navette.be">
     
     <title>Navette aéroport Charleroi, Bruxelles & Paris | Spero Navette</title>
@@ -242,45 +240,11 @@
     </style>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) - Version de secours si JavaScript désactivé -->
-    <noscript>
-      <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5ZT8KSZD"
-              height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
     <!-- Conteneur principal de l'application React -->
     <div id="root"></div>
     
     <!-- Chargement du bundle JavaScript React (module ES6) -->
     <script type="module" src="/src/main.jsx"></script>
-    
-    <!-- ✅ OPTIMISATION : Google Tag Manager DIFFÉRÉ (chargement après load de la page) -->
-    <script>
-      // Fonction pour charger GTM de manière optimisée
-      function loadGTM() {
-        (function(w,d,s,l,i){
-          w[l]=w[l]||[];
-          w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
-          var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),
-              dl=l!='dataLayer'?'&l='+l:'';
-          j.async=true;
-          j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-          f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-5ZT8KSZD');
-      }
-      
-      // ✅ Charger GTM uniquement APRÈS que la page soit complètement chargée
-      // Cela évite de bloquer le rendu et améliore les performances
-      if (document.readyState === 'complete') {
-        // Page déjà chargée, charger GTM immédiatement
-        loadGTM();
-      } else {
-        // Attendre que la page soit complètement chargée
-        window.addEventListener('load', loadGTM);
-      }
-    </script>
-    <!-- End Google Tag Manager -->
+    <!-- Google (Tag Manager) : chargé par src/utils/consent.js, seulement si le visiteur accepte les cookies -->
   </body>
 </html>

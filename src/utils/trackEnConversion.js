@@ -7,9 +7,13 @@
 // Le site charge Google Tag Manager, pas gtag.js : window.gtag n'existe pas forcément.
 // Sans lui, rien n'était envoyé à Google Ads. On charge donc gtag.js pour le compte Ads
 // au moment du paiement (une seule fois), puis on envoie la conversion.
+import { hasConsent } from './consent';
+
 const ADS_ID = 'AW-704820281';
 const GA4_ID = 'G-F5B5DN321P';
+// Sans accord du visiteur pour les cookies : rien n'est chargé ni envoyé.
 export function ensureGtag() {
+  if (!hasConsent()) return false;
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
     window.gtag = function gtag() { window.dataLayer.push(arguments); };
@@ -47,6 +51,7 @@ function e164(raw) {
   return n.length >= 8 && n.length <= 15 ? s : '';
 }
 export function rememberUserData({ email, phone }) {
+  if (!hasConsent()) return;
   try { window.sessionStorage.setItem(UD_KEY, JSON.stringify({ email, phone })); } catch (e) { /* rien */ }
 }
 function userData(email, phone) {
@@ -62,7 +67,7 @@ function userData(email, phone) {
 }
 
 export default function trackEnConversion({ bookingReference, amount, destination, email, phone }) {
-  if (typeof window === 'undefined' || !bookingReference) return;
+  if (typeof window === 'undefined' || !bookingReference || !hasConsent()) return;
 
   const key = `en_conv_${bookingReference}`;
   try {

@@ -144,6 +144,8 @@ async function prerender() {
   });
 
   const page = await browser.newPage();
+  // Pas de bandeau cookies dans les pages pré-rendues
+  await page.evaluateOnNewDocument(() => { window.__PRERENDER__ = true; });
 
   // Définir l'encodage UTF-8
   await page.setExtraHTTPHeaders({
