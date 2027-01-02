@@ -91,7 +91,7 @@ export default function trackEnConversion({ bookingReference, amount, destinatio
       value,
       currency: 'EUR',
       items: [{
-        item_name: `Transfert privé (${(window.location.pathname.match(/^\/(en|it|es)\b/) || [, 'fr'])[1]})`,
+        item_name: `Transfert privé (${(window.location.pathname.match(/^\/(en|it|es|pt)\b/) || [, 'fr'])[1]})`,
         item_category: destination || 'charleroi-airport',
         price: value,
         quantity: 1
