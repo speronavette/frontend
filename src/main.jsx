@@ -4,6 +4,9 @@ import { hydrate, render } from 'react-dom';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './index.css';
+import { captureAdSource } from './utils/adSource';
+
+captureAdSource();
 
 // Titres, descriptions et URL canoniques : gérés page par page par le composant SEO (react-helmet-async).
 
