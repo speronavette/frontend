@@ -22,8 +22,9 @@ export function loadGoogle() {
   window.__speroGtm = true;
   window.dataLayer = window.dataLayer || [];
   function tag() { window.dataLayer.push(arguments); }
-  // Signal demandé par Google en Europe (Consent Mode v2)
-  tag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+  // Signal demandé par Google en Europe (Consent Mode v2).
+  // Pas de publicité personnalisée (reciblage) : le texte du bandeau ne demande que la mesure.
+  tag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'granted' });
   const start = () => {
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     const s = document.createElement('script');
